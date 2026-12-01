@@ -268,7 +268,7 @@
       <div class="tools">${ys.map((y, i) => `<a class="tab" href="#gallery" data-y="${y}">${y} <b>${G.filter(g => "20" + g[0].slice(0, 2) === y).length}</b></a>`).join("")}</div>
       ${ys.map(y => `<div class="yr" id="y${y}">${y}</div><div class="evs">${G.filter(g => "20" + g[0].slice(0, 2) === y).map(g => `<div class="ev rv ${g[2] ? "aw" : ""}">
         <div class="eh"><time>${g[0]}</time><h3>${g[1]}</h3>${g[2] ? `<span class="badge aw">🏆 ${g[2]}</span>` : ""}</div>
-        <div class="jg">${jrows(g[3]).map(r => `<div class="jr">${r.map(k => `<img src="assets/gal/${k}.jpg" alt="" loading="lazy" data-full="assets/gal/${k}.jpg" style="flex:${AR(k)} 1 0;aspect-ratio:${AR(k)}">`).join("")}</div>`).join("")}</div></div>`).join("")}</div>`).join("")}
+        <div class="jg">${jrows(g[3]).map(r => `<div class="jr">${r.map(k => `<img src="assets/gal/${k}.jpg" alt="" loading="lazy" data-full="assets/gal/${k}.jpg" style="flex:${AR(k)} 1 0;aspect-ratio:${AR(k)}"${(W.GAL_AR || {})[k] ? "" : ` onload="this.style.flex=(this.naturalWidth/this.naturalHeight)+' 1 0';this.style.aspectRatio=this.naturalWidth/this.naturalHeight"`}>`).join("")}</div>`).join("")}</div></div>`).join("")}</div>`).join("")}
     </div></section><div class="lb" hidden><img alt=""></div>`;
   };
 

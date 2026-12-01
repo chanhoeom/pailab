@@ -568,3 +568,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (max-width:620px){.prof.prof2{grid-template-columns:1fr}.prof2>img{max-width:220px}}
 .links2 .ico{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:#fff;transition:.2s}
 .links2 .ico:hover{border-color:var(--blue);transform:translateY(-2px)}
+
+/* v9 prof: photo height = text column height; contacts + icons in one row */
+.prof.prof2{align-items:stretch}
+.prof2>img{height:100%;min-height:100%;object-fit:cover;object-position:center 15%}
+.prof2>div{min-width:0}
+.pc2{display:flex;align-items:flex-end;gap:20px;font-size:13.5px}
+.pc2>div{white-space:nowrap}
+.prof2 .pc2 .links2{margin:0 0 0 auto;gap:6px;flex-wrap:nowrap;flex-shrink:0}
+.pc2 .links2 .ico{width:34px;height:34px;border-radius:9px}
+.pc2 .links2 .ico svg{width:20px;height:20px}
+@media (max-width:1180px){.pc2{flex-wrap:wrap;row-gap:12px}.pc2>div{white-space:normal}}
+@media (max-width:980px){.prof2>img{height:auto}.pc2{display:flex}}

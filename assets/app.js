@@ -139,6 +139,10 @@
       <div class="foot">${r.papers.map(p => `<span class="pp"><i>${p[0]}</i> ${p[1]}</span>`).join("")}</div></div></div>`).join("")}
       <div class="card rv" style="margin-top:18px"><div class="b" style="padding:30px"><span class="k">Welcome</span><p style="font-size:16px">${W.LAB_HOME.welcome}</p></div></div></div></section>`;
 
+  const ICO = {
+    "Google Scholar": `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M12 2 1 9.2l4.5 2.9V16h.1c1.3-2.6 3.8-4.3 6.4-4.3s5.1 1.7 6.4 4.3h.1v-3.9L23 9.2z"/><circle fill="#356AC3" cx="12" cy="17.2" r="4.8"/></svg>`,
+    "LinkedIn": `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7.1 9.6h2.6v8.3H7.1zm1.3-4.1a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm2.9 4.1h2.5v1.1c.4-.7 1.2-1.3 2.5-1.3 2.6 0 3.1 1.7 3.1 4v4.5h-2.6v-4c0-1 0-2.2-1.3-2.2-1.4 0-1.6 1-1.6 2.1v4.1h-2.6z"/></svg>`
+  };
   V.professor = () => {
     const P = PROF;
     return ph("Professor", `${P.name} <span style="color:var(--muted);font-weight:600">${P.ko}</span>`, `${P.role} · ${P.dept}, ${P.univ}`) +
@@ -146,7 +150,7 @@
       <div class="prof prof2 rv"><img src="${P.img}" alt="${P.name}">
         <div><div class="bio">${P.bio.map(b => `<p>${b}</p>`).join("")}</div>
         <div class="pc2"><div><b>Email</b><a href="mailto:${P.email}">${P.email}</a></div><div><b>Tel</b>${P.tel}</div><div><b>Office</b>${P.office}</div></div>
-        <div class="links2">${P.links.map(l => `<a class="btn" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("")}</div></div></div>
+        <div class="links2">${P.links.map(l => `<a class="ico" href="${l[1]}" target="_blank" rel="noopener" title="${l[0]}" aria-label="${l[0]}">${ICO[l[0]] || l[0]}</a>`).join("")}</div></div></div>
 
       <div class="grp"><h2>Experience</h2><div class="xp">${P.experience.map(e => `<div class="x rv">${logo(e.logo)}<div><h3>${e.url ? `<a href="${e.url}" target="_blank" rel="noopener">${e.org}</a>` : e.org}</h3><p>${e.role}</p></div><time>${e.when}</time></div>`).join("")}</div></div>
       <div class="grp"><h2>Education</h2><div class="xp">${P.education.map(e => `<div class="x rv"><img class="lg" src="assets/logo/yonsei.png" alt=""><div><h3>${e[0]}</h3></div><time>${e[1]}</time></div>`).join("")}</div></div>

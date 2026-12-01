@@ -10,11 +10,11 @@ window.LAB_PROF = {
     'My research interests include computer vision and machine/deep learning, particularly person re-identification, image/video retrieval, domain adaptation, and autonomous driving, but not limited to.'
   ],
   experience: [
-    { org: "Chung-Ang University", role: "Graduate School of Advanced Imaging Science, Multimedia and Film, Assistant Professor", when: "Sep. 2023 ~ Present", logo: "cau" },
-    { org: "SensorWay", role: "Independent Director (사외이사)", when: "Sep. 2024 ~ Present", logo: "sensorway" },
-    { org: "CUDO Communication", role: "Technical Advisor (기술 자문)", when: "Jul. 2026 ~ Present", logo: "cudo" },
+    { org: "Chung-Ang University", url: "https://www.cau.ac.kr/", role: "Graduate School of Advanced Imaging Science, Multimedia and Film, Assistant Professor", when: "Sep. 2023 ~ Present", logo: "cau" },
+    { org: "SensorWay", url: "http://www.sensorway.co.kr/kor/", role: "Independent Director (사외이사)", when: "Sep. 2024 ~ Present", logo: "sensorway" },
+    { org: "CUDO Communication", url: "https://www.cudo.co.kr/", role: "Technical Advisor (기술 자문)", when: "Jul. 2026 ~ Present", logo: "cudo" },
     { org: "Peach AI", url: "https://p2ach.ai/", role: "Technical Advisor (기술 자문)", when: "Nov. 2025 ~ Oct. 2026", logo: "peach" },
-    { org: "Samsung Advanced Institute of Technology (SAIT)", role: "Computer Vision Lab., Research Engineer (책임연구원)", when: "Apr. 2023 ~ Aug. 2023", logo: "sait" }
+    { org: "Samsung Advanced Institute of Technology (SAIT)", url: "https://www.sait.samsung.co.kr/", role: "Computer Vision Lab., Research Engineer (책임연구원)", when: "Apr. 2023 ~ Aug. 2023", logo: "sait" }
   ],
   education: [
     ["Ph.D. in Electrical and Electronic Engineering, Yonsei University", "2017. 03 ~ 2023. 02"],

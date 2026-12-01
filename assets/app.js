@@ -143,10 +143,10 @@
     const P = PROF;
     return ph("Professor", `${P.name} <span style="color:var(--muted);font-weight:600">${P.ko}</span>`, `${P.role} · ${P.dept}, ${P.univ}`) +
     `<section class="sec" style="padding-top:56px"><div class="wrap">
-      <div class="prof rv"><div><img src="${P.img}" alt="${P.name}">
-        <div class="pc"><div><b>Email</b>${P.email}</div><div><b>Tel</b>${P.tel}</div><div><b>Office</b>${P.office}</div>
+      <div class="prof prof2 rv"><img src="${P.img}" alt="${P.name}">
+        <div><div class="bio">${P.bio.map(b => `<p>${b}</p>`).join("")}</div>
+        <div class="pc2"><div><b>Email</b><a href="mailto:${P.email}">${P.email}</a></div><div><b>Tel</b>${P.tel}</div><div><b>Office</b>${P.office}</div></div>
         <div class="links2">${P.links.map(l => `<a class="btn" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("")}</div></div></div>
-        <div class="bio">${P.bio.map(b => `<p>${b}</p>`).join("")}</div></div>
 
       <div class="grp"><h2>Experience</h2><div class="xp">${P.experience.map(e => `<div class="x rv">${logo(e.logo)}<div><h3>${e.url ? `<a href="${e.url}" target="_blank" rel="noopener">${e.org}</a>` : e.org}</h3><p>${e.role}</p></div><time>${e.when}</time></div>`).join("")}</div></div>
       <div class="grp"><h2>Education</h2><div class="xp">${P.education.map(e => `<div class="x rv"><img class="lg" src="assets/logo/yonsei.png" alt=""><div><h3>${e[0]}</h3></div><time>${e[1]}</time></div>`).join("")}</div></div>

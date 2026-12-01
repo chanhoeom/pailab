@@ -13,13 +13,13 @@ window.LAB = {
 
   research: [
     { k: "SEE", t: "Video surveillance", d: "Find people and unusual events in CCTV video.", media: "assets/vid/see.mp4", poster: "assets/vid/see_poster.jpg",
-      papers: [["ICCV'21", "STMN"], ["TPAMI", "IS-GAN"], ["Preprint", "CORE-VAD"]] },
+      papers: [["ICCV'21", "STMN"], ["TPAMI'22", "IS-GAN"], ["Preprint'26", "CORE-VAD"]] },
     { k: "SEARCH", t: "Multimodal retrieval", d: "Search images, video and audio with words.", anim: "search", img: "assets/img/search.jpg",
-      papers: [["NeurIPS'26", "TF-PRVR"], ["CVPR'25", "GOAL"], ["TIP", "FAST-GOAL"]] },
+      papers: [["NeurIPS'26", "TF-PRVR"], ["CVPR'25", "GOAL"], ["TIP'26", "FAST-GOAL"]] },
     { k: "REASON", t: "Agentic AI", d: "Agents that watch many cameras and answer questions.", media: "assets/vid/reason.mp4", poster: "assets/vid/reason_poster.jpg",
-      papers: [["Preprint", "Panoptes"], ["ICLR-W", "VIRAL"], ["ICCV'25", "DiffPS"]] },
+      papers: [["Preprint'26", "Panoptes"], ["ICLR-W'26", "VIRAL"], ["ICCV'25", "DiffPS"]] },
     { k: "ACT", t: "Physical AI", d: "Drones that understand language and fly on their own.", media: "assets/vid/flygon.mp4", poster: "assets/vid/flygon_poster.jpg",
-      papers: [["Preprint", "Flygon"], ["Preprint", "Preflight"], ["Preprint", "Gravity & Flight"]] }
+      papers: [["Preprint'26", "Flygon"], ["Preprint'26", "Preflight"], ["Preprint'26", "Gravity & Flight"]] }
   ],
 
   highlights: [

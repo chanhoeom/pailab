@@ -126,7 +126,7 @@
   <section class="sec"><div class="wrap nf" id="nf">
     <div class="nfc">${head("News", "Latest", "", ["news", `All ${W.LAB_NEWS.length} news`])}<div class="news one">${W.LAB_NEWS.slice(0, 10).map(newsItem).join("")}</div></div>
     <div class="nfc">${head("Team", "Meet the team", "", ["people", "Everyone"])}<img class="rv tph" src="assets/img/membership.jpg" alt="PAI Lab team">
-      <div class="faces rv" style="margin-top:16px">${PEOPLE[0].list.slice(0, 6).map(p => `<img src="assets/people/${p[1]}.jpg" alt="${p[0]}" title="${p[0]}">`).join("")}</div></div>
+      <div class="faces rv" style="margin-top:16px">${PEOPLE[0].list.map(p => `<img src="assets/people/${p[1]}.jpg" alt="${p[0]}" title="${p[0]}">`).join("")}</div></div>
   </div></section>
 
   <section class="sec soft" id="joinsec"><div class="wrap"><div class="join">${puang()}

@@ -4,6 +4,10 @@
   const LOGO = '<svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0b1b33"/><stop offset=".55" stop-color="#1f4fb8"/><stop offset="1" stop-color="#13b5d6"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fe0f5"/><stop offset="1" stop-color="#1f8fe6"/></linearGradient></defs><rect x="34" y="22" width="34" height="160" rx="17" fill="url(#g1)"/><circle cx="104" cy="82" r="47" fill="none" stroke="url(#g1)" stroke-width="34"/><circle cx="104" cy="82" r="15" fill="url(#g2)"/><circle cx="110" cy="76" r="4.5" fill="#fff" opacity=".9"/></svg>';
   const PAGES = [["research", "Research"], ["professor", "Professor"], ["people", "Team"], ["publications", "Publications"], ["projects", "Projects"], ["gallery", "Gallery"], ["news", "News"]];
   const intl = PUBS.filter(p => p.g !== "dom");
+  const MON = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+  const dkey = p => { const m = (p.vf || "").match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s*(\d{1,2})?,?\s*(\d{4})/i);
+    return m ? (+m[3]) * 10000 + MON[m[1].toLowerCase()] * 100 + (+(m[2] || 0)) : (p.y || 0) * 10000; };
+  const byDate = (a, b) => dkey(b) - dkey(a) || b.id.localeCompare(a.id);
   const pubById = id => intl.find(p => p.id === id);
   const me = s => s.replace(/Chanho Eom/g, "<b>Chanho Eom</b>").replace(/엄찬호/g, "<b>엄찬호</b>");
   const nPub = PUBS.filter(p => p.g === "intl" && p.t !== "u").length, nOth = PUBS.filter(p => p.g === "others").length, nPre = intl.filter(p => p.t === "u").length, nReg = PATS.filter(p => p.rid).length;
@@ -208,10 +212,10 @@
     let html = "";
     const pre = list.filter(p => p.t === "u" && p.g === "intl"), pub = list.filter(p => p.t !== "u" && p.g === "intl"), dom = list.filter(p => p.g !== "intl");
     if (pub.length) { const yy = [...new Set(pub.map(p => p.y))].sort((a, b) => b - a);
-      html += (f === "all" ? `<div class="yr">Conference & Journal Papers <small>${pub.filter(p => p.t === "c").length} conference · ${pub.filter(p => p.t === "j").length} journal</small></div>` : "") + yy.map(y => `<div class="${f === "all" ? "sub" : "yr"}">${y}</div>` + pub.filter(p => p.y === y).sort((a, b) => b.id.localeCompare(a.id)).map(row).join("")).join(""); }
+      html += (f === "all" ? `<div class="yr">Conference & Journal Papers <small>${pub.filter(p => p.t === "c").length} conference · ${pub.filter(p => p.t === "j").length} journal</small></div>` : "") + yy.map(y => `<div class="${f === "all" ? "sub" : "yr"}">${y}</div>` + pub.filter(p => p.y === y).sort(byDate).map(row).join("")).join(""); }
     if (pre.length) html += `<div class="yr">Preprints <small>${pre.length}</small></div>` + pre.map(row).join("");
     if (dom.length) { const yy = [...new Set(dom.map(p => p.y))].sort((a, b) => b - a);
-      html += yy.map(y => `<div class="yr">${y}</div>` + dom.filter(p => p.y === y).sort((a, b) => b.id.localeCompare(a.id)).map(row).join("")).join(""); }
+      html += yy.map(y => `<div class="yr">${y}</div>` + dom.filter(p => p.y === y).sort(byDate).map(row).join("")).join(""); }
     el.innerHTML = html || `<p class="empty">No results.</p>`;
     $$("#ych button").forEach(b => b.onclick = () => renderPubs(f, $(".search").value, b.dataset.y));
   }

@@ -33,6 +33,7 @@ window.LAB_PROF = {
       "International Conference on Electronics, Information, and Communication (ICEIC) 2026, Technical Program Committee Member",
       "IEIE Video Understanding & Processing Joint Summer School (대한전자공학회 영상이해/영상처리 연구회 합동 여름학교) 2025, Organizing Committee Member",
       "International Technical Conference on Circuits/Systems, Computers, and Communications (ITC-CSCC) 2025, Local Chair"]],
+    ["Public Sector Service", ["AI Expert Auditor, 2026 Public AI CCTV Transition Project of Gyeongsangnam-do, commissioned by the National Information Society Agency (NIA) (공공 AI CCTV 전환 사업 감리), Nov. 2026"]],
     ["Society Service", ["IEIE Collaborative Director (대한전자공학회 협동 이사) 2026"]]
   ],
   talks: [

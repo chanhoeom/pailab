@@ -584,3 +584,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nfc .faces{flex-wrap:wrap;gap:8px}
 .nfc .faces img{width:56px;height:56px}
 .nfc .faces{overflow:visible;padding-bottom:6px}
+
+a.coc{text-decoration:none;color:inherit;transition:.2s}
+a.coc:hover{border-color:var(--blue);transform:translateY(-1px)}
+.cl-w a{display:inline-block}

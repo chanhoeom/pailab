@@ -19,7 +19,8 @@
   const AW = [["ICCV", "iccv"], ["NeurIPS", "neurips"], ["IEIE", "ieie"], ["Yonsei", "yonsei"]];
   const awLogo = x => { const t = AW.find(a => x.includes(a[0])); return t ? `<img class="lg" src="assets/logo/${t[1]}.png" alt="">` : `<span class="lg ph0">🏆</span>`; };
   const CO2 = [["DeepMind", "deepmind", ""], ["ETH", "eth", ""], ["New York", "nyu", ""], ["Peking", "pku", "Peking Univ."], ["Science and Technology of China", "ustc", "USTC"], ["Polytechnic", "polyu", ""], ["Nankai", "nankai", ""], ["NAVER", "naver", ""], ["Lunit", "lunit", ""], ["Hyundai", "hyundai", ""]];
-  const coBadge = c => `<div class="cob"><span class="cobl">Collaboration</span>${c.split(/,\s*(?![^()]*\))/).map(n => { const x = CO2.find(k => n.includes(k[0])); return x ? `<span class="coc" title="${n}"><img src="assets/logo/${x[1]}.png" alt="${n}">${x[2] ? `<b>${x[2]}</b>` : ""}</span>` : `<span class="coc"><b>${n}</b></span>`; }).join("")}</div>`;
+  const ORG_URL = { deepmind: "https://deepmind.google/", eth: "https://ethz.ch/", nyu: "https://www.nyu.edu/", pku: "https://www.pku.edu.cn/", ustc: "https://www.ustc.edu.cn/", polyu: "https://www.polyu.edu.hk/", nankai: "https://www.nankai.edu.cn/", naver: "https://www.navercorp.com/", naver_clova: "https://clova.ai/", lunit: "https://www.lunit.io/", hyundai: "https://www.hyundai.com/", yonsei: "https://www.yonsei.ac.kr/", cau_logo: "https://www.cau.ac.kr/", SAIT: "https://www.sait.samsung.co.kr/", meta: "https://ai.meta.com/", zoom: "https://www.zoom.com/", qualcomm: "https://www.qualcomm.com/", lolps: "https://lol.ps/", neubility: "https://www.neubility.ai/" };
+  const coBadge = c => `<div class="cob"><span class="cobl">Collaboration</span>${c.split(/,\s*(?![^()]*\))/).map(n => { const x = CO2.find(k => n.includes(k[0])); return x ? `<a class="coc" href="${ORG_URL[x[1]] || "#"}" target="_blank" rel="noopener" title="${n}"><img src="assets/logo/${x[1]}.png" alt="${n}">${x[2] ? `<b>${x[2]}</b>` : ""}</a>` : `<span class="coc"><b>${n}</b></span>`; }).join("")}</div>`;
 
   function nav(cur) {
     return `<nav class="nav"><div class="wrap">
@@ -35,7 +36,7 @@
       <div><h4>Contact</h4><p>Prof. Chanho Eom<br>cheom@cau.ac.kr · ${PROF.tel}<br>${PROF.office}</p></div>
       <div class="copy">© 2026 Perceptual AI Lab, Chung-Ang University</div></div></footer>`;
   }
-  const head = (eb, h, p, more) => `<div class="head rv"><div><span class="eyebrow">${eb}</span><h2 style="margin-top:12px">${h}</h2></div>${more ? `<a class="more" href="#${more[0]}">${more[1]}</a>` : p ? `<p>${p}</p>` : ""}</div>`;
+  const head = (eb, h, p, more) => `<div class="head rv"><div><span class="eyebrow">${eb}</span>${h ? `<h2 style="margin-top:12px">${h}</h2>` : ""}</div>${more ? `<a class="more" href="#${more[0]}">${more[1]}</a>` : p ? `<p>${p}</p>` : ""}</div>`;
   const ph = (eb, h, p) => `<section class="ph"><div class="wrap"><span class="eyebrow">${eb}</span><h1 style="font-size:clamp(34px,4.6vw,54px);margin-top:12px">${h}</h1>${p ? `<p>${p}</p>` : ""}</div></section>`;
   const media = r => r.anim === "search" ? searchAnim() : r.media ? `<video src="${r.media}" poster="${r.poster}" muted loop autoplay playsinline></video>` : `<img src="${r.img}" alt="">`;
   const short = p => p.nm || (p.ti.includes(":") ? p.ti.split(":")[0] : (p.v || p.id));
@@ -169,7 +170,7 @@
         ${gi === 0 ? `<a class="per seat" href="#join" style="padding:24px 14px;display:flex;flex-direction:column;justify-content:center"><div class="plus" style="width:72px;height:72px;font-size:32px">+</div><h3>Open position</h3><p style="font-size:13px">This seat is waiting for you.</p><span class="ap">Apply →</span></a>` : ""}</div></div>`).join("")}
       <div class="grp"><h2>Alumni</h2><div class="xp">${W.LAB_ALUMNI.map(a => `<div class="x rv"><span class="lg ph0">🎓</span><div><h3>${a[0]}</h3><p>${a[1]} → ${a[2]}</p></div></div>`).join("")}</div></div>
       <div class="grp"><h2>Collaborators</h2><div class="collab">${W.LAB_COLLAB.map(a => { const c = [["DeepMind", "deepmind"], ["ETH", "eth"], ["NAVER CLOVA", "naver_clova"], ["Yonsei", "yonsei"], ["Chung-Ang", "cau_logo"], ["Samsung", "SAIT"], ["Nankai", "nankai"], ["Meta", "meta"], ["Zoom", "zoom"], ["Qualcomm", "qualcomm"], ["Lunit", "lunit"], ["PS Analytics", "lolps"], ["Neubility", "neubility"]].find(x => a[2].includes(x[0])); const nm = a[1] ? `<a href="${a[1]}" target="_blank" rel="noopener">${a[0]}</a>` : a[0];
-        return `<div class="cc rv"><div class="cl-w">${c ? `<img class="cl" src="assets/logo/${c[1]}.png" alt="">` : ""}</div><b>${nm}</b><span>${a[2]}</span></div>`; }).join("")}</div></div>
+        return `<div class="cc rv"><div class="cl-w">${c ? (ORG_URL[c[1]] ? `<a href="${ORG_URL[c[1]]}" target="_blank" rel="noopener" title="${a[2].replace(/<[^>]+>/g, "")}"><img class="cl" src="assets/logo/${c[1]}.png" alt=""></a>` : `<img class="cl" src="assets/logo/${c[1]}.png" alt="">`) : ""}</div><b>${nm}</b><span>${a[2]}</span></div>`; }).join("")}</div></div>
     </div></section>`;
 
   const IN = PUBS.filter(p => p.g === "intl"), OTH = PUBS.filter(p => p.g === "others"), DOM = PUBS.filter(p => p.g === "dom");
@@ -280,10 +281,10 @@
     <div><span class="eyebrow">Join us</span><h1 style="font-size:clamp(34px,4.6vw,54px);margin:12px 0 14px">Your seat is open.</h1>
     <p class="lead">${W.LAB_HOME.open}</p>
     </div></div></div></section>
-    <section class="sec"><div class="wrap">${head("Get to know us", "Watch, then say hi")}<div class="jv2">
+    <section class="sec"><div class="wrap">${head("Get to know us", "")}<div class="jv2">
       <a class="pst rv" href="${J.poster}" target="_blank" rel="noopener"><img class="poster" src="${J.poster}" alt="PAI Lab recruiting poster"><span>Recruiting poster ↗</span></a>
       <div class="vs">
-        <div class="rv"><div class="vbox"><video src="${J.video}" poster="assets/vid/intro_poster.jpg" controls preload="none" playsinline></video></div><div class="vc"><b>Meet the professor</b><span>Introduction video</span></div></div>
+        <div class="rv"><div class="vbox"><video src="${J.video}" poster="assets/vid/intro_poster.jpg" controls preload="none" playsinline></video></div><div class="vc"><b>Meet the professor · 2 min</b><span>Prof. Eom introduces the lab, our research, and what it is like to work with us.</span></div></div>
         <div class="rv"><div class="vbox"><video src="assets/vid/openlab.mp4" poster="assets/vid/openlab_poster.jpg" controls preload="none" playsinline></video></div><div class="vc"><b>Open Lab 2023 · 10 min</b><span>Who we are, what Re-ID and video retrieval are, and where they are used. <a href="https://drive.google.com/file/d/1JYIeWhL5-7nAzkzuuNsHYe9sNBkO8_hN/view" target="_blank" rel="noopener">Watch in HD ↗</a></span></div></div>
       </div></div></div></section>
     <section class="sec soft"><div class="wrap">${head("Open positions", "Pick your seat")}${seats(1)}

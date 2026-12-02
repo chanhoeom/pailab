@@ -284,7 +284,7 @@
     <section class="sec"><div class="wrap">${head("Get to know us", "")}<div class="jv2">
       <a class="pst rv" href="${J.poster}" target="_blank" rel="noopener"><img class="poster" src="${J.poster}" alt="PAI Lab recruiting poster"><span>Recruiting poster ↗</span></a>
       <div class="vs">
-        <div class="rv"><div class="vbox"><video src="${J.video}" poster="assets/vid/intro_poster.jpg" controls preload="none" playsinline></video></div><div class="vc"><b>Meet the professor · 2 min</b><span>Prof. Eom introduces the lab, our research, and what it is like to work with us.</span></div></div>
+        <div class="rv"><div class="vbox"><video src="${J.video}" poster="assets/vid/intro_poster.jpg" controls preload="none" playsinline></video></div><div class="vc"><b>Lab Introduction · 2 min</b><span>A short introduction to PAI Lab and our research by Prof. Chanho Eom.</span></div></div>
         <div class="rv"><div class="vbox"><video src="assets/vid/openlab.mp4" poster="assets/vid/openlab_poster.jpg" controls preload="none" playsinline></video></div><div class="vc"><b>Open Lab 2023 · 10 min</b><span>Who we are, what Re-ID and video retrieval are, and where they are used. <a href="https://drive.google.com/file/d/1JYIeWhL5-7nAzkzuuNsHYe9sNBkO8_hN/view" target="_blank" rel="noopener">Watch in HD ↗</a></span></div></div>
       </div></div></div></section>
     <section class="sec soft"><div class="wrap">${head("Open positions", "Pick your seat")}${seats(1)}

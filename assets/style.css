@@ -599,3 +599,7 @@ a.coc:hover{border-color:var(--blue);transform:translateY(-1px)}
 .step .papers{border-top:1px dashed var(--line);padding-top:12px;margin-top:auto}
 .rcard .kws{margin-top:16px}
 .rcard .foot{margin-top:16px;padding-top:0}
+/* tag palette v2: topics neutral, papers = venue badge + title */
+.kws span{color:var(--ink2);background:#eef2f7;font-weight:600}
+.step .pp,.rcard .pp{background:#fff;border:1px solid #dfe5ee;color:var(--ink);padding:3px 9px 3px 3px;display:inline-flex;align-items:center;gap:6px}
+.step .pp i,.rcard .pp i{background:#e8effc;color:var(--blue);font-weight:750;font-size:11px;padding:2px 6px;border-radius:6px}

@@ -279,7 +279,7 @@
     return `<section class="sec soft" style="padding-top:64px"><div class="wrap"><div class="join">${puang()}
     <div><span class="eyebrow">Join us</span><h1 style="font-size:clamp(34px,4.6vw,54px);margin:12px 0 14px">Your seat is open.</h1>
     <p class="lead">${W.LAB_HOME.open}</p>
-    <div class="why">${[["CVPR · NeurIPS", "Publish at top venues"], ["CCTV · Drones", "Real cameras, real robots, real field tests"], ["DeepMind · ETH", "Global collaborators"], [`${PJ.ongoing.length} projects`, "Funded research"]].map(w => `<div><b>${w[0]}</b><span>${w[1]}</span></div>`).join("")}</div></div></div></div></section>
+    </div></div></div></section>
     <section class="sec"><div class="wrap">${head("Get to know us", "Watch, then say hi")}<div class="jv2">
       <a class="pst rv" href="${J.poster}" target="_blank" rel="noopener"><img class="poster" src="${J.poster}" alt="PAI Lab recruiting poster"><span>Recruiting poster ↗</span></a>
       <div class="vs">

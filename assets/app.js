@@ -168,12 +168,12 @@
         <div class="ct">${p[4] ? `<a class="em" href="mailto:${p[4]}@cau.ac.kr">${p[4]}@cau.ac.kr</a>` : ""}${p[5] ? `<a class="hp" href="${p[5]}" target="_blank" rel="noopener">Homepage ↗</a>` : `<span class="hp" style="visibility:hidden">Homepage</span>`}</div></div></div>`).join("")}
         ${gi === 0 ? `<a class="per seat" href="#join" style="padding:24px 14px;display:flex;flex-direction:column;justify-content:center"><div class="plus" style="width:72px;height:72px;font-size:32px">+</div><h3>Open position</h3><p style="font-size:13px">This seat is waiting for you.</p><span class="ap">Apply →</span></a>` : ""}</div></div>`).join("")}
       <div class="grp"><h2>Alumni</h2><div class="xp">${W.LAB_ALUMNI.map(a => `<div class="x rv"><span class="lg ph0">🎓</span><div><h3>${a[0]}</h3><p>${a[1]} → ${a[2]}</p></div></div>`).join("")}</div></div>
-      <div class="grp"><h2>Collaborators</h2><div class="collab">${W.LAB_COLLAB.map(a => { const c = [["DeepMind", "deepmind"], ["ETH", "eth"], ["NAVER CLOVA", "naver_clova"], ["Yonsei", "yonsei"], ["Chung-Ang", "cau_logo"], ["Samsung", "SAIT"], ["Nankai", "nankai"], ["Meta", "meta"], ["Zoom", "zoom"], ["Qualcomm", "qualcomm"], ["Lunit", "lunit"]].find(x => a[2].includes(x[0])); const nm = a[1] ? `<a href="${a[1]}" target="_blank" rel="noopener">${a[0]}</a>` : a[0];
+      <div class="grp"><h2>Collaborators</h2><div class="collab">${W.LAB_COLLAB.map(a => { const c = [["DeepMind", "deepmind"], ["ETH", "eth"], ["NAVER CLOVA", "naver_clova"], ["Yonsei", "yonsei"], ["Chung-Ang", "cau_logo"], ["Samsung", "SAIT"], ["Nankai", "nankai"], ["Meta", "meta"], ["Zoom", "zoom"], ["Qualcomm", "qualcomm"], ["Lunit", "lunit"], ["PS Analytics", "lolps"], ["Neubility", "neubility"]].find(x => a[2].includes(x[0])); const nm = a[1] ? `<a href="${a[1]}" target="_blank" rel="noopener">${a[0]}</a>` : a[0];
         return `<div class="cc rv"><div class="cl-w">${c ? `<img class="cl" src="assets/logo/${c[1]}.png" alt="">` : ""}</div><b>${nm}</b><span>${a[2]}</span></div>`; }).join("")}</div></div>
     </div></section>`;
 
   const IN = PUBS.filter(p => p.g === "intl"), OTH = PUBS.filter(p => p.g === "others"), DOM = PUBS.filter(p => p.g === "dom");
-  const TABS = [["all", "All", IN.length], ["u", "Preprints", IN.filter(p => p.t === "u").length], ["c", "Conference", IN.filter(p => p.t === "c").length], ["j", "Journal", IN.filter(p => p.t === "j").length], ["oth", "Others", OTH.length], ["dom", "Domestic", DOM.length], ["pat", "Patents", PATS.length]];
+  const TABS = [["all", "All", IN.length], ["c", "Conference", IN.filter(p => p.t === "c").length], ["j", "Journal", IN.filter(p => p.t === "j").length], ["u", "Preprints", IN.filter(p => p.t === "u").length], ["oth", "Others", OTH.length], ["dom", "Domestic", DOM.length], ["pat", "Patents", PATS.length]];
   V.publications = () => ph("Publications", "Papers & patents", `${IN.filter(p => p.t !== "u").length} international papers (${IN.filter(p => p.t === "c").length} conference · ${IN.filter(p => p.t === "j").length} journal) and ${nPre} preprints, plus ${OTH.length} papers at other venues, ${DOM.length} domestic papers and ${PATS.length} patents (${nReg} registered). <b>*</b> equal contribution · <b>†</b> co-corresponding.`) +
     `<section class="sec" style="padding-top:20px"><div class="wrap">
       <div class="tools">${TABS.map((t, i) => `<button class="tab ${i ? "" : "on"}" data-f="${t[0]}">${t[1]} <b>${t[2]}</b></button>`).join("")}
@@ -207,9 +207,9 @@
     const list = base.filter(p => hit(p) && (!yr || p.y == yr));
     let html = "";
     const pre = list.filter(p => p.t === "u" && p.g === "intl"), pub = list.filter(p => p.t !== "u" && p.g === "intl"), dom = list.filter(p => p.g !== "intl");
-    if (pre.length) html += `<div class="yr">Preprints <small>${pre.length}</small></div>` + pre.map(row).join("");
     if (pub.length) { const yy = [...new Set(pub.map(p => p.y))].sort((a, b) => b - a);
       html += (f === "all" ? `<div class="yr">Conference & Journal Papers <small>${pub.filter(p => p.t === "c").length} conference · ${pub.filter(p => p.t === "j").length} journal</small></div>` : "") + yy.map(y => `<div class="${f === "all" ? "sub" : "yr"}">${y}</div>` + pub.filter(p => p.y === y).sort((a, b) => b.id.localeCompare(a.id)).map(row).join("")).join(""); }
+    if (pre.length) html += `<div class="yr">Preprints <small>${pre.length}</small></div>` + pre.map(row).join("");
     if (dom.length) { const yy = [...new Set(dom.map(p => p.y))].sort((a, b) => b - a);
       html += yy.map(y => `<div class="yr">${y}</div>` + dom.filter(p => p.y === y).sort((a, b) => b.id.localeCompare(a.id)).map(row).join("")).join(""); }
     el.innerHTML = html || `<p class="empty">No results.</p>`;

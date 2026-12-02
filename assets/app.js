@@ -101,7 +101,6 @@
       <span class="bn-eb">CHUNG-ANG UNIVERSITY · GSAIM</span>
       <h1>Perceptual <span>AI</span> Lab</h1>
       <p>AI that sees, searches, and acts: from city CCTV to drones in the sky.</p>
-      <div class="bn-chips">${["Re-ID", "Anomaly Detection", "Multimodal Search", "Video Agents", "Drone VLA"].map(c => `<span>${c}</span>`).join("")}</div>
       <div class="btns"><a class="btn pri" href="#research">Our research</a><a class="btn ghost" href="#join">Join the lab →</a></div>
     </div></div>
     <div class="bn-cap">👋 Say hi to our lab, filmed by our own drone</div>
@@ -115,7 +114,7 @@
 
   <section class="sec soft"><div class="wrap">${head("Research", "See → Search → Reason → Act", "", ["research", "All research"])}
     <div class="flow">${L.research.map((r, i) => `<div class="step rv"><div class="m">${media(r)}<span class="num">0${i + 1}</span></div>
-      <div class="b"><span class="k">${r.k}</span><h3>${r.t}</h3><p>${r.d}</p><div class="papers">${r.papers.map(p => `<span class="pp"><i>${p[0]}</i> ${p[1]}</span>`).join("")}</div></div></div>`).join("")}</div></div></section>
+      <div class="b"><span class="k">${r.k}</span><h3>${r.t}</h3><p>${r.d}</p>${(r.kw || []).length ? `<div class="kws">${r.kw.map(k => `<span>${k}</span>`).join("")}</div>` : ""}<div class="papers">${r.papers.map(p => `<span class="pp"><i>${p[0]}</i> ${p[1]}</span>`).join("")}</div></div></div>`).join("")}</div></div></section>
 
   <section class="sec"><div class="wrap">${head("Impact", "Research that leaves the lab", "Our models run on city cameras and real robots.")}
     <div class="hl">${L.highlights.map(h => `<div class="card rv"><div class="m">${h.clip ? `<a class="clip" href="https://www.youtube.com/watch?v=${h.youtube}" target="_blank" rel="noopener"><video src="${h.clip}" poster="${h.cposter}" muted loop autoplay playsinline></video><small>▶ Full video · Boston Dynamics</small></a>` : h.youtube ? `<a class="yt" href="https://www.youtube.com/watch?v=${h.youtube}" target="_blank" rel="noopener"><span class="play"></span><b>Watch on YouTube</b><small>Boston Dynamics official channel</small></a>` : `<img src="${h.img}" alt="">`}</div>
@@ -136,7 +135,7 @@
   V.research = () => ph("Research", "One idea, four steps.", "We started with finding people in CCTV. That became search, then agents, and now robots that act.") +
     `<section class="sec"><div class="wrap" style="display:grid;gap:22px">${L.research.map((r, i) => `<div class="card rv rcard">
       <div class="m">${media(r)}</div>
-      <div class="b" style="padding:34px;justify-content:center"><span class="k">0${i + 1} · ${r.k}</span><h2 style="font-size:30px">${r.t}</h2><p style="font-size:16px">${r.d}</p>
+      <div class="b" style="padding:34px;justify-content:center"><span class="k">0${i + 1} · ${r.k}</span><h2 style="font-size:30px">${r.t}</h2><p style="font-size:16px">${r.d}</p>${(r.kw || []).length ? `<div class="kws">${r.kw.map(k => `<span>${k}</span>`).join("")}</div>` : ""}
       <div class="foot">${r.papers.map(p => `<span class="pp"><i>${p[0]}</i> ${p[1]}</span>`).join("")}</div></div></div>`).join("")}
       <div class="card rv" style="margin-top:18px"><div class="b" style="padding:30px"><span class="k">Welcome</span><p style="font-size:16px">${W.LAB_HOME.welcome}</p></div></div></div></section>`;
 

@@ -588,3 +588,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 a.coc{text-decoration:none;color:inherit;transition:.2s}
 a.coc:hover{border-color:var(--blue);transform:translateY(-1px)}
 .cl-w a{display:inline-block}
+
+.kws{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.kws span{font-size:12.5px;font-weight:600;color:var(--blue);background:rgba(59,91,219,.08);padding:4px 10px;border-radius:999px}
+.rcard .kws span{font-size:13.5px}
+.kws::before,.step .papers::before,.rcard .foot::before{flex-basis:100%;font-size:10.5px;font-weight:800;letter-spacing:1.4px;color:#8a94a6;margin-bottom:1px}
+.kws::before{content:"RESEARCH TOPICS"}
+.step .papers::before,.rcard .foot::before{content:"KEY PAPERS"}
+.step .kws{margin-top:4px}
+.step .papers{border-top:1px dashed var(--line);padding-top:12px;margin-top:auto}
+.rcard .kws{margin-top:16px}
+.rcard .foot{margin-top:16px;padding-top:0}

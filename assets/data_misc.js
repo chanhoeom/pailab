@@ -6,6 +6,7 @@ window.LAB_HOME = {
 };
 
 window.LAB_NEWS = [
+  ["26.12.02", "🔥", "Our lab has a paper in AAAI 2027."],
   ["26.09.25", "🔥", "Our lab has a paper in NeurIPS 2026."],
   ["26.09.01", "🐥", "Three M.S. students (Taerim Kim, Seunghun You, Hayun Lee) have joined our lab."],
   ["26.07.28", "👨🏻‍🏫", 'Prof. Eom was invited to give a talk at the Nankai University International E-Forum on Artificial Intelligence and Robotics (<a href="https://ai.nankai.edu.cn/info/1021/6641.htm">link</a>).'],

@@ -13,7 +13,7 @@ window.LAB = {
 
   research: [
     { k: "SEE", kw: ["Person Re-ID", "Person Search", "Video Anomaly Detection", "Domain Generalization"], t: "Video surveillance", d: "Find people and unusual events in CCTV video.", media: "assets/vid/see.mp4", poster: "assets/vid/see_poster.jpg",
-      papers: [["ICCV'21", "STMN"], ["TPAMI'22", "IS-GAN"], ["Preprint'26", "CORE-VAD"]] },
+      papers: [["ICCV'21", "STMN"], ["TPAMI'22", "IS-GAN"], ["AAAI'27", "CORE-VAD"]] },
     { k: "SEARCH", kw: ["Text-Image Retrieval", "Video Retrieval", "Audio-Visual Retrieval", "Composed Retrieval"], t: "Multimodal retrieval", d: "Search images, video and audio with words.", anim: "search", img: "assets/img/search.jpg",
       papers: [["NeurIPS'26", "TF-PRVR"], ["CVPR'25", "GOAL"], ["TIP'26", "FAST-GOAL"]] },
     { k: "REASON", kw: ["Video Agents", "Multi-Camera Reasoning", "Vision-Language Models"], t: "Agentic AI", d: "Agents that watch many cameras and answer questions.", media: "assets/vid/reason.mp4", poster: "assets/vid/reason_poster.jpg",
@@ -31,9 +31,10 @@ window.LAB = {
       img: "assets/gal/251019_4.jpg", pills: [["", "ICCV 2025"], ["ok", "Highlight ✓"]] }
   ],
 
-  selected: ["C019", "C011", "C007", "J009", "C013", "J002"],
+  selected: ["C020", "C019", "C011", "C007", "J009", "C013"],
 
   news: [
+    ["26.12.02", "<b>AAAI 2027</b> paper accepted (CORE-VAD)"],
     ["26.09.25", "<b>NeurIPS 2026</b> paper accepted (TF-PRVR)"],
     ["26.09.01", "Three new M.S. students joined the lab"],
     ["26.07.28", "Invited talk at Nankai University E-Forum"],

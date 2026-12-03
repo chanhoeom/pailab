@@ -636,7 +636,7 @@ a.coc:hover{border-color:var(--blue);transform:translateY(-1px)}
 .mchip.j i{color:#6b7f9e}
 .mchip b{display:block;font-size:13.5px;margin-top:2px;overflow-wrap:anywhere}
 .mchip.c{border-left:3px solid var(--blue)}.mchip.j{border-left:3px solid #c9d6ea}
-.mchip.hi{background:#fff8ec;border-color:#f2d39b}.mchip.hi b:after{content:" ★";color:#d68a00}
+.mchip.hi{background:#fff8ec;border-color:#f2d39b}.mchip.hi b:after{content:" 🏆"}
 .anim.go .mchip,.anim.go .mfound{opacity:1;transform:none}
 .mfound{opacity:0;transition:opacity .6s .5s}
 .anim.go .mcol:nth-child(1) .mchip{transition-delay:.2s}.anim.go .mcol:nth-child(2) .mchip{transition-delay:.3s}.anim.go .mcol:nth-child(3) .mchip{transition-delay:.4s}.anim.go .mcol:nth-child(4) .mchip{transition-delay:.5s}.anim.go .mcol:nth-child(6) .mchip{transition-delay:.8s}.anim.go .mcol:nth-child(7) .mchip{transition-delay:.95s}.anim.go .mcol:nth-child(8) .mchip{transition-delay:1.1s}
@@ -968,3 +968,7 @@ a.coc:hover{border-color:var(--blue);transform:translateY(-1px)}
 @media (max-width:700px){.lab3 .ls-scr b{font-size:7px}}
 .lab3 .ls-eq{opacity:0;animation:lsEq 10s infinite}.lab3 .ls-eq.e2{animation-delay:.8s}.lab3 .ls-eq.e3{animation-delay:1.6s}.lab3 .ls-eq.e4{animation-delay:2.6s}
 @keyframes lsEq{0%{opacity:0}6%,88%{opacity:1}96%,100%{opacity:0}}
+/* milestone award legend */
+.pubt .b{position:relative}.pubt .tlgd{position:absolute;top:12px;right:20px;font-size:10.5px;font-weight:600;color:var(--muted)}
+.tline .taw{font-size:.85em;cursor:help}
+.card.pubt{overflow:visible;z-index:5}.sec:has(.tdot:hover){z-index:60}

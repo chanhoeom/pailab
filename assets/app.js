@@ -318,7 +318,7 @@ window.labScene = function (list) {
   function pubBoard() {
     const T = /^(CVPR|ICCV|ECCV|NeurIPS|AAAI|ICLR|ICML)\b/, JN = /^(IEEE TPAMI|IEEE TIP|IEEE TCSVT|Pattern Recognition|IEEE T-ITS)/;
     const sel = IN.filter(p => p.t !== "u" && ((T.test(p.v || "") && !/Workshop/i.test(p.v || "")) || JN.test(p.v || "")));
-    const nm = p => { const h = p.ti.split(":")[0]; return p.nm || (h.length <= 14 ? h : (p.img || "").split("-").slice(2).join("-") || h); };
+    const nm = p => { const h = p.ti.split(":")[0].replace("⚽", ""); return p.nm || (h.length <= 14 ? h : (p.img || "").split("-").slice(2).join("-") || h); };
     const vs = p => (p.v || "").replace(/^IEEE\s+/, "").replace(/\s*(19|20)(\d\d)(\s+Findings)?$/, "").replace("Pattern Recognition", "PR") + (p.v && /\d{4}/.test(p.v) ? `'${p.v.match(/\d{4}/)[0].slice(2)}` : `'${String(p.y).slice(2)}`);
     const ys = [...new Set(sel.map(p => p.y))].sort();
     const col = y => `<div class="mcol"><div class="myr">${y}</div>${sel.filter(p => p.y === y).sort((a, b) => (b.aw ? 1 : 0) - (a.aw ? 1 : 0) || (a.t > b.t ? 1 : -1)).map(p => `<div class="mchip ${p.t}${p.aw ? " hi" : ""}"><i>${vs(p)}</i><b>${nm(p)}</b></div>`).join("")}</div>`;
@@ -357,10 +357,10 @@ window.labScene = function (list) {
     if (ST === "A") return `<section class="sec soft" style="padding:28px 0 26px"><div class="wrap">${logos}</div></section>`;
     if (ST === "C") {
       const rep = y => { const L = sel.filter(p => p.y === y); return [L.find(p => p.aw) || L.find(p => p.hi && p.t === "c") || L.find(p => p.t === "c") || L[0], L]; };
-      const dot = y => { const [r, L] = rep(y); return `<div class="tdot" data-vk="${[...new Set(L.map(vkey))].join(" ")}"><div class="tyr">${y}</div><i></i><div class="tlab"><em>${vs(r)}</em><b>${nm(r)}${r.aw ? " ★" : ""}</b>${L.length > 1 ? `<span class="tmore">+${L.length - 1}</span>` : ""}</div>
-        ${L.length > 1 ? `<div class="tpop">${L.map(p => `<div><em>${vs(p)}</em> ${nm(p)}${p.aw ? " ★" : ""}</div>`).join("")}</div>` : ""}</div>`; };
+      const dot = y => { const [r, L] = rep(y); return `<div class="tdot" data-vk="${[...new Set(L.map(vkey))].join(" ")}"><div class="tyr">${y}</div><i></i><div class="tlab"><em>${vs(r)}</em><b>${nm(r)}${r.aw ? ` <span class="taw" title="${r.aw}">🏆</span>` : ""}</b>${L.length > 1 ? `<span class="tmore">+${L.length - 1}</span>` : ""}</div>
+        ${L.length > 1 ? `<div class="tpop">${L.map(p => `<div><em>${vs(p)}</em> ${nm(p)}${p.aw ? ` <span class="taw" title="${p.aw}">🏆</span>` : ""}</div>`).join("")}</div>` : ""}</div>`; };
       return `<section class="sec soft" style="padding:28px 0 26px"><div class="wrap">${logos}
-        <div class="card rv anim pubt"><div class="b"><span class="k">Milestones</span>
+        <div class="card rv anim pubt"><div class="b"><span class="k">Milestones</span><span class="tlgd">🏆 Award or Highlight paper</span>
         <div class="tline">${pre.map(dot).join("")}<div class="tdot found"><div class="tyr">2023</div><i></i><div class="tlab"><b>PAI Lab opens</b></div></div>${post.map(dot).join("")}</div></div></div></div></section>`;
     }
     return `<section class="sec soft" style="padding:44px 0 40px"><div class="wrap">
@@ -368,7 +368,7 @@ window.labScene = function (list) {
         <div class="vlogos">${LG.map(([f, l], i) => `<div class="vl" style="transition-delay:${i * 90}ms"><img src="assets/logo/${f}.png" alt="${l}"><span>${l}</span></div>`).join("")}</div></div></div>
       <div class="card rv anim pubm"><div class="b"><span class="k">Milestones</span><h3>Selected papers at top venues</h3>
         <div class="mline">${pre.map(col).join("")}<div class="mcol found"><div class="myr">2023</div><div class="mfound">PAI Lab opens<br>at Chung-Ang Univ.</div></div>${post.map(col).join("")}</div>
-        <div class="lgd"><span><i class="o"></i>Conference</span><span><i class="c"></i>Journal</span><span>★ Award paper</span></div></div></div>
+        <div class="lgd"><span><i class="o"></i>Conference</span><span><i class="c"></i>Journal</span><span>🏆 Award or Highlight paper</span></div></div></div>
     </div></section>`;
   }
   V.publications = () => ph("Publications", "Papers & patents", `Papers, preprints and patents from our lab.<br><span class="plg"><b>*</b> equal contribution · <b>†</b> co-corresponding</span>`) + pubBoard() +

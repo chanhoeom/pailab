@@ -9,7 +9,7 @@ window.LAB = {
     { n: "3", l: "Tech transfers", s: "Deployed with Bucheon City" }
   ],
 
-  venues: ["NeurIPS", "CVPR", "ICCV", "ECCV", "AAAI", "ICLR", "ICASSP", "TPAMI", "TIP", "TCSVT"],
+  venues: ["NeurIPS", "CVPR", "ICCV", "ECCV", "AAAI", "ICLR Workshop", "ICASSP", "TPAMI", "TIP", "TCSVT"],
 
   research: [
     { k: "SEE", kw: ["Person Re-ID", "Person Search", "Video Anomaly Detection", "Domain Generalization"], t: "CCTV AI", d: "Find people and unusual events in CCTV video.", media: "assets/vid/see.mp4", poster: "assets/vid/see_poster.jpg",
@@ -109,7 +109,7 @@ window.LAB = {
     { id: "U013", y: 0, t: "u", ti: "SENOVA: Sample-Efficient Base-to-Novel Adaptation for Directional Open-Vocabulary Change Detection", au: "Yan Xu, Minghua Wang, Xin Zhao, Xiaobin Liu, Yongjian Deng, and Chanho Eom", co: "Nankai Univ." },
     { id: "U012", y: 0, t: "u", ti: "Gravity and Flight: Learning to Navigate Fine-Grained Remote Sensing Scenes", au: "Yuheng Zong, Minghua Wang, Xin Zhao, Xiaobin Liu, Yongjian Deng, and Chanho Eom", co: "Nankai Univ." },
     { id: "U011", y: 0, t: "u", ti: "Panoptes: Towards Compositional and Continuous Multi-Camera Surveillance", au: "Giyeol Kim*, Youngkyun Jang*, and Chanho Eom", co: "Google DeepMind" },
-    { id: "U010", y: 0, t: "u", ti: "Preflight: Risk-Aware Decoding for Drone Vision-Language-Action Models", au: "Jinseong Kim*, Soonhyung Kwon*, Sunghwan Hong*, and Chanho Eom", co: "ETH Zurich" },
+    { id: "U010", y: 0, t: "u", ti: "Preflight: Collision-Aware Decoding for Drone Vision-Language-Action Models", au: "Jinseong Kim*, Soonhyung Kwon*, Sunghwan Hong*, and Chanho Eom", co: "ETH Zurich" },
     { id: "U009", y: 0, t: "u", ti: "Flygon: Latent World Models for Drone Vision-Language Navigation", au: "Hyungyu Choi, Xiaobin Liu, and Chanho Eom", co: "Nankai Univ." },
     { id: "U008", y: 0, t: "u", ti: "CORE-VAD: Context-aware Video Anomaly Detection under Label Shift", au: "Juhyun Park, Giyeol Kim, and Chanho Eom" },
     { id: "U007", y: 0, t: "u", ti: "HyperSPR: Hyperbolic Surgical Phase Recognition", au: "Hyungyu Choi and Chanho Eom" },

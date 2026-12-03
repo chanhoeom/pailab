@@ -302,7 +302,7 @@
     if (k === "faculty") k = "professor";
     if (!V[k]) k = "home";
     document.getElementById("app").innerHTML = nav(k) + `<main>${V[k]()}</main>` + foot();
-    document.title = k === "home" ? "PAI Lab · Chung-Ang University" : `${k[0].toUpperCase() + k.slice(1)} · PAI Lab`;
+    document.title = k === "home" ? "Perceptual AI Lab @CAU" : `${k[0].toUpperCase() + k.slice(1)} · Perceptual AI Lab @CAU`;
     window.scrollTo(0, 0);
     countUp(document); $$(".sa").forEach(runSearch);
     $(".burger").onclick = () => $(".links").classList.toggle("open");

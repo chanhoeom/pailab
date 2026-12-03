@@ -271,7 +271,6 @@ window.labScene = function (list) {
   <section class="sec soft" id="joinsec" style="padding:56px 0 40px"><div class="wrap tj">
     <div class="nfc tjt">${head("Team", "Meet the team", "", ["people", "Everyone"])}<img class="rv tph" src="assets/img/membership.jpg" alt="PAI Lab team"></div>
     <div class="tjj"><span class="eyebrow">Join us</span><h2 style="margin:12px 0 22px">Your seat is open.</h2>${seats()}</div>
-    <a class="lab3w" href="#people" aria-label="Meet the team">${window.labScene(PEOPLE[0].list)}</a>
   </div></section>`;
 
   V.research = () => ph("Research", "One idea, four steps.", `It started with finding people in CCTV video. Now it flies on drones.`) +
@@ -304,7 +303,8 @@ window.labScene = function (list) {
   };
 
   V.people = () => ph("Team", "The team", `Meet the students behind the work.`) +
-    `<section class="sec" style="padding-top:56px"><div class="wrap">
+    `<section class="sec" style="padding-top:40px"><div class="wrap">
+      <div class="lab3w" style="margin:0 0 48px">${window.labScene(PEOPLE[0].list)}</div>
       ${PEOPLE.map((g, gi) => `<div class="grp"><h2>${g.g} <small>${g.list.length}</small></h2><div class="ppl">${g.list.map(p => `<div class="per rv"><img src="assets/people/${p[1]}.jpg" alt="${p[0]}" loading="lazy"><div class="b"><h3>${p[0]}</h3><div class="t">${p[2]}</div>
         <div class="ct">${p[4] ? `<a class="em" href="mailto:${p[4]}@cau.ac.kr">${p[4]}@cau.ac.kr</a>` : ""}${p[5] ? `<a class="hp" href="${p[5]}" target="_blank" rel="noopener">Homepage ↗</a>` : `<span class="hp" style="visibility:hidden">Homepage</span>`}</div></div></div>`).join("")}
         ${gi === 0 ? `<a class="per seat" href="#join" style="padding:24px 14px;display:flex;flex-direction:column;justify-content:center"><div class="plus pp" style="width:72px;height:72px"><img class="pq" src="assets/img/puang.png" alt=""><i class="pb">+</i></div><h3>Open position</h3><p style="font-size:13px">This seat is waiting for you.</p><span class="ap">Apply →</span></a>` : ""}</div></div>`).join("")}

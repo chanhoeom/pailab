@@ -12,7 +12,7 @@ window.LAB = {
   venues: ["NeurIPS", "CVPR", "ICCV", "ECCV", "ICLR", "ICASSP", "TPAMI", "TIP", "TCSVT"],
 
   research: [
-    { k: "SEE", kw: ["Person Re-ID", "Person Search", "Video Anomaly Detection", "Domain Generalization"], t: "Video surveillance", d: "Find people and unusual events in CCTV video.", media: "assets/vid/see.mp4", poster: "assets/vid/see_poster.jpg",
+    { k: "SEE", kw: ["Person Re-ID", "Person Search", "Video Anomaly Detection", "Domain Generalization"], t: "CCTV AI", d: "Find people and unusual events in CCTV video.", media: "assets/vid/see.mp4", poster: "assets/vid/see_poster.jpg",
       papers: [["ICCV'21", "STMN"], ["TPAMI'22", "IS-GAN"], ["AAAI'27", "CORE-VAD"]] },
     { k: "SEARCH", kw: ["Text-Image Retrieval", "Video Retrieval", "Audio-Visual Retrieval", "Composed Retrieval"], t: "Retrieval", d: "Search images, video and audio with words.", anim: "search", img: "assets/img/search.jpg",
       papers: [["NeurIPS'26", "TF-PRVR"], ["CVPR'25", "GOAL"], ["TIP'26", "FAST-GOAL"]] },
@@ -23,7 +23,7 @@ window.LAB = {
   ],
 
   highlights: [
-    { k: "Technology transfer", t: "From lab to city streets", d: "3 video AI technologies transferred to CUDO and field-tested with Bucheon City.",
+    { k: "Technology transfer", t: "CCTV AI transferred to CUDO", d: "3 CCTV technologies, now field-tested with Bucheon City:",
       img: "assets/img/mou2.jpg", pills: [["ok", "VLM-based CCTV anomaly analysis"], ["ok", "Domain-generalized person Re-ID"], ["ok", "Text-to-image person Re-ID"]] },
     { k: "Robotics", t: "Re-ID on a Boston Dynamics robot", d: "Our person re-identification model runs on Spot, the four-legged robot.",
       youtube: "zFUHi3_oiXk", clip: "assets/vid/spot.mp4", cposter: "assets/vid/spot_poster.jpg", pills: [["", "Person Re-ID"], ["", "Spot"]] },

@@ -47,8 +47,19 @@
   const vy = p => p.v && p.t === "j" && p.y && !/\d{4}/.test(p.v) ? `${p.v} ${p.y}` : p.v;
   const thumb = p => p.img ? (p.vid ? `<video src="assets/pub/${p.img}.mp4" poster="assets/pub/${p.img}.jpg" muted loop autoplay playsinline></video>` : `<img src="assets/pub/${p.img}.jpg" alt="" loading="lazy">`)
     : `<div class="ttl"><b>${short(p).replace(/\s*\(.*/, "")}</b><small>${p.g === "dom" ? "Domestic" : p.v || ""}</small></div>`;
-  const LBL = { arxiv: "arXiv", paper: "Paper", project: "Project", code: "Code", demo: "Demo", video: "Video", talk: "Talk" };
-  const links = p => p.L ? `<div class="lk">${Object.entries(p.L).map(([k, u]) => `<a class="${k}" href="${u}" target="_blank" rel="noopener">${LBL[k] || k}</a>`).join("")}</div>` : "";
+  const LBL = { arxiv: "arXiv", paper: "Paper", project: "Project", code: "Code", demo: "Demo", video: "Video", talk: "Talk", poster: "Poster" };
+  const SV = (d, vb = "0 0 24 24") => `<svg viewBox="${vb}" aria-hidden="true">${d}</svg>`;
+  const LKI = {
+    arxiv: '<img class="lki" src="assets/img/arxiv_icon.png" alt="">',
+    paper: SV('<path d="M6 2h8l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v5h5M9 13h7M9 17h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
+    project: SV('<circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19" fill="none" stroke="currentColor" stroke-width="1.8"/>'),
+    code: SV('<path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/>'),
+    video: SV('<rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="currentColor"/><path d="M10 9v6l5.2-3z" fill="#fff"/>'),
+    demo: SV('<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/>'),
+  };
+  LKI.talk = LKI.video;
+  LKI.poster = SV('<rect x="3.5" y="2.5" width="17" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 7h10M7 11h10M7 15h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>');
+  const links = p => p.L ? `<div class="lk">${Object.entries(p.L).map(([k, u]) => `<a class="${k}" href="${u}" target="_blank" rel="noopener"${/\.mp4$/.test(u) ? ` data-play="${u}"` : /\.(jpe?g|png)$/.test(u) ? ` data-view="${u}"` : ""}>${LKI[k] || ""}${LBL[k] || k}</a>`).join("")}</div>` : "";
 
   function pubCard(p) {
     return `<a class="pub rv" href="#publications"><div class="m">${thumb(p)}</div>
@@ -87,9 +98,9 @@
     })();
   }
   function countUp(scope) {
-    const els = $$("[data-n]", scope); if (!els.length) return;
+    const els = $$("[data-n]", scope);
     const run = el => { const to = +el.dataset.n, t0 = performance.now(), dur = 1400; const f = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
-    if (!("IntersectionObserver" in W)) { els.forEach(e => e.textContent = e.dataset.n); return; }
+    if (!("IntersectionObserver" in W)) { els.forEach(e => e.textContent = e.dataset.n); $$(".anim", scope).forEach(e => e.classList.add("go")); return; }
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } }), { threshold: .4 });
     els.forEach(e => { e.textContent = "0"; io.observe(e); });
     const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("go"); io2.unobserve(e.target); } }), { threshold: .25 });
@@ -117,7 +128,7 @@
 
   <section class="sec soft"><div class="wrap">${head("Research", "See → Search → Reason → Act", "", ["research", "All research"])}
     <div class="flow">${L.research.map((r, i) => `<div class="step rv"><div class="m">${media(r)}<span class="num">0${i + 1}</span></div>
-      <div class="b"><span class="k">${r.k}</span><h3${r.red ? ' style="color:#e00"' : ""}>${r.t}</h3><p>${r.d}</p>${(r.kw || []).length ? `<div class="kws">${r.kw.map(k => `<span>${k}</span>`).join("")}</div>` : ""}<div class="papers">${r.papers.map(p => `<span class="pp"><i>${p[0]}</i> ${p[1]}</span>`).join("")}</div></div></div>`).join("")}</div></div></section>
+      <div class="b"><span class="k">${r.k}</span><h3>${r.t}</h3><p>${r.d}</p>${(r.kw || []).length ? `<div class="kws">${r.kw.map(k => `<span>${k}</span>`).join("")}</div>` : ""}<div class="papers">${r.papers.map(p => `<span class="pp"><i>${p[0]}</i> ${p[1]}</span>`).join("")}</div></div></div>`).join("")}</div></div></section>
 
   <section class="sec"><div class="wrap">${head("Impact", "Research that leaves the lab", "Our models run on city cameras and real robots.")}
     <div class="hl">${L.highlights.map(h => `<div class="card rv"><div class="m">${h.clip ? `<a class="clip" href="https://www.youtube.com/watch?v=${h.youtube}" target="_blank" rel="noopener"><video src="${h.clip}" poster="${h.cposter}" muted loop autoplay playsinline></video><small>▶ Full video · Boston Dynamics</small></a>` : h.youtube ? `<a class="yt" href="https://www.youtube.com/watch?v=${h.youtube}" target="_blank" rel="noopener"><span class="play"></span><b>Watch on YouTube</b><small>Boston Dynamics official channel</small></a>` : `<img src="${h.img}" alt="">`}</div>
@@ -135,10 +146,10 @@
   <section class="sec soft" id="joinsec"><div class="wrap"><div class="join">${puang()}
     <div><span class="eyebrow">Join us</span><h2 style="margin:12px 0 22px">Your seat is open.</h2>${seats()}</div></div></div></section>`;
 
-  V.research = () => ph("Research", "One idea, four steps.", "We started with finding people in CCTV. That became search, then agents, and now robots that act.") +
+  V.research = () => ph("Research", "One idea, four steps.", `It started with finding people in CCTV video. Now it flies on drones.`) +
     `<section class="sec"><div class="wrap" style="display:grid;gap:22px">${L.research.map((r, i) => `<div class="card rv rcard">
       <div class="m">${media(r)}</div>
-      <div class="b" style="padding:34px;justify-content:center"><span class="k">0${i + 1} · ${r.k}</span><h2 style="font-size:30px${r.red ? ";color:#e00" : ""}">${r.t}</h2><p style="font-size:16px">${r.d}</p>${(r.kw || []).length ? `<div class="kws">${r.kw.map(k => `<span>${k}</span>`).join("")}</div>` : ""}
+      <div class="b" style="padding:34px;justify-content:center"><span class="k">0${i + 1} · ${r.k}</span><h2 style="font-size:30px">${r.t}</h2><p style="font-size:16px">${r.d}</p>${(r.kw || []).length ? `<div class="kws">${r.kw.map(k => `<span>${k}</span>`).join("")}</div>` : ""}
       <div class="foot">${r.papers.map(p => `<span class="pp"><i>${p[0]}</i> ${p[1]}</span>`).join("")}</div></div></div>`).join("")}
       <div class="card rv" style="margin-top:18px"><div class="b" style="padding:30px"><span class="k">Welcome</span><p style="font-size:16px">${W.LAB_HOME.welcome}</p></div></div></div></section>`;
 
@@ -165,7 +176,7 @@
     </div></section>`;
   };
 
-  V.people = () => ph("Team", "The team", `${allPeople.length} students and a lot of curiosity.`) +
+  V.people = () => ph("Team", "The team", `Meet the students behind the work.`) +
     `<section class="sec" style="padding-top:56px"><div class="wrap">
       ${PEOPLE.map((g, gi) => `<div class="grp"><h2>${g.g} <small>${g.list.length}</small></h2><div class="ppl">${g.list.map(p => `<div class="per rv"><img src="assets/people/${p[1]}.jpg" alt="${p[0]}" loading="lazy"><div class="b"><h3>${p[0]}</h3><div class="t">${p[2]}</div>
         <div class="ct">${p[4] ? `<a class="em" href="mailto:${p[4]}@cau.ac.kr">${p[4]}@cau.ac.kr</a>` : ""}${p[5] ? `<a class="hp" href="${p[5]}" target="_blank" rel="noopener">Homepage ↗</a>` : `<span class="hp" style="visibility:hidden">Homepage</span>`}</div></div></div>`).join("")}
@@ -177,7 +188,63 @@
 
   const IN = PUBS.filter(p => p.g === "intl"), OTH = PUBS.filter(p => p.g === "others"), DOM = PUBS.filter(p => p.g === "dom");
   const TABS = [["all", "All", IN.length], ["c", "Conference", IN.filter(p => p.t === "c").length], ["j", "Journal", IN.filter(p => p.t === "j").length], ["u", "Preprints", IN.filter(p => p.t === "u").length], ["oth", "Others", OTH.length], ["dom", "Domestic", DOM.length], ["pat", "Patents", PATS.length]];
-  V.publications = () => ph("Publications", "Papers & patents", `${IN.filter(p => p.t !== "u").length} international papers (${IN.filter(p => p.t === "c").length} conference · ${IN.filter(p => p.t === "j").length} journal) and ${nPre} preprints, plus ${OTH.length} papers at other venues, ${DOM.length} domestic papers and ${PATS.length} patents (${nReg} registered). <b>*</b> equal contribution · <b>†</b> co-corresponding.`) +
+  function pubBoard() {
+    const T = /^(CVPR|ICCV|ECCV|NeurIPS|AAAI|ICLR|ICML)\b/, JN = /^(IEEE TPAMI|IEEE TIP|IEEE TCSVT|Pattern Recognition|IEEE T-ITS)/;
+    const sel = IN.filter(p => p.t !== "u" && ((T.test(p.v || "") && !/Workshop/i.test(p.v || "")) || JN.test(p.v || "")));
+    const nm = p => { const h = p.ti.split(":")[0]; return p.nm || (h.length <= 14 ? h : (p.img || "").split("-").slice(2).join("-") || h); };
+    const vs = p => (p.v || "").replace(/^IEEE\s+/, "").replace(/\s*(19|20)(\d\d)(\s+Findings)?$/, "").replace("Pattern Recognition", "PR") + (p.v && /\d{4}/.test(p.v) ? `'${p.v.match(/\d{4}/)[0].slice(2)}` : `'${String(p.y).slice(2)}`);
+    const ys = [...new Set(sel.map(p => p.y))].sort();
+    const col = y => `<div class="mcol"><div class="myr">${y}</div>${sel.filter(p => p.y === y).sort((a, b) => (b.aw ? 1 : 0) - (a.aw ? 1 : 0) || (a.t > b.t ? 1 : -1)).map(p => `<div class="mchip ${p.t}${p.aw ? " hi" : ""}"><i>${vs(p)}</i><b>${nm(p)}</b></div>`).join("")}</div>`;
+    const pre = ys.filter(y => y < 2023), post = ys.filter(y => y >= 2023);
+    const LG = [["cvpr", "CVPR"], ["iccv", "ICCV"], ["eccv", "ECCV"], ["neurips", "NeurIPS"], ["aaai", "AAAI"], ["ieee", "TPAMI · TIP"]];
+    const ST = W.PUB_STYLE || "C";
+    const MQ = [["cvpr", "CVPR", "cvpr"], ["iccv", "ICCV", "iccv"], ["eccv", "ECCV", "eccv"], ["neurips", "NeurIPS", "neurips"], ["aaai", "AAAI", "aaai"], ["iclr.svg", "ICLR", "iclr", 2], ["ieee", "ICASSP", "icassp", 2], ["ieee", "TPAMI", "tpami"], ["ieee", "TIP", "tip"],
+      ["ieee", "TCSVT", "tcsvt", 1], ["ieee", "T-ITS", "tits", 1], ["elsevier", "PR", "pr", 1], ["elsevier", "NEUCOM", "neucom", 1], ["elsevier", "ESWA", "eswa", 1]];
+    const VK = { cvpr: "CVPR", iccv: "ICCV", eccv: "ECCV", neurips: "NeurIPS", aaai: "AAAI", tpami: "IEEE TPAMI", tip: "IEEE TIP", tcsvt: "IEEE TCSVT", tits: "IEEE T-ITS", pr: "Pattern Recognition", iclr: "ICLR" };
+    const vkey = p => Object.keys(VK).find(k => (p.v || "").startsWith(VK[k])) || "";
+    const tile = ([f, l, k, x], dup) => `<div class="vl${x === 2 ? " vn" : x ? " vx" : ""}" data-vk="${k}"${dup ? ' aria-hidden="true"' : ""}><img src="assets/logo/${f.includes(".") ? f : f + ".png"}" alt="${l}"><span>${l}</span></div>`;
+    const logos = `<div class="card rv anim pubv"><div class="b"><span class="k">Published at</span>
+        <div class="vwrap"><button class="vbtn prev" aria-label="Previous">‹</button><div class="vmq"><div class="vtrack">${MQ.map(t => tile(t)).join("")}${MQ.map(t => tile(t, 1)).join("")}</div></div><button class="vbtn next" aria-label="Next">›</button></div></div></div>`;
+    setTimeout(() => {
+      const mq = document.querySelector(".vmq"), tr = mq && mq.querySelector(".vtrack"); if (!tr) return;
+      const still = W.matchMedia && W.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let x = 0, last = 0, hover = false, tw = null;
+      const half = () => tr.scrollWidth / 2 + 4, wrap = v => { const h = half(); return ((v % h) - h) % h; };
+      const step = now => {
+        if (!document.body.contains(tr)) return;
+        const dt = last ? Math.min(now - last, 60) : 0; last = now;
+        if (tw) { const k = Math.min((now - tw.t0) / 450, 1), e = 1 - Math.pow(1 - k, 3); x = tw.from + (tw.to - tw.from) * e; if (k >= 1) tw = null; }
+        else if (!hover && !still) x -= half() / 64000 * dt;
+        x = wrap(x); tr.style.transform = `translateX(${x}px)`; requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      mq.onmouseenter = () => hover = true; mq.onmouseleave = () => hover = false;
+      const nudge = d => { const w = (tr.querySelector(".vl")?.offsetWidth || 190) + 8; const from = tw ? tw.to : x; tw = { from: x, to: from + d * w, t0: performance.now() }; };
+      document.querySelector(".vbtn.prev").onclick = () => nudge(1);
+      document.querySelector(".vbtn.next").onclick = () => nudge(-1);
+      document.querySelectorAll(".vmq .vl").forEach(v => {
+        v.onmouseenter = () => { const lit = [...document.querySelectorAll(".tdot")].filter(d => (d.dataset.vk || "").split(" ").includes(v.dataset.vk)); if (!lit.length) return; lit.forEach(d => d.classList.add("lit")); document.querySelector(".tline")?.classList.add("dim"); };
+        v.onmouseleave = () => { document.querySelectorAll(".tdot.lit").forEach(d => d.classList.remove("lit")); document.querySelector(".tline")?.classList.remove("dim"); };
+      });
+    }, 0);
+    if (ST === "A") return `<section class="sec soft" style="padding:28px 0 26px"><div class="wrap">${logos}</div></section>`;
+    if (ST === "C") {
+      const rep = y => { const L = sel.filter(p => p.y === y); return [L.find(p => p.aw) || L.find(p => p.hi && p.t === "c") || L.find(p => p.t === "c") || L[0], L]; };
+      const dot = y => { const [r, L] = rep(y); return `<div class="tdot" data-vk="${[...new Set(L.map(vkey))].join(" ")}"><div class="tyr">${y}</div><i></i><div class="tlab"><em>${vs(r)}</em><b>${nm(r)}${r.aw ? " ★" : ""}</b>${L.length > 1 ? `<span class="tmore">+${L.length - 1}</span>` : ""}</div>
+        ${L.length > 1 ? `<div class="tpop">${L.map(p => `<div><em>${vs(p)}</em> ${nm(p)}${p.aw ? " ★" : ""}</div>`).join("")}</div>` : ""}</div>`; };
+      return `<section class="sec soft" style="padding:28px 0 26px"><div class="wrap">${logos}
+        <div class="card rv anim pubt"><div class="b"><span class="k">Milestones</span>
+        <div class="tline">${pre.map(dot).join("")}<div class="tdot found"><div class="tyr">2023</div><i></i><div class="tlab"><b>PAI Lab opens</b></div></div>${post.map(dot).join("")}</div></div></div></div></section>`;
+    }
+    return `<section class="sec soft" style="padding:44px 0 40px"><div class="wrap">
+      <div class="card rv anim pubv"><div class="b"><span class="k">Published at</span>
+        <div class="vlogos">${LG.map(([f, l], i) => `<div class="vl" style="transition-delay:${i * 90}ms"><img src="assets/logo/${f}.png" alt="${l}"><span>${l}</span></div>`).join("")}</div></div></div>
+      <div class="card rv anim pubm"><div class="b"><span class="k">Milestones</span><h3>Selected papers at top venues</h3>
+        <div class="mline">${pre.map(col).join("")}<div class="mcol found"><div class="myr">2023</div><div class="mfound">PAI Lab opens<br>at Chung-Ang Univ.</div></div>${post.map(col).join("")}</div>
+        <div class="lgd"><span><i class="o"></i>Conference</span><span><i class="c"></i>Journal</span><span>★ Award paper</span></div></div></div>
+    </div></section>`;
+  }
+  V.publications = () => ph("Publications", "Papers & patents", `Papers, preprints and patents from our lab.<br><span class="plg"><b>*</b> equal contribution · <b>†</b> co-corresponding</span>`) + pubBoard() +
     `<section class="sec" style="padding-top:20px"><div class="wrap">
       <div class="tools">${TABS.map((t, i) => `<button class="tab ${i ? "" : "on"}" data-f="${t[0]}">${t[1]} <b>${t[2]}</b></button>`).join("")}
       <input class="search" placeholder="Search title, author, venue, number…"></div><div class="ych" id="ych"></div><div id="plist"></div></div></section>`;
@@ -268,7 +335,7 @@
   const gtags = g => { const t = [], x = g[1]; if (/invited talk/i.test(x)) t.push("talk"); else if (!/gathering/i.test(x) && /conference|ICCV|CVPR|KCCV|IPIU|CSCC|presentation/i.test(x)) t.push("conf"); if (g[2]) t.push("award"); if (!t.length) t.push("life"); return t; };
   V.gallery = () => {
     const G = W.LAB_GALLERY, ys = [...new Set(G.map(g => "20" + g[0].slice(0, 2)))];
-    return ph("Gallery", "Life at PAI Lab", `${G.length} moments since 2023 · conferences, awards, talks and lab days.`) +
+    return ph("Gallery", `Life at Perceptual AI Lab`, `Conferences, talks, and everything in between.`) +
     `<section class="sec" style="padding-top:20px"><div class="wrap">
       <div class="tools gtags">${GT.map(([t, l]) => `<a class="tab ${t === "all" ? "on" : ""}" href="#gallery" data-gt="${t}">${l} <b>${t === "all" ? G.length : G.filter(g => gtags(g).includes(t)).length}</b></a>`).join("")}</div><div class="ych">${ys.map(y => `<button data-y="${y}">${y}</button>`).join("")}</div>
       ${ys.map(y => `<div class="yr" id="y${y}">${y}</div><div class="evs">${G.filter(g => "20" + g[0].slice(0, 2) === y).map(g => `<div class="ev rv ${g[2] ? "aw" : ""}" data-gt="${gtags(g).join(" ")}">
@@ -277,8 +344,13 @@
     </div></section><div class="lb" hidden><img alt=""></div>`;
   };
 
-  V.news = () => ph("News", "All news", `${W.LAB_NEWS.length} updates since the lab opened in Sep. 2023.`) +
-    `<section class="sec" style="padding-top:40px"><div class="wrap">${[...new Set(W.LAB_NEWS.map(n => "20" + n[0].slice(0, 2)))].map(y => `<div class="yr">${y}</div><div class="news" style="grid-template-columns:1fr">${W.LAB_NEWS.filter(n => "20" + n[0].slice(0, 2) === y).map(newsItem).join("")}</div>`).join("")}</div></section>`;
+  const NT = [["all", "All"], ["paper", "Papers"], ["award", "Awards"], ["talk", "Talks"], ["project", "Projects"], ["member", "Members"]];
+  const ntag = n => n[1].includes("🔥") ? "paper" : n[1].includes("🏆") ? "award" : n[1].includes("💰") ? "project" : /🐥|🎉/.test(n[1]) ? "member" : "talk";
+  V.news = () => ph("News", "All news", `Papers, awards and milestones from the lab.`) +
+    (() => { const N = W.LAB_NEWS, ys = [...new Set(N.map(n => "20" + n[0].slice(0, 2)))];
+    return `<section class="sec" style="padding-top:20px"><div class="wrap">
+      <div class="tools gtags ntags">${NT.map(([t, l]) => `<a class="tab ${t === "all" ? "on" : ""}" href="#news" data-nt="${t}">${l} <b>${t === "all" ? N.length : N.filter(n => ntag(n) === t).length}</b></a>`).join("")}</div><div class="ych">${ys.map(y => `<button data-ny="${y}">${y}</button>`).join("")}</div>
+      ${ys.map(y => `<div class="yr" id="ny${y}">${y}</div><div class="news" style="grid-template-columns:1fr">${N.filter(n => "20" + n[0].slice(0, 2) === y).map(n => newsItem(n).replace('<div class="ni rv"', `<div class="ni rv" data-nt="${ntag(n)}"`)).join("")}</div>`).join("")}</div></section>`; })();
 
   V.join = () => { const J = W.LAB_JOIN;
     return `<section class="sec soft" style="padding-top:64px"><div class="wrap"><div class="join">${puang()}
@@ -312,6 +384,13 @@
       $$(".tab").forEach(b => b.onclick = () => { $$(".tab").forEach(x => x.classList.remove("on")); b.classList.add("on"); f = b.dataset.f; renderPubs(f, $(".search").value); });
       $(".search").oninput = e => renderPubs(f, e.target.value);
     }
+    if (k === "news") {
+      $$(".tab[data-nt]").forEach(b => b.onclick = e => { e.preventDefault(); $$(".tab[data-nt]").forEach(x => x.classList.toggle("on", x === b)); const t = b.dataset.nt;
+        $$(".ni[data-nt]").forEach(v => v.hidden = t !== "all" && v.dataset.nt !== t);
+        $$(".news").forEach(v => { const h = ![...v.children].some(c => !c.hidden); v.hidden = h; v.previousElementSibling.hidden = h; });
+        $$(".ych button[data-ny]").forEach(y => y.hidden = $("#ny" + y.dataset.ny).hidden); });
+      $$(".ych button[data-ny]").forEach(b => b.onclick = e => { e.preventDefault(); const t = $("#ny" + b.dataset.ny); t && scrollTo({ top: t.getBoundingClientRect().top + scrollY - 140, behavior: "smooth" }); });
+    }
     if (k === "gallery") {
       $$(".tab[data-gt]").forEach(b => b.onclick = e => { e.preventDefault(); $$(".tab[data-gt]").forEach(x => x.classList.toggle("on", x === b)); const t = b.dataset.gt;
         $$(".ev[data-gt]").forEach(v => v.hidden = t !== "all" && !v.dataset.gt.split(" ").includes(t));
@@ -325,3 +404,15 @@
   addEventListener("scroll", () => { const n = $(".nav"); n && n.classList.toggle("scrolled", scrollY > 8); });
   go();
 })();
+
+/* demo video lightbox */
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("a[data-play],a[data-view]"); if (!a) return;
+  e.preventDefault();
+  const m = document.createElement("div"); m.className = "vlb";
+  m.innerHTML = `<div class="vlb-in"><button class="vlb-x" aria-label="Close">×</button>${a.dataset.play ? `<video src="${a.dataset.play}" controls autoplay playsinline></video>` : `<img src="${a.dataset.view}" alt="">`}</div>`;
+  const close = () => { m.remove(); document.removeEventListener("keydown", esc); };
+  const esc = ev => { if (ev.key === "Escape") close(); };
+  m.addEventListener("click", ev => { if (ev.target === m || ev.target.classList.contains("vlb-x")) close(); });
+  document.addEventListener("keydown", esc); document.body.appendChild(m);
+});

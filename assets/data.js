@@ -25,7 +25,7 @@ window.LAB = {
   highlights: [
     { k: "Technology transfer", t: "CCTV AI transferred to CUDO", d: "3 CCTV technologies, now field-tested with Bucheon City:",
       img: "assets/img/mou2.jpg", pills: [["ok", "VLM-based CCTV anomaly analysis"], ["ok", "Domain-generalized person Re-ID"], ["ok", "Text-to-image person Re-ID"]] },
-    { k: "Robotics", t: "Re-ID on a Boston Dynamics robot", d: "Our person re-identification model runs on Spot, the four-legged robot.",
+    { k: "Joint Research", t: "Re-ID on a Boston Dynamics robot", d: "Our person re-identification model runs on Spot, the four-legged robot.",
       youtube: "zFUHi3_oiXk", clip: "assets/vid/spot.mp4", cposter: "assets/vid/spot_poster.jpg", pills: [["", "Person Re-ID"], ["", "Spot"]] },
     { k: "Recognition", t: "ICCV 2025 Highlight", d: "DiffPS was selected as a Highlight paper at ICCV 2025, top 2.35% of 11,152 submissions.",
       img: "assets/gal/251019_4.jpg", pills: [["", "ICCV 2025"], ["ok", "Highlight ✓"]] }

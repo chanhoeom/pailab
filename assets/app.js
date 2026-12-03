@@ -1,3 +1,93 @@
+/* ===== lab scene v2: drawn lab with students, Spot, CLOi and a drone (pure SVG + CSS) ===== */
+window.labScene = function (list) {
+  const SH = [["#3b6fe0", "#2a55b8"], ["#14a3c4", "#0e7f99"], ["#5b5bd6", "#4141ad"], ["#e0703b", "#b9552a"], ["#2f9e6e", "#217a54"], ["#d64f7a", "#ab3a5f"], ["#7c8aa3", "#5b6b85"], ["#c99a2e", "#9e7720"], ["#4c8ef0", "#336fc4"], ["#8a5cd6", "#6a43ab"], ["#e05b5b", "#b54141"]];
+  let uid = 0;
+  const SK = "#f1c9a5";
+  const head = (p, r) => { const id = "lsh" + (uid++);
+    return `<clipPath id="${id}"><circle cx="0" cy="-96" r="${r}"/></clipPath><circle cx="0" cy="-96" r="${r + 2.5}" fill="#fff"/><image href="assets/people/${p[1]}.jpg" x="${-r}" y="${-96 - r * 1.15}" width="${r * 2}" height="${r * 2.5}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`; };
+  const A = (d, c, cls = "") => `<path class="${cls}" d="${d}" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  const hand = (x, y) => `<circle cx="${x}" cy="${y}" r="4" fill="${SK}"/>`;
+  const POSE = {
+    point: (s) => A("M11 -66L24 -50", s) + hand(24, -50) + `<g class="ls-point">${A("M-11 -66L-34 -84", s)}${hand(-34, -84)}<path d="M-36 -86L-64 -108" stroke="#6b4f2a" stroke-width="3" stroke-linecap="round"/></g>`,
+    write: (s) => A("M-11 -66L-20 -46", s) + hand(-20, -46) + `<g class="ls-write">${A("M11 -66L30 -96", s)}${hand(30, -96)}<rect x="27" y="-110" width="7" height="13" rx="2" fill="#e05b5b"/></g>`,
+    chin: (s) => A("M-11 -66L-20 -46", s) + hand(-20, -46) + A("M11 -66L18 -52L6 -76", s) + hand(6, -76),
+    mug: (s) => A("M-11 -66L-20 -46", s) + hand(-20, -46) + A("M11 -66L18 -52L8 -56", s) + `<rect x="-2" y="-64" width="15" height="15" rx="3" fill="#fff" stroke="#24324a" stroke-width="2"/><path d="M13 -60q6 2 0 7" stroke="#24324a" stroke-width="2" fill="none"/><path class="ls-steam" d="M2 -70q3 -6 0 -12M8 -70q3 -6 0 -12" stroke="#9aa8bd" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+    pilot: (s) => A("M-11 -66L-14 -50L-4 -52", s) + A("M11 -66L14 -50L4 -52", s) + `<rect x="-13" y="-60" width="26" height="12" rx="5" fill="#24324a"/><path d="M-6 -60V-70M6 -60V-70" stroke="#24324a" stroke-width="2"/><circle cx="-5" cy="-54" r="2.2" fill="#5fe0f5"/><circle cx="5" cy="-54" r="2.2" fill="#5fe0f5"/>`,
+    type: (s, o = {}) => `<g class="ls-type${o.hf === "l" ? " ls-hfl" : ""}">${A("M-11 -66L-18 -48L-8 -44", s)}${hand(-8, -44)}</g><g class="ls-type t2${o.hf === "r" ? " ls-hfr" : ""}">${A("M11 -66L18 -48L8 -44", s)}${hand(8, -44)}</g>`,
+    raise: (s) => A("M-11 -66L-20 -46", s) + hand(-20, -46) + `<g class="ls-hand">${A("M11 -66L20 -86L22 -104", s)}${hand(22, -104)}</g>`,
+    sit: (s) => A("M-11 -66L-18 -48L-8 -42", s) + hand(-8, -42) + A("M11 -66L18 -48L8 -42", s) + hand(8, -42),
+  };
+  const person = (p, i, x, y, pose, sc, opt = {}) => {
+    const [c, s] = SH[i % SH.length];
+    return `<g class="ls-t" data-nm="${p[0]}" transform="translate(${x} ${y}) scale(${sc})" style="--d:${(i * .37) % 2}s">
+      ${opt.sit ? "" : `<path d="M-7 -34L-8 0M7 -34L8 0" stroke="#24324a" stroke-width="7" stroke-linecap="round"/><path d="M-13 1h9M4 1h9" stroke="#24324a" stroke-width="5" stroke-linecap="round"/>`}
+      <rect x="-16" y="-76" width="32" height="44" rx="12" fill="${c}"/>${POSE[pose](s, opt)}<g class="ls-head">${head(p, 21)}</g></g>`;
+  };
+  const R = ["point", "sit", "raise", "write", "chin", "mug", "type", "type", "pilot", "type", "type"];
+  const pp = list.slice(0, 11), g = (k, x, y, sc, o) => pp[k] ? person(pp[k], k, x, y, R[k], sc, o) : "";
+  const laptop = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-24 0L-19 -19H19L24 0Z" fill="#cfd8e6"/><rect x="-19" y="-19" width="38" height="19" rx="2" fill="#2b3a55"/><circle cx="0" cy="-10" r="4" fill="#6a9bff" class="ls-glow"/></g>`;
+  const desk = (x, y, w) => `<g transform="translate(${x} ${y})"><path d="M0 0H${w}L${w - 16} 14H16Z" fill="#c8a477"/><rect x="0" y="-7" width="${w}" height="9" rx="3" fill="#dcb98a"/><rect x="22" y="14" width="7" height="40" fill="#a9855a"/><rect x="${w - 29}" y="14" width="7" height="40" fill="#a9855a"/></g>`;
+  const chair = (x, y) => `<g transform="translate(${x} ${y})"><rect x="-19" y="-56" width="38" height="32" rx="8" fill="#8fa3c4"/><rect x="-21" y="-26" width="42" height="9" rx="4" fill="#7189b0"/><path d="M0 -17V0M-13 2H13" stroke="#5b6b85" stroke-width="4" stroke-linecap="round"/></g>`;
+  /* Boston Dynamics Spot (yellow quadruped) */
+  const spot = `<g class="ls-t ls-spotw" data-nm="Spot 🐕"><g class="ls-spot">
+    <g class="lg l1"><path d="M-30 -30L-36 -14L-30 0" stroke="#1d2433" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g class="lg l2"><path d="M30 -30L36 -14L30 0" stroke="#1d2433" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g class="lg l3"><path d="M-24 -30L-18 -14L-24 0" stroke="#2c3647" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g class="lg l4"><path d="M24 -30L30 -14L24 0" stroke="#2c3647" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <rect x="-40" y="-44" width="80" height="18" rx="7" fill="#f2c200"/><rect x="-14" y="-48" width="28" height="7" rx="3" fill="#1d2433"/>
+    <path d="M40 -42h12l4 6h-16z" fill="#1d2433"/><circle cx="50" cy="-37" r="2.2" fill="#5fe0f5" class="ls-glow"/>
+    <text x="-6" y="-31" font-size="7" font-weight="800" fill="#1d2433">BD</text></g></g>`;
+  /* LG CLOi (white service robot with screen face) */
+  const cloi = `<g class="ls-t ls-cloiw" data-nm="CLOi 🤖"><g class="ls-cloi">
+    <rect x="-24" y="-12" width="48" height="12" rx="6" fill="#c9d1dd"/><circle cx="-14" cy="0" r="4" fill="#5b6b85"/><circle cx="14" cy="0" r="4" fill="#5b6b85"/>
+    <path d="M-20 -12C-24 -60 24 -60 20 -12Z" fill="#f3f5f9" stroke="#9fadc2" stroke-width="2"/><path d="M-12 -18C-14 -44 14 -44 12 -18Z" fill="#dfe5ee"/><rect x="-7" y="-36" width="14" height="10" rx="2" fill="#a50034"/>
+    <g class="ls-carm"><path d="M-18 -44Q-30 -50 -24 -62" stroke="#f3f5f9" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M-18 -44Q-30 -50 -24 -62" stroke="#9fadc2" stroke-width="1.5" fill="none"/></g><g class="ls-carm r"><path d="M18 -44Q30 -50 24 -62" stroke="#f3f5f9" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M18 -44Q30 -50 24 -62" stroke="#9fadc2" stroke-width="1.5" fill="none"/></g><rect x="-22" y="-62" width="44" height="7" rx="3" fill="#e9eef6"/><rect x="-10" y="-70" width="20" height="9" rx="3" fill="#fff" stroke="#24324a" stroke-width="1.5"/>
+    <circle cx="0" cy="-88" r="20" fill="#f3f5f9" stroke="#9fadc2" stroke-width="2"/><ellipse cx="0" cy="-87" rx="15" ry="12" fill="#1d2433"/>
+    <g class="ls-eyes"><ellipse cx="-6" cy="-88" rx="2.6" ry="4" fill="#7fe7ff"/><ellipse cx="6" cy="-88" rx="2.6" ry="4" fill="#7fe7ff"/></g>
+    <path d="M-4 -81q4 3 8 0" stroke="#7fe7ff" stroke-width="1.6" fill="none" stroke-linecap="round"/></g></g>`;
+  /* drone that tours the room */
+  const drone = `<g class="ls-t ls-dronew" data-nm="Buzzy 🐝"><g class="ls-drone"><g transform="scale(.85)">
+    <rect x="-22" y="-5" width="44" height="11" rx="5" fill="#24324a"/><circle cx="0" cy="3" r="4.5" fill="#5fe0f5" class="ls-glow"/>
+    ${[-30, 30].map(dx => `<path d="M${dx * .6} 0H${dx}" stroke="#24324a" stroke-width="4"/><path d="M${dx} 0V-6" stroke="#24324a" stroke-width="3"/><ellipse class="ls-prop" cx="${dx}" cy="-8" rx="15" ry="2.6" fill="#7c8aa3"/>`).join("")}</g></g></g>`;
+  return `<div class="lab3"><div class="lsin"><svg viewBox="0 0 1180 350" role="img" aria-label="PAI Lab members, Spot, CLOi and a drone at work">
+  <defs><linearGradient id="lsSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd0ff"/><stop offset="1" stop-color="#dff0ff"/></linearGradient></defs>
+  <path d="M0 0H1180V190H0ZM229 25V157H467V25Z" fill-rule="evenodd" fill="var(--ls-wall1)"/><rect y="176" width="1180" height="14" fill="var(--ls-base)"/>
+  <path d="M0 190H1180V350H0Z" fill="var(--ls-floor)"/>
+  ${[...Array(15)].map((_, k) => `<path d="M${590 + (k - 7) * 70} 190L${590 + (k - 7) * 150} 350" stroke="var(--ls-line)"/>`).join("")}${[225, 275].map(y => `<path d="M0 ${y}H1180" stroke="var(--ls-line)"/>`).join("")}
+  <g transform="translate(36 26)"><rect width="140" height="104" rx="6" fill="url(#lsSky)" stroke="#fff" stroke-width="6"/><g class="ls-cloud"><ellipse cx="40" cy="36" rx="20" ry="9" fill="#fff"/><ellipse cx="54" cy="31" rx="14" ry="9" fill="#fff"/></g><path d="M70 0V104M0 52H140" stroke="#fff" stroke-width="4"/><rect x="-6" y="104" width="152" height="8" rx="3" fill="#fff"/></g>
+  <g transform="translate(222 18)"><path d="M7 0H245Q252 0 252 7V139Q252 146 245 146H7Q0 146 0 139V7Q0 0 7 0ZM7 7V139H245V7Z" fill-rule="evenodd" fill="#0f1a2e"/>
+    <circle cx="232" cy="142.5" r="2.5" fill="#ff4d5e" class="ls-led"/><path d="M126 146V168M106 168H146" stroke="#5b6b85" stroke-width="5" stroke-linecap="round"/></g>
+  <g transform="translate(620 26)"><rect width="200" height="112" rx="6" fill="#fff" stroke="#b9c5d8" stroke-width="5"/>
+    <path class="ls-ink" d="M20 34C46 16 64 52 92 32S140 26 158 42" stroke="#1f5fd6" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path class="ls-ink i2" d="M22 68H82M22 86H118" stroke="#e05b5b" stroke-width="3" stroke-linecap="round"/>
+    <path class="ls-ink i3" d="M140 70l16 16l26 -32" stroke="#2f9e6e" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="70" y="112" width="60" height="7" rx="3" fill="#b9c5d8"/></g>
+  <g transform="translate(1094 24)"><rect width="62" height="166" rx="6" fill="#24324a"/><text x="31" y="160" text-anchor="middle" font-size="12" font-weight="800" fill="#9fb3d4" letter-spacing="1">GPU</text>${[0, 1, 2, 3].map(k => `<rect x="7" y="${10 + k * 33}" width="48" height="21" rx="3" fill="#33445f"/><circle class="ls-led" style="--k:${k}" cx="16" cy="${20 + k * 33}" r="3" fill="#5fe0a0"/><circle class="ls-led" style="--k:${k + 3}" cx="26" cy="${20 + k * 33}" r="3" fill="#5fe0f5"/>`).join("")}</g>
+  <g transform="translate(1010 110)"><rect width="50" height="76" rx="6" fill="#7c8aa3"/><rect x="9" y="10" width="32" height="18" rx="3" fill="#24324a"/><circle cx="17" cy="19" r="2" fill="#5fe0a0" class="ls-led"/><rect x="15" y="48" width="20" height="20" rx="3" fill="#fff"/><path class="ls-steam" d="M21 44q3 -6 0 -12M29 44q3 -6 0 -12" stroke="#c9d4e6" stroke-width="2" fill="none"/></g>
+  <g transform="translate(880 120)"><rect width="34" height="70" rx="5" fill="#2f9e6e" opacity=".85"/><path d="M17 0C4 -20 6 -38 17 -46C28 -38 30 -20 17 0Z" fill="#3fbf7f"/><path d="M17 0C30 -14 40 -16 46 -24C36 -30 24 -20 17 0ZM17 0C4 -14 -6 -16 -12 -24C-2 -30 10 -20 17 0Z" fill="#2f9e6e"/></g>
+  ${g(0, 512, 226, .9)}
+  ${chair(278, 272)}${chair(366, 272)}${g(1, 278, 252, .85, { sit: 1 })}${g(2, 366, 252, .85, { sit: 1 })}
+  ${g(3, 660, 226, .9)}<g class="ls-walk2">${g(4, 770, 226, .9)}</g><g class="ls-walk">${g(5, 980, 226, .9)}</g>
+  <g transform="translate(890 232)">${cloi}</g>
+  <g class="ls-bub b1" transform="translate(386 148)"><rect x="-4" y="-20" width="28" height="22" rx="9" fill="#fff" stroke="#c9d6ea"/><text x="10" y="-4" text-anchor="middle" font-size="14" font-weight="800" fill="#1f5fd6">?</text></g>
+  <g class="ls-bub b2" transform="translate(790 112)"><rect x="-4" y="-20" width="28" height="22" rx="9" fill="#fff" stroke="#c9d6ea"/><text x="10" y="-4" text-anchor="middle" font-size="13">💡</text></g>
+  <g transform="translate(0 316)">${spot}</g>
+  <g class="ls-lean l">${g(6, 96, 318, .95, { sit: 1, hf: "r" })}</g><g class="ls-lean r">${g(7, 196, 318, .95, { sit: 1, hf: "l" })}</g><g transform="translate(146 200)"><g class="ls-five"><text text-anchor="middle" font-size="20">✋</text></g></g>${desk(40, 296, 216)}${laptop(96, 296)}${laptop(196, 296)}
+  ${g(8, 600, 344, .95)}
+  <g class="ls-lean l b">${g(9, 970, 318, .95, { sit: 1, hf: "r" })}</g><g class="ls-lean r b">${g(10, 1070, 318, .95, { sit: 1, hf: "l" })}</g><g transform="translate(1020 200)"><g class="ls-five b"><text text-anchor="middle" font-size="20">🙌</text></g></g>${desk(914, 296, 216)}${laptop(970, 296)}${laptop(1070, 296)}
+  ${drone}
+  <text class="ls-tip" x="0" y="0" text-anchor="middle"></text>
+  </svg><div class="ls-vid ls-scr">${[["2025-CVPR-GOAL","CVPR 2025"],["2026-xxxx-PRVR","NeurIPS 2026"],["2027-xxxx-COREVAD","AAAI 2027"],["2025-ICCV-DiffPS","ICCV 2025"]].map(([f,v])=>`<figure><img src="assets/pub/${f}.jpg" alt="" loading="lazy"><b>${v}</b></figure>`).join("")}</div></div></div>`;
+};
+/* scene runtime: play only when visible, hover name tag */
+(() => { const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle("on", e.isIntersecting); const v = e.target.querySelector("video"); if (v) { if (e.isIntersecting) { v.play && v.play().catch(() => {}); } else v.pause && v.pause(); } }), { rootMargin: "60px" }) : null;
+  const scan = () => document.querySelectorAll(".lab3:not([data-io])").forEach(el => { el.dataset.io = 1; io ? io.observe(el) : el.classList.add("on");
+    const svg = el.querySelector("svg"), tip = el.querySelector(".ls-tip");
+    svg.addEventListener("pointerover", e => { const t = e.target.closest(".ls-t"); if (!t) return; const b = t.getBBox(), m = t.getCTM(), sm = svg.getCTM().inverse().multiply(m);
+      const pt = svg.createSVGPoint(); pt.x = b.x + b.width / 2; pt.y = b.y; const q = pt.matrixTransform(sm);
+      tip.textContent = t.dataset.nm; tip.setAttribute("x", q.x); tip.setAttribute("y", Math.max(16, q.y - 8)); tip.classList.add("on"); });
+    svg.addEventListener("pointerout", e => { if (e.target.closest(".ls-t")) tip.classList.remove("on"); }); });
+  new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true }); scan(); })();
 (function () {
   const L = window.LAB, W = window, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const PUBS = W.LAB_PUBS, PATS = W.LAB_PATENTS, PROF = W.LAB_PROF, PJ = W.LAB_PROJECTS, PEOPLE = W.LAB_PEOPLE;
@@ -31,7 +121,7 @@
       <a class="brand" href="#home">${LOGO}<span>PAI Lab<small>CHUNG-ANG UNIV.</small></span></a>
       <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
       <div class="links">${PAGES.map(([k, t]) => `<a href="#${k}" class="${k === cur ? "on" : ""}">${t}</a>`).join("")}
-      <a href="#join" class="cta">Join us</a></div></div></nav>`;
+      <a href="#join" class="cta">Join us</a></div><button class="thm" aria-label="Toggle dark mode" title="Dark / light"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></nav>`;
   }
   function foot() {
     return `<footer><div class="wrap">
@@ -67,7 +157,7 @@
   }
   function seats(mail) {
     const MI = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
-    return `<div class="seats">${L.seats.map(s => `<a class="seat" href="${mail ? `mailto:cheom@cau.ac.kr?subject=${encodeURIComponent("[PAI Lab] Application: " + s.t)}` : "#join"}"><div class="plus">+</div><h3>Open position</h3><div class="o">${s.t} · ${s.o}</div><p>${s.d}</p>${mail ? `<span class="ap">${MI}Email Prof. Eom</span>` : `<span class="ap">Apply →</span>`}</a>`).join("")}</div>`;
+    return `<div class="seats">${L.seats.map(s => `<a class="seat" href="${mail ? `mailto:cheom@cau.ac.kr?subject=${encodeURIComponent("[PAI Lab] Application: " + s.t)}` : "#join"}"><div class="plus pp"><img class="pq" src="assets/img/puang.png" alt=""><i class="pb">+</i></div><h3>Open position</h3><div class="o">${s.t} · ${s.o}</div><p>${s.d}</p>${mail ? `<span class="ap">${MI}Email Prof. Eom</span>` : `<span class="ap">Apply →</span>`}</a>`).join("")}</div>`;
   }
   function puang() {
     return `<div class="puang"><span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span><div class="bubble">We're hiring!</div><img src="assets/img/puang.png" alt="Puang, the CAU mascot"></div>`;
@@ -137,21 +227,21 @@
   <section class="sec soft"><div class="wrap">${head("Publications", "Selected papers", "", ["publications", "All publications"])}
     <div class="pubs">${L.selected.map(id => pubCard(pubById(id))).join("")}</div></div></section>
 
-  <section class="sec"><div class="wrap nf" id="nf">
-    <div class="nfc">${head("News", "Latest", "", ["news", `All ${W.LAB_NEWS.length} news`])}<div class="news one">${W.LAB_NEWS.slice(0, 10).map(newsItem).join("")}</div></div>
-    <div class="nfc">${head("Team", "Meet the team", "", ["people", "Everyone"])}<img class="rv tph" src="assets/img/membership.jpg" alt="PAI Lab team">
-      <div class="faces rv" style="margin-top:16px">${PEOPLE[0].list.map(p => `<img src="assets/people/${p[1]}.jpg" alt="${p[0]}" title="${p[0]}">`).join("")}</div></div>
+  <section class="sec" style="padding:36px 0 32px"><div class="wrap nfw" id="nf">
+    <div class="nfc">${head("News", "Latest", "", ["news", `All ${W.LAB_NEWS.length} news`])}<div class="hnt">${NT.map(([t, l]) => `<button class="${t === "all" ? "on" : ""}" data-hnt="${t}">${l}</button>`).join("")}</div><div class="news one wide" id="hnews">${W.LAB_NEWS.map((n, i) => newsItem(n).replace('<div class="ni rv"', `<div class="ni rv" data-nt="${ntag(n)}"${i >= 10 ? " hidden" : ""}`)).join("")}</div></div>
   </div></section>
 
-  <section class="sec soft" id="joinsec"><div class="wrap"><div class="join">${puang()}
-    <div><span class="eyebrow">Join us</span><h2 style="margin:12px 0 22px">Your seat is open.</h2>${seats()}</div></div></div></section>`;
+  <section class="sec soft" id="joinsec" style="padding:56px 0 40px"><div class="wrap tj">
+    <div class="nfc tjt">${head("Team", "Meet the team", "", ["people", "Everyone"])}<img class="rv tph" src="assets/img/membership.jpg" alt="PAI Lab team"></div>
+    <div class="tjj"><span class="eyebrow">Join us</span><h2 style="margin:12px 0 22px">Your seat is open.</h2>${seats()}</div>
+    <a class="lab3w" href="#people" aria-label="Meet the team">${window.labScene(PEOPLE[0].list)}</a>
+  </div></section>`;
 
   V.research = () => ph("Research", "One idea, four steps.", `It started with finding people in CCTV video. Now it flies on drones.`) +
-    `<section class="sec"><div class="wrap" style="display:grid;gap:22px">${L.research.map((r, i) => `<div class="card rv rcard">
+    `<section class="sec" style="padding-top:44px"><div class="wrap" style="display:grid;gap:22px"><div class="card rv"><div class="b" style="padding:30px"><span class="k">Welcome</span><p style="font-size:16px">${W.LAB_HOME.welcome}</p></div></div>${L.research.map((r, i) => `<div class="card rv rcard">
       <div class="m">${media(r)}</div>
       <div class="b" style="padding:34px;justify-content:center"><span class="k">0${i + 1} · ${r.k}</span><h2 style="font-size:30px">${r.t}</h2><p style="font-size:16px">${r.d}</p>${(r.kw || []).length ? `<div class="kws">${r.kw.map(k => `<span>${k}</span>`).join("")}</div>` : ""}
-      <div class="foot">${r.papers.map(p => `<span class="pp"><i>${p[0]}</i> ${p[1]}</span>`).join("")}</div></div></div>`).join("")}
-      <div class="card rv" style="margin-top:18px"><div class="b" style="padding:30px"><span class="k">Welcome</span><p style="font-size:16px">${W.LAB_HOME.welcome}</p></div></div></div></section>`;
+      <div class="foot">${r.papers.map(p => `<span class="pp"><i>${p[0]}</i> ${p[1]}</span>`).join("")}</div></div></div>`).join("")}</div></section>`;
 
   const ICO = {
     "Google Scholar": `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M12 2 1 9.2l4.5 2.9V16h.1c1.3-2.6 3.8-4.3 6.4-4.3s5.1 1.7 6.4 4.3h.1v-3.9L23 9.2z"/><circle fill="#356AC3" cx="12" cy="17.2" r="4.8"/></svg>`,
@@ -180,7 +270,7 @@
     `<section class="sec" style="padding-top:56px"><div class="wrap">
       ${PEOPLE.map((g, gi) => `<div class="grp"><h2>${g.g} <small>${g.list.length}</small></h2><div class="ppl">${g.list.map(p => `<div class="per rv"><img src="assets/people/${p[1]}.jpg" alt="${p[0]}" loading="lazy"><div class="b"><h3>${p[0]}</h3><div class="t">${p[2]}</div>
         <div class="ct">${p[4] ? `<a class="em" href="mailto:${p[4]}@cau.ac.kr">${p[4]}@cau.ac.kr</a>` : ""}${p[5] ? `<a class="hp" href="${p[5]}" target="_blank" rel="noopener">Homepage ↗</a>` : `<span class="hp" style="visibility:hidden">Homepage</span>`}</div></div></div>`).join("")}
-        ${gi === 0 ? `<a class="per seat" href="#join" style="padding:24px 14px;display:flex;flex-direction:column;justify-content:center"><div class="plus" style="width:72px;height:72px;font-size:32px">+</div><h3>Open position</h3><p style="font-size:13px">This seat is waiting for you.</p><span class="ap">Apply →</span></a>` : ""}</div></div>`).join("")}
+        ${gi === 0 ? `<a class="per seat" href="#join" style="padding:24px 14px;display:flex;flex-direction:column;justify-content:center"><div class="plus pp" style="width:72px;height:72px"><img class="pq" src="assets/img/puang.png" alt=""><i class="pb">+</i></div><h3>Open position</h3><p style="font-size:13px">This seat is waiting for you.</p><span class="ap">Apply →</span></a>` : ""}</div></div>`).join("")}
       <div class="grp"><h2>Alumni</h2><div class="xp">${W.LAB_ALUMNI.map(a => `<div class="x rv"><span class="lg ph0">🎓</span><div><h3>${a[0]}</h3><p>${a[1]} → ${a[2]}</p></div></div>`).join("")}</div></div>
       <div class="grp"><h2>Collaborators</h2><div class="collab">${W.LAB_COLLAB.map(a => { const c = [["DeepMind", "deepmind"], ["ETH", "eth"], ["NAVER CLOVA", "naver_clova"], ["Yonsei", "yonsei"], ["Chung-Ang", "cau_logo"], ["Samsung", "SAIT"], ["Nankai", "nankai"], ["Meta", "meta"], ["Zoom", "zoom"], ["Qualcomm", "qualcomm"], ["Lunit", "lunit"], ["PS Analytics", "lolps"], ["Neubility", "neubility"]].find(x => a[2].includes(x[0])); const nm = a[1] ? `<a href="${a[1]}" target="_blank" rel="noopener">${a[0]}</a>` : a[0];
         return `<div class="cc rv"><div class="cl-w">${c ? (ORG_URL[c[1]] ? `<a href="${ORG_URL[c[1]]}" target="_blank" rel="noopener" title="${a[2].replace(/<[^>]+>/g, "")}"><img class="cl" src="assets/logo/${c[1]}.png" alt=""></a>` : `<img class="cl" src="assets/logo/${c[1]}.png" alt="">`) : ""}</div><b>${nm}</b><span>${a[2]}</span></div>`; }).join("")}</div></div>
@@ -352,22 +442,23 @@
       <div class="tools gtags ntags">${NT.map(([t, l]) => `<a class="tab ${t === "all" ? "on" : ""}" href="#news" data-nt="${t}">${l} <b>${t === "all" ? N.length : N.filter(n => ntag(n) === t).length}</b></a>`).join("")}</div><div class="ych">${ys.map(y => `<button data-ny="${y}">${y}</button>`).join("")}</div>
       ${ys.map(y => `<div class="yr" id="ny${y}">${y}</div><div class="news" style="grid-template-columns:1fr">${N.filter(n => "20" + n[0].slice(0, 2) === y).map(n => newsItem(n).replace('<div class="ni rv"', `<div class="ni rv" data-nt="${ntag(n)}"`)).join("")}</div>`).join("")}</div></section>`; })();
 
+  const QI = ['<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>', '<path d="M4 20h16M7 20V10M12 20V5M17 20v-7"/>', '<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5M11 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5"/>', '<path d="M18 5H7l6 7-6 7h11"/>', '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>', '<path d="M4 6h6v5H4zM14 13h6v5h-6zM7 11v4h7M17 13V9h-7"/>'];
   V.join = () => { const J = W.LAB_JOIN;
-    return `<section class="sec soft" style="padding-top:64px"><div class="wrap"><div class="join">${puang()}
+    return `<section class="sec soft jtop" style="padding:28px 0 30px"><div class="wrap"><div class="join">${puang()}
     <div><span class="eyebrow">Join us</span><h1 style="font-size:clamp(34px,4.6vw,54px);margin:12px 0 14px">Your seat is open.</h1>
     <p class="lead">${W.LAB_HOME.open}</p>
     </div></div></div></section>
-    <section class="sec"><div class="wrap">${head("Get to know us", "")}<div class="jv2">
+    <section class="sec" style="padding-top:44px"><div class="wrap">${head("Get to know us", "")}<div class="jv2">
       <a class="pst rv" href="${J.poster}" target="_blank" rel="noopener"><img class="poster" src="${J.poster}" alt="PAI Lab recruiting poster"><span>Recruiting poster ↗</span></a>
       <div class="vs">
         <div class="rv"><div class="vbox"><video src="${J.video}" poster="assets/vid/intro_poster.jpg" controls preload="none" playsinline></video></div><div class="vc"><b>Lab Introduction · 2 min</b><span>A short introduction to PAI Lab and our research by Prof. Chanho Eom.</span></div></div>
         <div class="rv"><div class="vbox"><video src="assets/vid/openlab.mp4" poster="assets/vid/openlab_poster.jpg" controls preload="none" playsinline></video></div><div class="vc"><b>Open Lab 2023 · 10 min</b><span>Who we are, what Re-ID and video retrieval are, and where they are used. <a href="https://drive.google.com/file/d/1JYIeWhL5-7nAzkzuuNsHYe9sNBkO8_hN/view" target="_blank" rel="noopener">Watch in HD ↗</a></span></div></div>
       </div></div></div></section>
-    <section class="sec soft"><div class="wrap">${head("Open positions", "Pick your seat")}${seats(1)}
+    <section class="sec soft"><div class="wrap">${head("How to apply", "Apply")}
     <div class="apply">
       <div class="card rv"><div class="b" style="padding:28px"><span class="k">How to apply</span><h3 class="nw">Email <a href="mailto:cheom@cau.ac.kr">cheom@cau.ac.kr</a> with</h3><ol>${J.contact.map(c => `<li>${c}</li>`).join("")}</ol><p>${J.note}</p></div></div>
       <div class="card rv"><div class="b" style="padding:28px"><span class="k">Interview</span><h3>Read, then present</h3><p>${J.interview}</p></div></div>
-      <div class="card rv"><div class="b" style="padding:28px"><span class="k">What we look for</span><div class="quals">${J.qual.map(q => `<span>${q}</span>`).join("")}</div></div></div></div></div></section>`; };
+      <div class="card rv"><div class="b" style="padding:28px"><span class="k">What we look for</span><h3>Who thrives here</h3><ul class="quals2">${J.qual.map((q, i) => `<li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${QI[i] || QI[0]}</svg></i>${q}</li>`).join("")}</ul></div></div></div></div></section>`; };
 
   /* ---------- router ---------- */
   function go() {
@@ -416,3 +507,17 @@ document.addEventListener("click", e => {
   m.addEventListener("click", ev => { if (ev.target === m || ev.target.classList.contains("vlb-x")) close(); });
   document.addEventListener("keydown", esc); document.body.appendChild(m);
 });
+
+/* home news filter chips */
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-hnt]"); if (!b) return;
+  const t = b.dataset.hnt; b.parentNode.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  let k = 0; document.querySelectorAll("#hnews .ni").forEach(v => { const ok = t === "all" || v.dataset.nt === t; v.hidden = !(ok && k < 10); if (ok) k++; if (!v.hidden) v.classList.add("in"); });
+});
+
+/* theme toggle (light default; remembers choice per browser) */
+(() => { let t = null; try { t = localStorage.getItem("pai-theme"); } catch (e) {}
+  if (t === "dark") document.documentElement.classList.add("pai-dark");
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".thm"); if (!b) return;
+    const d = document.documentElement.classList.toggle("pai-dark") ? "dark" : "light";
+    try { localStorage.setItem("pai-theme", d); } catch (e) {} }); })();

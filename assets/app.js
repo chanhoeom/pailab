@@ -20,7 +20,7 @@ window.labScene = function (list) {
   const person = (p, i, x, y, pose, sc, opt = {}) => {
     const [c, s] = SH[i % SH.length];
     return `<g class="ls-t" data-nm="${p[0]}" transform="translate(${x} ${y}) scale(${sc})" style="--d:${(i * .37) % 2}s">
-      ${opt.sit ? "" : `<path d="M-7 -34L-8 0M7 -34L8 0" stroke="#24324a" stroke-width="7" stroke-linecap="round"/><path d="M-13 1h9M4 1h9" stroke="#24324a" stroke-width="5" stroke-linecap="round"/>`}
+      ${opt.sit === 2 ? `<path d="M-8 -36L-9 -26L-10 -2M8 -36L9 -26L10 -2" stroke="#24324a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-15 0h8M7 0h8" stroke="#24324a" stroke-width="5" stroke-linecap="round"/>` : opt.sit ? "" : `<path d="M-7 -34L-8 0M7 -34L8 0" stroke="#24324a" stroke-width="7" stroke-linecap="round"/><path d="M-13 1h9M4 1h9" stroke="#24324a" stroke-width="5" stroke-linecap="round"/>`}
       <rect x="-16" y="-76" width="32" height="44" rx="12" fill="${c}"/>${POSE[pose](s, opt)}<g class="ls-head">${head(p, 21)}</g></g>`;
   };
   const R = ["point", "sit", "raise", "write", "chin", "mug", "type", "type", "pilot", "type", "type"];
@@ -54,7 +54,7 @@ window.labScene = function (list) {
   <rect width="1180" height="190" fill="var(--ls-wall1)"/><rect y="176" width="1180" height="14" fill="var(--ls-base)"/>
   <path d="M0 190H1180V350H0Z" fill="var(--ls-floor)"/>
   ${[...Array(15)].map((_, k) => `<path d="M${590 + (k - 7) * 70} 190L${590 + (k - 7) * 150} 350" stroke="var(--ls-line)"/>`).join("")}${[225, 275].map(y => `<path d="M0 ${y}H1180" stroke="var(--ls-line)"/>`).join("")}
-  <g transform="translate(72 30) scale(.9)"><rect width="140" height="104" rx="6" fill="url(#lsSky)" stroke="#fff" stroke-width="6"/><g class="ls-cloud"><ellipse cx="40" cy="36" rx="20" ry="9" fill="#fff"/><ellipse cx="54" cy="31" rx="14" ry="9" fill="#fff"/></g><path d="M70 0V104M0 52H140" stroke="#fff" stroke-width="4"/><rect x="-6" y="104" width="152" height="8" rx="3" fill="#fff"/></g>
+  <g transform="translate(36 26)"><rect width="140" height="104" rx="6" fill="url(#lsSky)" stroke="#fff" stroke-width="6"/><g class="ls-cloud"><ellipse cx="40" cy="36" rx="20" ry="9" fill="#fff"/><ellipse cx="54" cy="31" rx="14" ry="9" fill="#fff"/></g><path d="M70 0V104M0 52H140" stroke="#fff" stroke-width="4"/><rect x="-6" y="104" width="152" height="8" rx="3" fill="#fff"/></g>
   <g transform="translate(222 18)"><rect width="252" height="146" rx="7" fill="#0f1a2e"/>
     <defs><clipPath id="lsScr"><rect x="7" y="7" width="238" height="132" rx="2"/></clipPath><clipPath id="lsQ"><rect x="74" y="12" width="0" height="12"><animate attributeName="width" values="0;0;104;104;0" keyTimes="0;.08;.3;.96;1" dur="10s" repeatCount="indefinite"/></rect></clipPath></defs>
     <g clip-path="url(#lsScr)"><rect x="7" y="7" width="238" height="132" fill="#13203a"/>
@@ -100,10 +100,10 @@ window.labScene = function (list) {
     </g>
     <rect x="70" y="112" width="60" height="7" rx="3" fill="#b9c5d8"/></g>
   <g>${[943, 998, 1053, 1108].map((x, r) => `<g transform="translate(${x} 24)"><rect width="52" height="166" rx="5" fill="#24324a"/><text x="26" y="159" text-anchor="middle" font-size="10" font-weight="800" fill="#9fb3d4" letter-spacing="1">GPU</text>${[0, 1, 2, 3].map(k => `<rect x="6" y="${10 + k * 33}" width="40" height="21" rx="3" fill="#33445f"/><circle class="ls-led" style="--k:${(k + r * 2) % 7}" cx="14" cy="${20 + k * 33}" r="2.6" fill="#5fe0a0"/><circle class="ls-led" style="--k:${(k + r * 2 + 3) % 7}" cx="23" cy="${20 + k * 33}" r="2.6" fill="#5fe0f5"/>`).join("")}</g>`).join("")}</g>
-  <g transform="translate(10 110)"><rect width="50" height="76" rx="6" fill="#7c8aa3"/><rect x="9" y="10" width="32" height="18" rx="3" fill="#24324a"/><circle cx="17" cy="19" r="2" fill="#5fe0a0" class="ls-led"/><rect x="15" y="48" width="20" height="20" rx="3" fill="#fff"/><path class="ls-steam" d="M21 44q3 -6 0 -12M29 44q3 -6 0 -12" stroke="#c9d4e6" stroke-width="2" fill="none"/></g>
+  
   <g transform="translate(880 120)"><rect width="34" height="70" rx="5" fill="#2f9e6e" opacity=".85"/><path d="M17 0C4 -20 6 -38 17 -46C28 -38 30 -20 17 0Z" fill="#3fbf7f"/><path d="M17 0C30 -14 40 -16 46 -24C36 -30 24 -20 17 0ZM17 0C4 -14 -6 -16 -12 -24C-2 -30 10 -20 17 0Z" fill="#2f9e6e"/></g>
   ${g(0, 512, 226, .9)}
-  ${chair(278, 272)}${chair(366, 272)}${g(1, 278, 252, .85, { sit: 1 })}${g(2, 366, 252, .85, { sit: 1 })}
+  ${chair(278, 272)}${chair(366, 272)}${g(1, 278, 274, .85, { sit: 2 })}${g(2, 366, 274, .85, { sit: 2 })}
   ${g(3, 660, 226, .9)}<g class="ls-walk2">${g(4, 770, 226, .9)}</g><g class="ls-walk">${g(5, 980, 226, .9)}</g>
   <g transform="translate(890 232)">${cloi}</g>
   <g class="ls-bub b1" transform="translate(386 148)"><rect x="-4" y="-20" width="28" height="22" rx="9" fill="#fff" stroke="#c9d6ea"/><text x="10" y="-4" text-anchor="middle" font-size="14" font-weight="800" fill="#1f5fd6">?</text></g>

@@ -966,3 +966,5 @@ a.coc:hover{border-color:var(--blue);transform:translateY(-1px)}
 .lab3 .ls-scr b{position:absolute;right:5px;bottom:3px;font:700 clamp(6px,.75vw,10px)/1.4 Inter,sans-serif;color:#fff;background:#1a56db;padding:0 5px;border-radius:3px}
 @keyframes lsSlide{0%{opacity:0}3%,25%{opacity:1}28%,100%{opacity:0}}
 @media (max-width:700px){.lab3 .ls-scr b{font-size:7px}}
+.lab3 .ls-eq{opacity:0;animation:lsEq 10s infinite}.lab3 .ls-eq.e2{animation-delay:.8s}.lab3 .ls-eq.e3{animation-delay:1.6s}.lab3 .ls-eq.e4{animation-delay:2.6s}
+@keyframes lsEq{0%{opacity:0}6%,88%{opacity:1}96%,100%{opacity:0}}

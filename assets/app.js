@@ -59,7 +59,7 @@
   };
   LKI.talk = LKI.video;
   LKI.poster = SV('<rect x="3.5" y="2.5" width="17" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 7h10M7 11h10M7 15h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>');
-  const links = p => p.L ? `<div class="lk">${Object.entries(p.L).map(([k, u]) => `<a class="${k}" href="${u}" target="_blank" rel="noopener"${/\.mp4$/.test(u) ? ` data-play="${u}"` : /\.(jpe?g|png)$/.test(u) ? ` data-view="${u}"` : ""}>${LKI[k] || ""}${LBL[k] || k}</a>`).join("")}</div>` : "";
+  const links = p => p.L ? `<div class="lk">${Object.entries(p.L).map(([k, u]) => `<a class="${k}" href="${u}" target="_blank" rel="noopener"${/\.mp4$/.test(u) ? ` data-play="${u}"` : /\.(jpe?g|png)$/.test(u) ? ` data-view="${u}"` : ""}${(p.LR || []).includes(k) ? ' style="color:#e00;border-color:#e00"' : ""}>${LKI[k] || ""}${LBL[k] || k}</a>`).join("")}</div>` : "";
 
   function pubCard(p) {
     return `<a class="pub rv" href="#publications"><div class="m">${thumb(p)}</div>

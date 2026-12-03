@@ -610,3 +610,8 @@ a.coc:hover{border-color:var(--blue);transform:translateY(-1px)}
 
 /* highlight badge on home paper cards */
 .pub .awb{display:inline-block;white-space:nowrap;vertical-align:top;margin:0 0 10px 6px;font-size:11px;font-weight:800;color:#a35b00;background:#fff4e0;padding:4px 8px;border-radius:7px}
+
+/* gallery tag filter */
+.gsep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.tab.yt{font-weight:600;color:var(--muted)}
+.ev[hidden],.evs[hidden],.yr[hidden],.ych button[hidden]{display:none!important}

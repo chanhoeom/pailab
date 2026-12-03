@@ -107,7 +107,6 @@
       <p>AI that sees, searches, and acts: from city CCTV to drones in the sky.</p>
       <div class="btns"><a class="btn pri" href="#research">Our research</a><a class="btn ghost" href="#join">Join the lab →</a></div>
     </div></div>
-    <div class="bn-cap">👋 Say hi to our lab, filmed by our own drone</div>
   </div>
   <div class="wrap sw"><div class="stats rv">
     <div class="stat"><div class="n" data-n="${nPub}">${nPub}</div><div class="l">International papers</div><div class="s">+ ${nPre} preprints</div></div>
@@ -265,12 +264,14 @@
     if (r.length) { if (R.length && s < T / 2) R[R.length - 1].push(...r); else R.push(r); }
     return R;
   }
+  const GT = [["all", "All"], ["conf", "Conferences"], ["award", "Awards"], ["talk", "Invited talks"], ["life", "Lab life"]];
+  const gtags = g => { const t = [], x = g[1]; if (/invited talk/i.test(x)) t.push("talk"); else if (!/gathering/i.test(x) && /conference|ICCV|CVPR|KCCV|IPIU|CSCC|presentation/i.test(x)) t.push("conf"); if (g[2]) t.push("award"); if (!t.length) t.push("life"); return t; };
   V.gallery = () => {
     const G = W.LAB_GALLERY, ys = [...new Set(G.map(g => "20" + g[0].slice(0, 2)))];
     return ph("Gallery", "Life at PAI Lab", `${G.length} moments since 2023 · conferences, awards, talks and lab days.`) +
     `<section class="sec" style="padding-top:20px"><div class="wrap">
-      <div class="tools">${ys.map((y, i) => `<a class="tab" href="#gallery" data-y="${y}">${y} <b>${G.filter(g => "20" + g[0].slice(0, 2) === y).length}</b></a>`).join("")}</div>
-      ${ys.map(y => `<div class="yr" id="y${y}">${y}</div><div class="evs">${G.filter(g => "20" + g[0].slice(0, 2) === y).map(g => `<div class="ev rv ${g[2] ? "aw" : ""}">
+      <div class="tools gtags">${GT.map(([t, l]) => `<a class="tab ${t === "all" ? "on" : ""}" href="#gallery" data-gt="${t}">${l} <b>${t === "all" ? G.length : G.filter(g => gtags(g).includes(t)).length}</b></a>`).join("")}</div><div class="ych">${ys.map(y => `<button data-y="${y}">${y}</button>`).join("")}</div>
+      ${ys.map(y => `<div class="yr" id="y${y}">${y}</div><div class="evs">${G.filter(g => "20" + g[0].slice(0, 2) === y).map(g => `<div class="ev rv ${g[2] ? "aw" : ""}" data-gt="${gtags(g).join(" ")}">
         <div class="eh"><time>${g[0]}</time><h3>${g[1]}</h3>${g[2] ? `<span class="badge aw">🏆 ${g[2]}</span>` : ""}</div>
         <div class="jg">${jrows(g[3]).map(r => `<div class="jr">${r.map(k => `<img src="assets/gal/${k}.jpg" alt="" loading="lazy" data-full="assets/gal/${k}.jpg" style="flex:${AR(k)} 1 0;aspect-ratio:${AR(k)}"${(W.GAL_AR || {})[k] ? "" : ` onload="this.style.flex=(this.naturalWidth/this.naturalHeight)+' 1 0';this.style.aspectRatio=this.naturalWidth/this.naturalHeight"`}>`).join("")}</div>`).join("")}</div></div>`).join("")}</div>`).join("")}
     </div></section><div class="lb" hidden><img alt=""></div>`;
@@ -312,7 +313,11 @@
       $(".search").oninput = e => renderPubs(f, e.target.value);
     }
     if (k === "gallery") {
-      $$(".tab[data-y]").forEach(b => b.onclick = e => { e.preventDefault(); const t = $("#y" + b.dataset.y); t && scrollTo({ top: t.getBoundingClientRect().top + scrollY - 140, behavior: "smooth" }); });
+      $$(".tab[data-gt]").forEach(b => b.onclick = e => { e.preventDefault(); $$(".tab[data-gt]").forEach(x => x.classList.toggle("on", x === b)); const t = b.dataset.gt;
+        $$(".ev[data-gt]").forEach(v => v.hidden = t !== "all" && !v.dataset.gt.split(" ").includes(t));
+        $$(".evs").forEach(v => { const h = ![...v.children].some(c => !c.hidden); v.hidden = h; v.previousElementSibling.hidden = h; });
+        $$(".ych button[data-y]").forEach(y => y.hidden = $("#y" + y.dataset.y).hidden); });
+      $$(".ych button[data-y]").forEach(b => b.onclick = e => { e.preventDefault(); const t = $("#y" + b.dataset.y); t && scrollTo({ top: t.getBoundingClientRect().top + scrollY - 140, behavior: "smooth" }); });
       const lb = $(".lb"); $$(".ev img").forEach(i => i.onclick = () => { lb.firstElementChild.src = i.dataset.full; lb.hidden = false; }); lb.onclick = () => lb.hidden = true;
     }
       }

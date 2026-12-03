@@ -9,7 +9,7 @@ window.LAB = {
     { n: "3", l: "Tech transfers", s: "Deployed with Bucheon City" }
   ],
 
-  venues: ["NeurIPS", "CVPR", "ICCV", "ECCV", "ICLR", "ICASSP", "TPAMI", "TIP", "TCSVT"],
+  venues: ["NeurIPS", "CVPR", "ICCV", "ECCV", "AAAI", "ICLR", "ICASSP", "TPAMI", "TIP", "TCSVT"],
 
   research: [
     { k: "SEE", kw: ["Person Re-ID", "Person Search", "Video Anomaly Detection", "Domain Generalization"], t: "CCTV AI", d: "Find people and unusual events in CCTV video.", media: "assets/vid/see.mp4", poster: "assets/vid/see_poster.jpg",

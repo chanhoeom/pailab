@@ -6,7 +6,7 @@ window.LAB_HOME = {
 };
 
 window.LAB_NEWS = [
-  ["26.12.02", "🔥", "Our lab has a paper in AAAI 2027."],
+  ["26.12.02", "🔥", "Our lab has a paper in AAAI 2027 (acceptance rate 13.2%)."],
   ["26.11.27", "🏛️", "Prof. Eom served as an AI expert auditor for the 2026 Public AI CCTV Transition Project of Gyeongsangnam-do, commissioned by the National Information Society Agency (NIA)."],
   ["26.09.25", "🔥", "Our lab has a paper in NeurIPS 2026."],
   ["26.09.01", "🐥", "Three M.S. students (Taerim Kim, Seunghun You, Hayun Lee) have joined our lab."],

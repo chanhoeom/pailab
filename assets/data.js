@@ -14,7 +14,7 @@ window.LAB = {
   research: [
     { k: "SEE", kw: ["Person Re-ID", "Person Search", "Video Anomaly Detection", "Domain Generalization"], t: "Video surveillance", d: "Find people and unusual events in CCTV video.", media: "assets/vid/see.mp4", poster: "assets/vid/see_poster.jpg",
       papers: [["ICCV'21", "STMN"], ["TPAMI'22", "IS-GAN"], ["AAAI'27", "CORE-VAD"]] },
-    { k: "SEARCH", kw: ["Text-Image Retrieval", "Video Retrieval", "Audio-Visual Retrieval", "Composed Retrieval"], t: "Multimodal retrieval", d: "Search images, video and audio with words.", anim: "search", img: "assets/img/search.jpg",
+    { k: "SEARCH", kw: ["Text-Image Retrieval", "Video Retrieval", "Audio-Visual Retrieval", "Composed Retrieval"], t: "Retrieval", d: "Search images, video and audio with words.", anim: "search", img: "assets/img/search.jpg",
       papers: [["NeurIPS'26", "TF-PRVR"], ["CVPR'25", "GOAL"], ["TIP'26", "FAST-GOAL"]] },
     { k: "REASON", kw: ["Video Agents", "Multi-Camera Reasoning", "Vision-Language Models"], t: "Agentic AI", d: "Agents that watch many cameras and answer questions.", media: "assets/vid/reason.mp4", poster: "assets/vid/reason_poster.jpg",
       papers: [["Preprint'26", "Panoptes"], ["ICLR-W'26", "VIRAL"], ["ICCV'25", "DiffPS"]] },

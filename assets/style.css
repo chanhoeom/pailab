@@ -607,3 +607,6 @@ a.coc:hover{border-color:var(--blue);transform:translateY(-1px)}
 /* Panoptes agent demo: show the full UI (no side crop) on a matching dark backdrop */
 .m:has(video[src*="vid/reason"]){background:#12181b}
 .m video[src*="vid/reason"]{object-fit:contain}
+
+/* highlight badge on home paper cards */
+.pub .awb{display:inline-block;white-space:nowrap;vertical-align:top;margin:0 0 10px 6px;font-size:11px;font-weight:800;color:#a35b00;background:#fff4e0;padding:4px 8px;border-radius:7px}

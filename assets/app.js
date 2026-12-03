@@ -104,13 +104,14 @@ window.labScene = function (list) {
   <g transform="translate(880 120)"><rect width="34" height="70" rx="5" fill="#2f9e6e" opacity=".85"/><path d="M17 0C4 -20 6 -38 17 -46C28 -38 30 -20 17 0Z" fill="#3fbf7f"/><path d="M17 0C30 -14 40 -16 46 -24C36 -30 24 -20 17 0ZM17 0C4 -14 -6 -16 -12 -24C-2 -30 10 -20 17 0Z" fill="#2f9e6e"/></g>
   ${g(0, 512, 226, .9)}
   ${chair(278, 272)}${chair(366, 272)}${g(1, 278, 274, .85, { sit: 2 })}${g(2, 366, 274, .85, { sit: 2 })}
-  ${g(3, 660, 226, .9)}<g class="ls-walk2">${g(4, 770, 226, .9)}</g><g class="ls-walk">${g(5, 980, 226, .9)}</g>
+  ${g(3, 660, 226, .9)}<g class="ls-walk2">${g(4, 770, 226, .9)}</g>
   <g transform="translate(890 232)">${cloi}</g>
   <g class="ls-bub b1" transform="translate(386 148)"><rect x="-4" y="-20" width="28" height="22" rx="9" fill="#fff" stroke="#c9d6ea"/><text x="10" y="-4" text-anchor="middle" font-size="14" font-weight="800" fill="#1f5fd6">?</text></g>
   <g class="ls-bub b2" transform="translate(790 112)"><rect x="-4" y="-20" width="28" height="22" rx="9" fill="#fff" stroke="#c9d6ea"/><text x="10" y="-4" text-anchor="middle" font-size="13">💡</text></g>
   <g transform="translate(0 316)">${spot}</g>
   <g class="ls-lean l">${g(6, 96, 318, .95, { sit: 1, hf: "r" })}</g><g class="ls-lean r">${g(7, 196, 318, .95, { sit: 1, hf: "l" })}</g><g transform="translate(146 200)"><g class="ls-five"><text text-anchor="middle" font-size="20">✋</text></g></g>${desk(40, 296, 216)}${laptop(96, 296)}${laptop(196, 296)}
   ${g(8, 600, 344, .95)}
+  <g class="ls-walk3">${g(5, 790, 330, .95)}</g>
   <g class="ls-lean l b">${g(9, 970, 318, .95, { sit: 1, hf: "r" })}</g><g class="ls-lean r b">${g(10, 1070, 318, .95, { sit: 1, hf: "l" })}</g><g transform="translate(1020 200)"><g class="ls-five b"><text text-anchor="middle" font-size="20">🙌</text></g></g>${desk(914, 296, 216)}${laptop(970, 296)}${laptop(1070, 296)}
   ${drone}
   <text class="ls-tip" x="0" y="0" text-anchor="middle"></text>

@@ -949,6 +949,8 @@ a.coc:hover{border-color:var(--blue);transform:translateY(-1px)}
 /* walkers */
 .lab3 .ls-walk{animation:lsWalk 14s ease-in-out infinite}
 @keyframes lsWalk{0%,20%,100%{transform:translateX(0)}35%,60%{transform:translateX(-110px)}75%{transform:translateX(0)}}
+.lab3 .ls-walk3{animation:lsWalk3 13s ease-in-out infinite}
+@keyframes lsWalk3{0%,30%,100%{transform:translateX(0)}42%,70%{transform:translateX(-40px)}82%{transform:translateX(0)}}
 .lab3 .ls-walk2{animation:lsWalk2 11s ease-in-out infinite}
 @keyframes lsWalk2{0%,40%,100%{transform:translateX(0)}50%,85%{transform:translateX(-26px)}}
 /* scene: HTML video over the screen (iOS-safe), mobile scroll */

@@ -1,6 +1,6 @@
 /* Faculty page (everything from the previous homepage, kept in full). */
 window.LAB_PROF = {
-  name: "Chanho Eom", ko: "엄찬호", role: "Assistant Professor", img: "assets/people/eom.jpg",
+  name: "Chanho Eom", ko: "엄찬호", role: "Assistant Professor", img: "assets/people/eom.jpg?v=2",
   dept: "Graduate School of Advanced Imaging Science, Multimedia & Films (GSAIM)", univ: "Chung-Ang University",
   email: "cheom@cau.ac.kr", tel: "+82-2-820-5307", office: "Rm 313, 305 Building, Chung-Ang University, Seoul, Korea",
   links: [["Google Scholar", "https://scholar.google.com/citations?user=3feNfdUAAAAJ&hl=ko"], ["LinkedIn", "https://www.linkedin.com/in/chanho-eom-519019189/"]],

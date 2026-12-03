@@ -51,7 +51,7 @@ window.LAB = {
   ],
 
   prof: {
-    name: "Chanho Eom", ko: "엄찬호", role: "Assistant Professor", img: "assets/people/eom.jpg",
+    name: "Chanho Eom", ko: "엄찬호", role: "Assistant Professor", img: "assets/people/eom.jpg?v=2",
     info: ["Graduate School of Advanced Imaging Science, Multimedia & Film (GSAIM)", "Chung-Ang University · Rm 313, Bldg 305", "cheom@cau.ac.kr · +82-2-820-5307"],
     edu: ["Ph.D. EEE, Yonsei University (2017–2023)", "B.S. EEE, Yonsei University (2012–2017)"],
     exp: ["Assistant Professor, CAU (2023–)", "Independent Director, SensorWay (2024–)", "Technical Advisor, CUDO Communication (2026–)", "Technical Advisor, Peach AI (2025–2026)", "Research Engineer, Samsung SAIT (2023)"],

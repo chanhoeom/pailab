@@ -800,7 +800,8 @@ a.coc:hover{border-color:var(--blue);transform:translateY(-1px)}
 
 /* ===== dark mode (toggle; light is default) ===== */
 :root.pai-dark{color-scheme:dark;--ink:#e6edf7;--ink2:#b4c0d3;--muted:#8796ad;--line:#243149;--bg:#0b1220;--soft:#0f1829;--soft2:#17243b;--blue:#6a9bff;--cyan:#3fd0ea;--shadow:0 10px 30px rgba(0,0,0,.35);--card:#121c2f}
-:root.pai-dark .act,:root.pai-dark .btn,:root.pai-dark .card,:root.pai-dark .coc,:root.pai-dark .ev,:root.pai-dark .hnt button,:root.pai-dark .links,:root.pai-dark .links2 .ico,:root.pai-dark .lk a,:root.pai-dark .mchip,:root.pai-dark .myr,:root.pai-dark .per,:root.pai-dark .pj,:root.pai-dark .puang .bubble,:root.pai-dark .pub,:root.pai-dark .pub .m,:root.pai-dark .rcard .m,:root.pai-dark .row .th,:root.pai-dark .sa-bar,:root.pai-dark .search:focus,:root.pai-dark .seat .plus,:root.pai-dark .stats,:root.pai-dark .step,:root.pai-dark .step .num,:root.pai-dark .step .pp,:root.pai-dark .rcard .pp,:root.pai-dark .tab,:root.pai-dark .tdot i,:root.pai-dark .tools,:root.pai-dark .tpop,:root.pai-dark .vbtn,:root.pai-dark .why div,:root.pai-dark .x,:root.pai-dark .tk,:root.pai-dark .ych button,:root.pai-dark .vlb-x{background:var(--card)}
+:root.pai-dark .act,:root.pai-dark .btn,:root.pai-dark .card,:root.pai-dark .coc,:root.pai-dark .ev,:root.pai-dark .hnt button,:root.pai-dark .links,:root.pai-dark .links2 .ico,:root.pai-dark .lk a,:root.pai-dark .mchip,:root.pai-dark .myr,:root.pai-dark .per,:root.pai-dark .pj,:root.pai-dark .puang .bubble,:root.pai-dark .pub,:root.pai-dark .pub .m,:root.pai-dark .rcard .m,:root.pai-dark .row .th,:root.pai-dark .sa-bar,:root.pai-dark .search:focus,:root.pai-dark .seat .plus,:root.pai-dark .stats,:root.pai-dark .step,:root.pai-dark .step .num,:root.pai-dark .step .pp,:root.pai-dark .rcard .pp,:root.pai-dark .tab,:root.pai-dark .tdot i,:root.pai-dark .tools,:root.pai-dark .tpop,:root.pai-dark .vbtn,:root.pai-dark .why div,:root.pai-dark .x,:root.pai-dark .tk,:root.pai-dark .ych button,:root.pai-dark .vlb-x{background:#fff}
+:root.pai-dark .dn-m li{background:rgba(18,28,47,.92)}
 :root.pai-dark .links a.cta,:root.pai-dark .btn.pri,:root.pai-dark .venue,:root.pai-dark .tab.on,:root.pai-dark .badge.v,:root.pai-dark .ych button.on{background:var(--blue);color:#fff}
 :root.pai-dark .nav{background:rgba(11,18,32,.82)}
 :root.pai-dark .hero-media .chip,:root.pai-dark .gal figcaption,:root.pai-dark .vbox span{background:rgba(18,28,47,.92);color:var(--ink)}
@@ -974,3 +975,22 @@ a.coc:hover{border-color:var(--blue);transform:translateY(-1px)}
 .pubt .b{position:relative}.pubt .tlgd{position:absolute;top:12px;right:20px;font-size:10.5px;font-weight:600;color:var(--muted)}
 .tline .taw{font-size:.85em;cursor:help}
 .card.pubt{overflow:visible;z-index:5}.sec:has(.tdot:hover){z-index:60}
+
+/* drone videos */
+.dnav{display:grid;grid-template-columns:1.6fr 1fr;gap:34px;align-items:center}
+.dnav .vbox{margin:0}
+.dn-t h3{font-size:28px;margin:8px 0 10px}.dn-t p{font-size:16px;color:var(--ink2);margin:0 0 18px}
+.dn-m{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
+.dn-m li{display:flex;gap:12px;align-items:center;font-weight:700;font-size:15px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+:root.pai-dark .dn-m li{background:rgba(18,28,47,.92)}
+.dn-m b{font-size:12px;color:var(--blue);letter-spacing:.06em}
+.dn-t small{color:var(--muted);font-size:13px}
+.vs2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.vs2 .vbox{margin:0}.vs2 .vc{margin-top:12px;display:flex;flex-direction:column;gap:3px}
+.vs2 .vc b{font-size:17px}.vs2 .vc span{font-size:14.5px;color:var(--ink2)}.vs2 .vc a{color:var(--blue);font-weight:700}
+@media(max-width:860px){.dnav,.vs2{grid-template-columns:1fr;gap:18px}}
+
+.per .t .lead{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#eef4ff;border:1px solid #cddcf6;color:#1f5fd6;font-size:11px;font-weight:700;vertical-align:1px}
+:root.pai-dark .per .t .lead{background:rgba(31,95,214,.18);border-color:rgba(120,160,240,.35);color:#9cc0ff}
+
+.vs2.one{grid-template-columns:1fr;max-width:900px;margin:0 auto}

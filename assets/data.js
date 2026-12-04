@@ -18,7 +18,7 @@ window.LAB = {
       papers: [["NeurIPS'26", "TF-PRVR"], ["CVPR'25", "GOAL"], ["TIP'26", "FAST-GOAL"]] },
     { k: "REASON", kw: ["Video Agents", "Multi-Camera Reasoning", "Vision-Language Models"], t: "Agentic AI", d: "Agents that watch many cameras and answer questions.", media: "assets/vid/reason.mp4", poster: "assets/vid/reason_poster.jpg",
       papers: [["Preprint'26", "Panoptes"], ["ICLR-W'26", "VIRAL"], ["ICCV'25", "DiffPS"]] },
-    { k: "ACT", kw: ["Drone VLA", "Vision-Language Navigation", "World Models", "Remote Sensing"], t: "Physical AI", d: "Drones that understand language and fly on their own.", media: "assets/vid/flygon.mp4", poster: "assets/vid/flygon_poster.jpg",
+    { k: "ACT", kw: ["Drone VLA", "Vision-Language Navigation", "World Models", "Remote Sensing"], t: "Physical AI", d: "Drones that understand language and fly on their own.", media: "assets/vid/act_drone.mp4", poster: "assets/vid/act_drone_poster.jpg", rmedia: "assets/vid/act_flight.mp4", rposter: "assets/vid/act_flight_poster.jpg",
       papers: [["Preprint'26", "Flygon"], ["Preprint'26", "Preflight"], ["Preprint'26", "Gravity & Flight"]] }
   ],
 

@@ -61,7 +61,7 @@ window.LAB_NEWS = [
 /* [name, photo, role, interests[], email-id, homepage] */
 window.LAB_PEOPLE = [
   { g: "Graduate Students", list: [
-    ["Giyeol Kim", "24-1-Giyeol-Kim", "Ph.D. Student", ["Person Re-identification/Search", "Diffusion Model"], "giyeolkim", "https://giyeolkim.github.io/"],
+    ["Giyeol Kim", "24-1-Giyeol-Kim", "Ph.D. Student", ["Person Re-identification/Search", "Diffusion Model"], "giyeolkim", "https://giyeolkim.github.io/", "lead"],
     ["Hyeonseo Lee", "24-1-Hyeonseo-Lee", "Ph.D. Student", ["Person Re-identification", "Domain Generalization"], "hswith", "https://hyeonseo-o.github.io/"],
     ["Juhyun Park", "24-2-Juhyun-Park", "M.S. Student", ["Anomaly Detection"], "juhyunpark"],
     ["Gyuwon Han", "25-1-Gyuwon-Han", "M.S. Student", ["Video/Text/Audio-based Retrieval"], "jshfu"],

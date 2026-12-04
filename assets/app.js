@@ -19,9 +19,9 @@ window.labScene = function (list) {
   };
   const person = (p, i, x, y, pose, sc, opt = {}) => {
     const [c, s] = SH[i % SH.length];
-    return `<g class="ls-t" data-nm="${p[0]}" transform="translate(${x} ${y}) scale(${sc})" style="--d:${(i * .37) % 2}s">
+    return `<g class="ls-t" data-nm="${p[0]}${p[6] === "lead" ? " · Lab Manager" : ""}" transform="translate(${x} ${y}) scale(${sc})" style="--d:${(i * .37) % 2}s">
       ${opt.sit === 2 ? `<path d="M-8 -36L-9 -26L-10 -2M8 -36L9 -26L10 -2" stroke="#24324a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-15 0h8M7 0h8" stroke="#24324a" stroke-width="5" stroke-linecap="round"/>` : opt.sit ? "" : `<path d="M-7 -34L-8 0M7 -34L8 0" stroke="#24324a" stroke-width="7" stroke-linecap="round"/><path d="M-13 1h9M4 1h9" stroke="#24324a" stroke-width="5" stroke-linecap="round"/>`}
-      <rect x="-16" y="-76" width="32" height="44" rx="12" fill="${c}"/>${POSE[pose](s, opt)}<g class="ls-head">${head(p, 21)}</g></g>`;
+      <rect x="-16" y="-76" width="32" height="44" rx="12" fill="${c}"/>${POSE[pose](s, opt)}<g class="ls-head">${head(p, 21)}${p[6] === "lead" ? `<g transform="translate(0 -127)"><rect x="-30" y="-8.5" width="60" height="14" rx="7" fill="#fff" stroke="#bcd0f2" stroke-width="1.2"/><text x="0" y="2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1f5fd6" font-family="Inter,sans-serif" letter-spacing=".2">Lab Manager</text></g>` : ""}</g></g>`;
   };
   const R = ["point", "sit", "raise", "write", "chin", "mug", "type", "type", "pilot", "type", "type"];
   const pp = list.slice(0, 11), g = (k, x, y, sc, o) => pp[k] ? person(pp[k], k, x, y, R[k], sc, o) : "";
@@ -258,6 +258,7 @@ window.labScene = function (list) {
     <div class="flow">${L.research.map((r, i) => `<div class="step rv"><div class="m">${media(r)}<span class="num">0${i + 1}</span></div>
       <div class="b"><span class="k">${r.k}</span><h3>${r.t}</h3><p>${r.d}</p>${(r.kw || []).length ? `<div class="kws">${r.kw.map(k => `<span>${k}</span>`).join("")}</div>` : ""}<div class="papers">${r.papers.map(p => `<span class="pp"><i>${p[0]}</i> ${p[1]}</span>`).join("")}</div></div></div>`).join("")}</div></div></section>
 
+
   <section class="sec"><div class="wrap">${head("Impact", "Research that leaves the lab", "Our models run on city cameras and real robots.")}
     <div class="hl">${L.highlights.map(h => `<div class="card rv"><div class="m">${h.clip ? `<a class="clip" href="https://www.youtube.com/watch?v=${h.youtube}" target="_blank" rel="noopener"><video src="${h.clip}" poster="${h.cposter}" muted loop autoplay playsinline></video><small>▶ Full video · Boston Dynamics</small></a>` : h.youtube ? `<a class="yt" href="https://www.youtube.com/watch?v=${h.youtube}" target="_blank" rel="noopener"><span class="play"></span><b>Watch on YouTube</b><small>Boston Dynamics official channel</small></a>` : `<img src="${h.img}" alt="">`}</div>
       <div class="b"><span class="k">${h.k}</span><h3>${h.t}</h3><p>${h.d}</p><div class="foot">${h.pills.map(p => `<span class="pill ${p[0]}">${p[1]}</span>`).join("")}</div></div></div>`).join("")}</div></div></section>
@@ -270,15 +271,19 @@ window.labScene = function (list) {
   </div></section>
 
   <section class="sec soft" id="joinsec" style="padding:56px 0 40px"><div class="wrap tj">
-    <div class="nfc tjt">${head("Team", "Meet the team", "", ["people", "Everyone"])}<img class="rv tph" src="assets/img/membership.jpg" alt="PAI Lab team"></div>
+    <div class="nfc tjt">${head("Team", "Meet the team", "", ["people", "Everyone"])}<img class="rv tph" src="assets/img/team_all.jpg" alt="PAI Lab team"></div>
     <div class="tjj"><span class="eyebrow">Join us</span><h2 style="margin:12px 0 22px">Your seat is open.</h2>${seats()}</div>
   </div></section>`;
 
   V.research = () => ph("Research", "One idea, four steps.", `It started with finding people in CCTV video. Now it flies on drones.`) +
     `<section class="sec" style="padding-top:44px"><div class="wrap" style="display:grid;gap:22px"><div class="card rv"><div class="b" style="padding:30px"><span class="k">Welcome</span><p style="font-size:16px">${W.LAB_HOME.welcome}</p></div></div>${L.research.map((r, i) => `<div class="card rv rcard">
-      <div class="m">${media(r)}</div>
+      <div class="m">${media(r.rmedia ? { ...r, media: r.rmedia, poster: r.rposter } : r)}</div>
       <div class="b" style="padding:34px;justify-content:center"><span class="k">0${i + 1} · ${r.k}</span><h2 style="font-size:30px">${r.t}</h2><p style="font-size:16px">${r.d}</p>${(r.kw || []).length ? `<div class="kws">${r.kw.map(k => `<span>${k}</span>`).join("")}</div>` : ""}
-      <div class="foot">${r.papers.map(p => `<span class="pp"><i>${p[0]}</i> ${p[1]}</span>`).join("")}</div></div></div>`).join("")}</div></section>`;
+      <div class="foot">${r.papers.map(p => `<span class="pp"><i>${p[0]}</i> ${p[1]}</span>`).join("")}</div></div></div>`).join("")}</div></section><section class="sec soft"><div class="wrap">${head("Physical AI on campus", "Watch it fly")}<div class="vs2">
+      <div class="rv"><div class="vbox"><video src="assets/vid/dronenav.mp4" poster="assets/vid/dronenav_poster.jpg?v=2" muted loop autoplay controls playsinline></video></div><div class="vc"><b>AI Drone Navigation · 1 min</b><span>Plays on mute. Tap 🔊 for sound.</span><span>Three missions on campus, each given as a single sentence.</span></div></div>
+      <div class="rv"><div class="vbox"><video src="assets/vid/flighttest.mp4" poster="assets/vid/flighttest_poster.jpg" muted loop autoplay playsinline></video></div><div class="vc"><b>Real-world flight tests · 26 s</b><span>Same instruction, two policies. A standard VLA flies into the obstacle; a collision-aware one (<a href="#publications">Preflight</a>) takes the safe path.</span></div></div>
+      
+    </div></div></section>`;
 
   const ICO = {
     "Google Scholar": `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M12 2 1 9.2l4.5 2.9V16h.1c1.3-2.6 3.8-4.3 6.4-4.3s5.1 1.7 6.4 4.3h.1v-3.9L23 9.2z"/><circle fill="#356AC3" cx="12" cy="17.2" r="4.8"/></svg>`,
@@ -306,7 +311,7 @@ window.labScene = function (list) {
   V.people = () => ph("Team", "The team", `Meet the students behind the work.`) +
     `<section class="sec" style="padding-top:40px"><div class="wrap">
       <div class="lab3w" style="margin:0 0 48px">${window.labScene(PEOPLE[0].list)}</div>
-      ${PEOPLE.map((g, gi) => `<div class="grp"><h2>${g.g} <small>${g.list.length}</small></h2><div class="ppl">${g.list.map(p => `<div class="per rv"><img src="assets/people/${p[1]}.jpg" alt="${p[0]}" loading="lazy"><div class="b"><h3>${p[0]}</h3><div class="t">${p[2]}</div>
+      ${PEOPLE.map((g, gi) => `<div class="grp"><h2>${g.g} <small>${g.list.length}</small></h2><div class="ppl">${g.list.map(p => `<div class="per rv"><img src="assets/people/${p[1]}.jpg" alt="${p[0]}" loading="lazy"><div class="b"><h3>${p[0]}</h3><div class="t">${p[2]}${p[6] === "lead" ? `<span class="lead">Lab Manager</span>` : ""}</div>
         <div class="ct">${p[4] ? `<a class="em" href="mailto:${p[4]}@cau.ac.kr">${p[4]}@cau.ac.kr</a>` : ""}${p[5] ? `<a class="hp" href="${p[5]}" target="_blank" rel="noopener">Homepage ↗</a>` : `<span class="hp" style="visibility:hidden">Homepage</span>`}</div></div></div>`).join("")}
         ${gi === 0 ? `<a class="per seat" href="#join" style="padding:24px 14px;display:flex;flex-direction:column;justify-content:center"><div class="plus pp" style="width:72px;height:72px"><img class="pq" src="assets/img/puang.png" alt=""><i class="pb">+</i></div><h3>Open position</h3><p style="font-size:13px">This seat is waiting for you.</p><span class="ap">Apply →</span></a>` : ""}</div></div>`).join("")}
       <div class="grp"><h2>Alumni</h2><div class="xp">${W.LAB_ALUMNI.map(a => `<div class="x rv"><span class="lg ph0">🎓</span><div><h3>${a[0]}</h3><p>${a[1]} → ${a[2]}</p></div></div>`).join("")}</div></div>

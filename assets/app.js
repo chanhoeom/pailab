@@ -117,6 +117,7 @@ window.labScene = function (list) {
   <text class="ls-tip" x="0" y="0" text-anchor="middle"></text>
   </svg></div></div>`;
 };
+document.addEventListener("click", e => { const b = e.target.closest("[data-yt]"); if (!b) return; b.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; });
 /* scene runtime: play only when visible, hover name tag */
 (() => { const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle("on", e.isIntersecting); const v = e.target.querySelector("video"); if (v) { if (e.isIntersecting) { v.play && v.play().catch(() => {}); } else v.pause && v.pause(); } }), { rootMargin: "60px" }) : null;
   const scan = () => document.querySelectorAll(".lab3:not([data-io])").forEach(el => { el.dataset.io = 1; io ? io.observe(el) : el.classList.add("on");
@@ -175,7 +176,7 @@ window.labScene = function (list) {
   const vy = p => p.v && p.t === "j" && p.y && !/\d{4}/.test(p.v) ? `${p.v} ${p.y}` : p.v;
   const thumb = p => p.img ? (p.vid ? `<video src="assets/pub/${p.img}.mp4" poster="assets/pub/${p.img}.jpg" muted loop autoplay playsinline></video>` : `<img src="assets/pub/${p.img}.jpg" alt="" loading="lazy">`)
     : `<div class="ttl"><b>${short(p).replace(/\s*\(.*/, "")}</b><small>${p.g === "dom" ? "Domestic" : p.v || ""}</small></div>`;
-  const LBL = { arxiv: "arXiv", paper: "Paper", project: "Project", code: "Code", demo: "Demo", video: "Video", talk: "Talk", poster: "Poster" };
+  const LBL = { arxiv: "arXiv", paper: "Paper", project: "Project", code: "Code", demo: "Demo", video: "Video", talk: "Talk", poster: "Poster", interview: "Interview" };
   const SV = (d, vb = "0 0 24 24") => `<svg viewBox="${vb}" aria-hidden="true">${d}</svg>`;
   const LKI = {
     arxiv: '<img class="lki" src="assets/img/arxiv_icon.png" alt="">',
@@ -185,7 +186,7 @@ window.labScene = function (list) {
     video: SV('<rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="currentColor"/><path d="M10 9v6l5.2-3z" fill="#fff"/>'),
     demo: SV('<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/>'),
   };
-  LKI.talk = LKI.video;
+  LKI.talk = LKI.video; LKI.interview = LKI.video;
   LKI.poster = SV('<rect x="3.5" y="2.5" width="17" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 7h10M7 11h10M7 15h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>');
   const links = p => p.L ? `<div class="lk">${Object.entries(p.L).map(([k, u]) => `<a class="${k}" href="${u}" target="_blank" rel="noopener"${/\.mp4$/.test(u) ? ` data-play="${u}"` : /\.(jpe?g|png)$/.test(u) ? ` data-view="${u}"` : ""}${(p.LR || []).includes(k) ? ' style="color:#e00;border-color:#e00"' : ""}>${LKI[k] || ""}${LBL[k] || k}</a>`).join("")}</div>` : "";
 
@@ -496,6 +497,7 @@ window.labScene = function (list) {
       <div class="vs">
         <div class="rv"><div class="vbox"><video src="${J.video}" poster="assets/vid/intro_poster.jpg" controls preload="none" playsinline></video></div><div class="vc"><b>Lab Introduction · 2 min</b><span>A short introduction to PAI Lab and our research by Prof. Chanho Eom.</span></div></div>
         <div class="rv"><div class="vbox"><video src="assets/vid/openlab.mp4" poster="assets/vid/openlab_poster.jpg" controls preload="none" playsinline></video></div><div class="vc"><b>Open Lab 2023 · 10 min</b><span>Who we are, what Re-ID and video retrieval are, and where they are used. <a href="https://drive.google.com/file/d/1JYIeWhL5-7nAzkzuuNsHYe9sNBkO8_hN/view" target="_blank" rel="noopener">Watch in HD ↗</a></span></div></div>
+        <div class="rv"><div class="vbox yt1"><button type="button" data-yt="QM54KMVfxio" aria-label="Play student interview"><img src="https://i.ytimg.com/vi/QM54KMVfxio/hqdefault.jpg" alt="" loading="lazy"><span class="ytp"></span></button></div><div class="vc"><b>Student Interview · 4 min</b><span>M.S. student Hyungyu Choi talks about FAST-GOAL (IEEE TIP) and research life at PAI Lab. From the GSAIM official channel, in Korean.</span></div></div>
       </div></div></div></section>
     <section class="sec soft"><div class="wrap">${head("How to apply", "Apply")}
     <div class="apply">

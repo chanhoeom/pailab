@@ -994,3 +994,10 @@ a.coc:hover{border-color:var(--blue);transform:translateY(-1px)}
 :root.pai-dark .per .t .lead{background:rgba(31,95,214,.18);border-color:rgba(120,160,240,.35);color:#9cc0ff}
 
 .vs2.one{grid-template-columns:1fr;max-width:900px;margin:0 auto}
+
+.vbox.yt1 button{all:unset;cursor:pointer;display:block;position:relative;width:100%;height:100%}
+.vbox.yt1 img{width:100%;height:100%;object-fit:cover;display:block}
+.vbox.yt1 .ytp{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:14px;background:#f00;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.vbox.yt1 .ytp:after{content:"";position:absolute;left:27px;top:14px;border-left:18px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.vbox.yt1 iframe{width:100%;height:100%;border:0;display:block}
+.jv2{align-items:start}.jv2 .pst{position:sticky;top:96px}@media (max-width:900px){.jv2 .pst{position:static}}

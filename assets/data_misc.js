@@ -8,10 +8,12 @@ window.LAB_HOME = {
 window.LAB_NEWS = [
   ["26.12.02", "🔥", "Our lab has a paper in AAAI 2027 (acceptance rate 13.2%)."],
   ["26.11.27", "🏛️", "Prof. Eom served as an AI expert auditor for the 2026 Public AI CCTV Transition Project of Gyeongsangnam-do, commissioned by the National Information Society Agency (NIA)."],
+  ["26.09.29", "🤝", "Our lab signed an MoU with Bucheon City, CUDO Communication and other partners (nine organizations in total) on AI-based integrated physical-security monitoring."],
   ["26.09.25", "🔥", "Our lab has a paper in NeurIPS 2026."],
   ["26.09.01", "🐥", "Three M.S. students (Taerim Kim, Seunghun You, Hayun Lee) have joined our lab."],
   ["26.07.28", "👨🏻‍🏫", 'Prof. Eom was invited to give a talk at the Nankai University International E-Forum on Artificial Intelligence and Robotics (<a href="https://ai.nankai.edu.cn/info/1021/6641.htm">link</a>).'],
   ["26.07.28", "👨🏻‍🏫", "Prof. Eom was invited to give a talk at the CAU × Zhejiang University of Media and Communications Joint Education Program."],
+  ["26.07.01", "🤝", "Three CCTV AI technologies from our lab (VLM-based CCTV anomaly analysis, domain-generalized person Re-ID, text-to-image person Re-ID) were transferred to CUDO Communication."],
   ["26.07.01", "💰", "Our lab has secured a government-funded R&D project. (AI 연구용 컴퓨팅 지원 사업)"],
   ["26.04.30", "💰", "Our lab has secured a government-funded R&D project. (AI 기반 차세대 보안 제품 상용화 지원 사업)"],
   ["26.04.17", "💰", "Our lab has secured a government-funded R&D project. (문화 기술 연구 개발 (R&D) 지원 사업)"],

@@ -262,7 +262,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-yt]"
 
   <section class="sec"><div class="wrap">${head("Impact", "Research that leaves the lab", "Our models run on city cameras and real robots.")}
     <div class="hl">${L.highlights.map(h => `<div class="card rv"><div class="m">${h.clip ? `<a class="clip" href="https://www.youtube.com/watch?v=${h.youtube}" target="_blank" rel="noopener"><video src="${h.clip}" poster="${h.cposter}" muted loop autoplay playsinline></video><small>▶ Full video · Boston Dynamics</small></a>` : h.youtube ? `<a class="yt" href="https://www.youtube.com/watch?v=${h.youtube}" target="_blank" rel="noopener"><span class="play"></span><b>Watch on YouTube</b><small>Boston Dynamics official channel</small></a>` : `<img src="${h.img}" alt="">`}</div>
-      <div class="b"><span class="k">${h.k}</span><h3>${h.t}</h3><p>${h.d}</p><div class="foot">${h.pills.map(p => `<span class="pill ${p[0]}">${p[1]}</span>`).join("")}</div></div></div>`).join("")}</div></div></section>
+      <div class="b"><span class="k">${h.k}</span><h3>${h.t}</h3><p>${h.d}</p><div class="foot">${h.pills.map(p => `<span class="pill ${p[0]}">${p[1]}</span>`).join("")}</div>${h.more ? `<a class="hmore" href="${h.more[0]}">${h.more[1]} →</a>` : ""}</div></div>`).join("")}</div></div></section>
 
   <section class="sec soft"><div class="wrap">${head("Publications", "Selected papers", "", ["publications", "All publications"])}
     <div class="pubs">${L.selected.map(id => pubCard(pubById(id))).join("")}</div></div></section>
@@ -454,7 +454,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-yt]"
       </div></div></section>`;
   }
   V.projects = () => ph("Projects", "Research projects", "Funded by government agencies and industry partners.") + pjBoard() +
-    `<section class="sec" style="padding-top:48px"><div class="wrap"><div class="grp" style="margin-top:0"><h2>Ongoing <small>${PJ.ongoing.length}</small></h2><div class="projs">${PJ.ongoing.map(p => pjCard(p)).join("")}</div></div>
+    `<section class="sec" style="padding-top:48px"><div class="wrap">${(() => { const T = W.LAB_TT; if (!T) return ""; return `<div class="grp tt" id="tt" style="margin-top:0"><h2>Technology transfer <small>${T.items.length}</small></h2><p class="ttd">Three CCTV AI technologies from our lab were transferred to CUDO Communication in 2026 and are being field-tested with Bucheon City.</p><div class="projs tts">${T.items.map(t => `<div class="pj rv"><div class="pl">${logo("cudo")}</div><span class="pill">${T.type}</span><h3>${t.ko}</h3><p class="en">${t.en}</p><dl><dt>이전기업</dt><dd>${T.firm}</dd><dt>계약</dt><dd>${T.date}</dd><dt>활용 분야</dt><dd>${t.use}</dd></dl></div>`).join("")}</div></div>`; })()}<div class="grp"><h2>Ongoing <small>${PJ.ongoing.length}</small></h2><div class="projs">${PJ.ongoing.map(p => pjCard(p)).join("")}</div></div>
     <div class="grp"><h2>Completed <small>${PJ.completed.length}</small></h2><div class="projs">${PJ.completed.map(p => pjCard(p, 1)).join("")}</div></div></div></section>`;
 
   const AR = k => (W.GAL_AR || {})[k] || 1.333;
@@ -479,7 +479,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-yt]"
   };
 
   const NT = [["all", "All"], ["paper", "Papers"], ["award", "Awards"], ["talk", "Talks"], ["project", "Projects"], ["member", "Members"]];
-  const ntag = n => n[1].includes("🔥") ? "paper" : n[1].includes("🏆") ? "award" : n[1].includes("💰") ? "project" : /🐥|🎉/.test(n[1]) ? "member" : "talk";
+  const ntag = n => n[1].includes("🔥") ? "paper" : n[1].includes("🏆") ? "award" : /💰|🤝/.test(n[1]) ? "project" : /🐥|🎉/.test(n[1]) ? "member" : "talk";
   V.news = () => ph("News", "All news", `Papers, awards and milestones from the lab.`) +
     (() => { const N = W.LAB_NEWS, ys = [...new Set(N.map(n => "20" + n[0].slice(0, 2)))];
     return `<section class="sec" style="padding-top:20px"><div class="wrap">

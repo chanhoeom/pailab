@@ -1001,3 +1001,8 @@ a.coc:hover{border-color:var(--blue);transform:translateY(-1px)}
 .vbox.yt1 .ytp:after{content:"";position:absolute;left:27px;top:14px;border-left:18px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
 .vbox.yt1 iframe{width:100%;height:100%;border:0;display:block}
 .jv2{align-items:start}.jv2 .pst{position:sticky;top:96px}@media (max-width:900px){.jv2 .pst{position:static}}
+.hmore{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:700;color:var(--blue,#1f5fd6);text-decoration:none}
+.hmore:hover{text-decoration:underline}
+.grp.tt .ttd{margin:-4px 0 16px;color:var(--muted);font-size:14.5px}
+.projs.tts{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.projs.tts{grid-template-columns:1fr}}

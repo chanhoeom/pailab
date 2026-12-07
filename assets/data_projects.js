@@ -4,7 +4,7 @@ window.LAB_PROJECTS = {
     { prog: "AI 연구용 컴퓨팅 지원 사업", min: "과학기술정보통신부 (Ministry of Science and ICT)", agency: "한국전자기술연구원 (Korea Electronics Technology Institute)",
       ko: "프라이버시 보호형 영상 이상 행동 탐지·이해 통합 프레임 워크 개발 및 벤치마크 구축", en: "Development of a Privacy-Preserving Video Anomaly Detection and Understanding Framework and Benchmark", no: "", period: "2026.07 ~ 2027.02", logos: ["msit", "keti"] },
     { prog: "AI 기반 차세대 보안 제품 상용화 지원사업", min: "과학기술정보통신부 (Ministry of Science and ICT)", agency: "한국인터넷진흥원 (Korean Internet & Security Agency)",
-      ko: "AI 기반 물리보안 통합 관제시스템 개발", en: "Development of an AI-based Integrated Physical Security Monitoring System", no: "KISA 지원-2026-58", period: "2026.05 ~ 2026.12", logos: ["msit", "kisa"] },
+      ko: "AI 기반 물리보안 통합 관제시스템 개발", en: "Development of an AI-based Integrated Physical Security Monitoring System", no: "RS-2025-25422680", period: "2026.05 ~ 2026.12", logos: ["msit", "kisa"] },
     { prog: "문화 기술 연구 개발 (R&D)", min: "문화체육관광부 (Ministry of Culture, Sports, and Tourism)", agency: "한국콘텐츠진흥원 (Korea Creative Content Agency)",
       ko: "관객·공연자 정보 기반 인터랙션이 가능한 참여형 공연 제작 지원 기술 개발", en: "Development of Interactive Participatory Performance Technologies Leveraging Audience and Performer Data", no: "RS-2026-25517511", period: "2026.04 ~ 2028.12", logos: ["mcst", "kocca"] },
     { prog: "창업성장기술개발사업 (디딤돌)", min: "중소벤처기업부 (Ministry of SMEs and Startups)", agency: "중소기업기술정보진흥원 (Korea Technology and Information Promotion Agency for SMEs)",
@@ -36,5 +36,15 @@ window.LAB_PROJECTS = {
     { prog: "한국 연구 재단 (National Research Foundation of Korea): 중견연구", fund: "과학기술정보통신부 (Ministry of Science and ICT)", ko: "딥러닝 한계 극복을 통한 탄력적 시멘틱 영상 분할 연구", en: "FlexNet: Overcoming Limitations of Deep Learning for Flexible Semantic Image Segmentation", period: "2019.02 ~ 2022.02", logos: ["msit", "nrf"] },
     { prog: "원천 기술 개발 사업", fund: "과학기술정보통신부 (Ministry of Science and ICT)", ko: "이종 CCTV 영상에서의 딥러닝 기반 실종자 초동 신원확인 및 추적 시스템 연구", en: "Identification and Tracking of Missing Person in Heterogeneous CCTV", period: "2018.10 ~ 2023.06", logos: ["msit", "nrf"] },
     { prog: "정보 통신 방송 연구 개발 창조 씨앗형 R&D 사업", fund: "과학기술정보통신부 (Ministry of Science and ICT)", ko: "스마트카 다중 센서와 딥러닝을 이용한 초정밀 내츄럴 3D 뷰 생성 기술 개발", en: "Development of the High-Precision AR & VR Contents based on Smart Car Sensors", period: "2017.01 ~ 2021.12", logos: ["msit", "iitp"] }
+  ]
+};
+
+/* Technology transfers (contracts in CAU/업체/쿠토커뮤니케이션/기술이전) */
+window.LAB_TT = {
+  firm: "쿠도커뮤니케이션㈜ (CUDO Communication)", type: "노하우 이전 (Know-how transfer)", date: "2026.07",
+  items: [
+    { ko: "VLM 기반 도시 관제 시스템용 CCTV 이상상황 분석 및 경량 추론 기술", en: "VLM-based CCTV anomaly analysis and lightweight inference for city surveillance centers", use: "도시 통합관제센터, 무인 CCTV 관제" },
+    { ko: "지능형 영상감시 플랫폼 개발을 위한 도메인 일반화 사람 재식별 기술", en: "Domain-generalized person re-identification for intelligent video surveillance platforms", use: "이기종 다중 CCTV 인물 재식별" },
+    { ko: "멀티모달 개념 분해 기반 텍스트-이미지 사람 재식별 기술", en: "Text-to-image person re-identification with multimodal concept disentanglement", use: "자연어 기반 실종자·용의자 검색" }
   ]
 };

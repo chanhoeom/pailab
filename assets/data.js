@@ -85,7 +85,7 @@ window.LAB = {
 
   /* t: c=conference j=journal u=preprint · hi: highlight venue badge */
   pubs: [
-    { id: "C019", y: 2026, t: "c", ti: "TF-PRVR: Training-Free Partially Relevant Video Retrieval for Real-World Generalization", au: "Giyeol Kim and Chanho Eom", v: "NeurIPS 2026", vf: "Neural Information Processing Systems (NeurIPS), Dec. 2026", img: "2026-xxxx-PRVR", hi: 1 },
+    { id: "C019", y: 2026, t: "c", ti: "TF-PRVR: Training-Free Partially Relevant Video Retrieval", au: "Giyeol Kim and Chanho Eom", v: "NeurIPS 2026", vf: "Neural Information Processing Systems (NeurIPS), Dec. 2026", img: "2026-xxxx-PRVR", hi: 1 },
     { id: "C014", y: 2026, t: "c", ti: "FLAIR: Frequency- and Locality-Aware Implicit Neural Representations", au: "Sukhun Ko, SeokHyun Youn, Dahyeon Kye, Kyle Min, Chanho Eom, and Jihyong Oh", v: "CVPR 2026 Findings", vf: "IEEE/CVF CVPR Findings, Jun. 2026" },
     { id: "J010", y: 2026, t: "j", ti: "Generalizable Large Language Model Based Human Keypoint Localization for Emotion Recognition", au: "Jianing Li, Xiaobin Liu, Chanho Eom, Shuang Yang, Jianzhong He, Hantao Yao, and Jing Yuan", v: "Pattern Recognition", vf: "Pattern Recognition, vol. 174, Jun. 2026 · IF 7.6", co: "PKU · USTC · HKPU · Nankai" },
     { id: "J009", y: 2026, t: "j", ti: "FAST-GOAL: Fast and Efficient Global-local Object Alignment Learning", au: "Hyungyu Choi*, Young Kyun Jang*, and Chanho Eom", v: "IEEE TIP", vf: "IEEE Transactions on Image Processing, vol. 35, Apr. 2026 · IF 13.7", img: "2026-TIP-FastGOAL", co: "Google DeepMind", hi: 1 },

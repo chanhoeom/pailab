@@ -145,7 +145,6 @@ window.LAB = {
 
   projects: [
     ["MSIT · KETI", "Privacy-preserving video anomaly detection", "2026.07–2027.02"],
-    ["MSIT · KISA", "AI-based physical security monitoring", "2026.05–2026.12"],
     ["MCST · KOCCA", "AI for interactive performance content", "2026.04–2028.12"],
     ["MSS · TIPA", "Vision-language search for video archives", "2026.04–2027.12"],
     ["MSIT · IITP", "Metacognitive AGI", "2025.07–2028.12"],
@@ -156,7 +155,7 @@ window.LAB = {
     ["MOE · NRF", "BK21 FOUR", "2023.09–2027.08"],
     ["MND · IITP", "Military AI curriculum", "2022.04–2026.12"]
   ],
-  pastProjects: ["Multi-camera Re-ID (Oneness Korea)", "AI disaster response (AIICA)", "HPC support (NIPA)", "Person Re-ID (NAVER)", "SW Star Lab", "Robot Re-ID (Hyundai Motor)", "FlexNet (NRF)", "Missing-person search in CCTV", "AR/VR smart car"],
+  pastProjects: ["AI physical security monitoring (KISA)", "Multi-camera Re-ID (Oneness Korea)", "AI disaster response (AIICA)", "HPC support (NIPA)", "Person Re-ID (NAVER)", "SW Star Lab", "Robot Re-ID (Hyundai Motor)", "FlexNet (NRF)", "Missing-person search in CCTV", "AR/VR smart car"],
 
   gallery: [["assets/img/membership.jpg", "Lab night"], ["assets/img/mou.jpg", "MoU with CUDO & Bucheon"], ["assets/img/iccv_poster.jpg", "ICCV 2025 Highlight"],
     ["assets/img/cudo_exchange.jpg", "Tech exchange with CUDO"], ["assets/img/cudo_demo.jpg", "CUVIA demo with CUDO"], ["assets/vid/drone_poster.jpg", "Drone day on campus"]]

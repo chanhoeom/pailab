@@ -3,8 +3,6 @@ window.LAB_PROJECTS = {
   ongoing: [
     { prog: "AI 연구용 컴퓨팅 지원 사업", min: "과학기술정보통신부 (Ministry of Science and ICT)", agency: "한국전자기술연구원 (Korea Electronics Technology Institute)",
       ko: "프라이버시 보호형 영상 이상 행동 탐지·이해 통합 프레임 워크 개발 및 벤치마크 구축", en: "Development of a Privacy-Preserving Video Anomaly Detection and Understanding Framework and Benchmark", no: "RS-2026-25505492", period: "2026.07 ~ 2027.02", logos: ["msit", "keti"] },
-    { prog: "AI 기반 차세대 보안 제품 상용화 지원사업", min: "과학기술정보통신부 (Ministry of Science and ICT)", agency: "한국인터넷진흥원 (Korean Internet & Security Agency)",
-      ko: "AI 기반 물리보안 통합 관제시스템 개발", en: "Development of an AI-based Integrated Physical Security Monitoring System", no: "RS-2025-25422680", period: "2026.05 ~ 2026.12", logos: ["msit", "kisa"] },
     { prog: "문화 기술 연구 개발 (R&D)", min: "문화체육관광부 (Ministry of Culture, Sports, and Tourism)", agency: "한국콘텐츠진흥원 (Korea Creative Content Agency)",
       ko: "관객·공연자 정보 기반 인터랙션이 가능한 참여형 공연 제작 지원 기술 개발", en: "Development of Interactive Participatory Performance Technologies Leveraging Audience and Performer Data", no: "RS-2026-25517511", period: "2026.04 ~ 2028.12", logos: ["mcst", "kocca"] },
     { prog: "창업성장기술개발사업 (디딤돌)", min: "중소벤처기업부 (Ministry of SMEs and Startups)", agency: "중소기업기술정보진흥원 (Korea Technology and Information Promotion Agency for SMEs)",
@@ -25,6 +23,8 @@ window.LAB_PROJECTS = {
       ko: "군 특화 AI 교육과정 개설 · 운영 (국방 AI 개발 · 운영 과정)", en: "Military-Specialized AI Curriculum Establishment And Operation (Military AI Development and Management Program)", no: "RS-2022-II220601", period: "2022.04 ~ 2026.12", logos: ["mnd", "iitp"] }
   ],
   completed: [
+    { prog: "AI 기반 차세대 보안 제품 상용화 지원사업", min: "과학기술정보통신부 (Ministry of Science and ICT)", agency: "한국인터넷진흥원 (Korean Internet & Security Agency)",
+      ko: "AI 기반 물리보안 통합 관제시스템 개발", en: "Development of an AI-based Integrated Physical Security Monitoring System", no: "KISA 지원-2026-58", period: "2026.05 ~ 2026.12", logos: ["msit", "kisa"] },
     { prog: "산학협력", lead: "원니스코리아 (Oneness Korea)", ko: "멀티 카메라 기반 연구 RE-ID", en: "Multi-Camera Person Re-Identification Research", period: "2025.10 ~ 2026.09", logos: ["oneness"] },
     { prog: "지역 인프라 기반 컴퓨팅 자원 지원사업", min: "과학기술정보통신부 (Ministry of Science and ICT)", agency: "인공지능산업융합사업단 (Artificial Intelligence Industry Cluster Agency)",
       ko: "멀티모달 비전 언어 기반 사람 행동 이해 및 스마트시티 재난 대응 추론 기술 연구", en: "Multimodal Vision–Language Reasoning for Human Activity Understanding in Smart City Disaster Response", period: "2025.09 ~ 2025.12", logos: ["msit", "aica"] },

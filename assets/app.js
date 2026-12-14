@@ -466,7 +466,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-yt]"
     return R;
   }
   const GT = [["all", "All"], ["conf", "Conferences"], ["award", "Awards"], ["talk", "Invited talks"], ["life", "Lab life"]];
-  const gtags = g => { const t = [], x = g[1]; if (/invited talk/i.test(x)) t.push("talk"); else if (!/gathering/i.test(x) && /conference|ICCV|CVPR|KCCV|IPIU|CSCC|presentation/i.test(x)) t.push("conf"); if (g[2]) t.push("award"); if (!t.length) t.push("life"); return t; };
+  const gtags = g => { const t = [], x = g[1]; if (/invited talk/i.test(x)) t.push("talk"); else if (!/gathering/i.test(x) && /conference|ICCV|CVPR|KCCV|IPIU|CSCC|presentation|NeurIPS|ICML|ICASSP|BMVC|AAAI|ECCV|ICCE/i.test(x)) t.push("conf"); if (g[2]) t.push("award"); if (!t.length) t.push("life"); return t; };
   V.gallery = () => {
     const G = W.LAB_GALLERY, ys = [...new Set(G.map(g => "20" + g[0].slice(0, 2)))];
     return ph("Gallery", `Life at Perceptual AI Lab`, `Conferences, talks, and everything in between.`) +
@@ -474,7 +474,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-yt]"
       <div class="tools gtags">${GT.map(([t, l]) => `<a class="tab ${t === "all" ? "on" : ""}" href="#gallery" data-gt="${t}">${l} <b>${t === "all" ? G.length : G.filter(g => gtags(g).includes(t)).length}</b></a>`).join("")}</div><div class="ych">${ys.map(y => `<button data-y="${y}">${y}</button>`).join("")}</div>
       ${ys.map(y => `<div class="yr" id="y${y}">${y}</div><div class="evs">${G.filter(g => "20" + g[0].slice(0, 2) === y).map(g => `<div class="ev rv ${g[2] ? "aw" : ""}" data-gt="${gtags(g).join(" ")}">
         <div class="eh"><time>${g[0]}</time><h3>${g[1]}</h3>${g[2] ? `<span class="badge aw">🏆 ${g[2]}</span>` : ""}</div>
-        <div class="jg">${jrows(g[3]).map(r => `<div class="jr">${r.map(k => `<img src="assets/gal/${k}.jpg" alt="" loading="lazy" data-full="assets/gal/${k}.jpg" style="flex:${AR(k)} 1 0;aspect-ratio:${AR(k)}"${(W.GAL_AR || {})[k] ? "" : ` onload="this.style.flex=(this.naturalWidth/this.naturalHeight)+' 1 0';this.style.aspectRatio=this.naturalWidth/this.naturalHeight"`}>`).join("")}</div>`).join("")}</div></div>`).join("")}</div>`).join("")}
+        <div class="jg">${jrows(g[3], g[4] || 5).map(r => { const B = (g[4] || 5) * .7, t = r.reduce((a, k) => a + AR(k), 0), w = t / B, f = w < .5 ? 1.25 / t : 1; return `<div class="jr"${t < B ? ` style="max-width:${(Math.max(w, .5) * 100).toFixed(1)}%"` : ""}>${r.map(k => `<img src="assets/gal/${k}.jpg" alt="" loading="lazy" data-full="assets/gal/${k}.jpg" style="flex:${AR(k) * f} 1 0;aspect-ratio:${AR(k) * f}"${(W.GAL_AR || {})[k] ? "" : ` onload="this.style.flex=(this.naturalWidth/this.naturalHeight)+' 1 0';this.style.aspectRatio=this.naturalWidth/this.naturalHeight"`}>`).join("")}</div>`; }).join("")}</div></div>`).join("")}</div>`).join("")}
     </div></section><div class="lb" hidden><img alt=""></div>`;
   };
 

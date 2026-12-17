@@ -6,6 +6,7 @@ window.LAB_HOME = {
 };
 
 window.LAB_NEWS = [
+  ["26.12.17", "🔥", "A paper about 'Semantic-aware Sticker Personalization' has been accepted to Neurocomputing (SCI Top 20%, Impact Factor = 6.5)."],
   ["26.12.02", "🔥", "Our lab has a paper in AAAI 2027 (acceptance rate 13.2%)."],
   ["26.11.27", "🏛️", "Prof. Eom served as an AI expert auditor for the 2026 Public AI CCTV Transition Project of Gyeongsangnam-do, commissioned by the National Information Society Agency (NIA)."],
   ["26.09.29", "🤝", "Our lab signed an MoU with Bucheon City, CUDO Communication and other partners (nine organizations in total) on AI-based integrated physical-security monitoring."],

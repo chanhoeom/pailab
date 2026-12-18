@@ -25,6 +25,7 @@ window.LAB_PROF = {
     ["Journal Reviewer", ["IEEE Trans. on Pattern Analysis and Machine Intelligence (TPAMI)", "IEEE Trans. on Image Processing (TIP)", "IEEE Trans. on Circuits and Systems for Video Technology (TCSVT)", "IEEE Trans. on Neural Networks and Learning Systems (TNNLS)", "IEEE Trans. on Intelligent Transportation Systems (TITS)", "IEEE Trans. on Multimedia (TMM)", "International Journal of Computer Vision (IJCV)", "NeuroComputing"]],
     ["Conference Reviewer", ["Advances in Neural Information Processing System (NeurIPS)", "IEEE Conference on Computer Vision and Pattern Recognition (CVPR)", "IEEE International Conference on Computer Vision (ICCV)", "European Conference on Computer Vision (ECCV)", "AAAI Conference on Artificial Intelligence (AAAI)"]],
     ["Organizing Committee", [
+      "International Technical Conference on Circuits/Systems, Computers, and Communications (ITC-CSCC) 2027, Technical Program Committee Member",
       "IEIE Conference on Artificial Intelligence and Signal Processing (대한전자공학회 인공지능신호처리 학술대회) 2026, Organizing Committee Member",
       "IEIE Summer Annual Conference (대한전자공학회 하계종합학술대회) 2026, Organizing Committee Member",
       "International Conference On Consumer Electronics (ICCE) Asia 2026, Organizing Committee Member",

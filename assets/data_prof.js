@@ -38,6 +38,7 @@ window.LAB_PROF = {
     ["Society Service", ["IEIE Collaborative Director (대한전자공학회 협동 이사) 2026"]]
   ],
   talks: [
+    ["Finding People and Events in Real CCTV: From Person Re-ID to Aerial Surveillance", "Superb AI", "Dec. 16, 2026"],
     ["Intelligent CCTV: Envisioning the Future with AI", 'International E-Forum on Artificial Intelligence and Robotics (<a href="https://ai.nankai.edu.cn/info/1021/6641.htm">link</a>), Nankai University', "Aug. 27, 2026"],
     ["Intelligent CCTV: Envisioning the Future with AI", "Chung-Ang University × Zhejiang University of Media and Communications Joint Education Program", "Jul. 28, 2026"],
     ["Trends in VLM-based Video Analytics for CCTV", "Ministry of the Interior and Safety (행정안전부)", "Apr. 30, 2026"],

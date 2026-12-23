@@ -117,7 +117,7 @@ window.LAB_GALLERY = [
   ["26.12.06", "NeurIPS 2026", "", ["261206_0", "261206_1", "261206_2"], 0, ["Sydney, Australia", "au"]],
   ["26.11.23", "BMVC 2026", "", ["261123_0", "261123_1"], 0, ["Lancaster, UK", "gb"]],
   ["26.10.28", "ICCE-Asia 2026", "", ["261028_0", "261028_1", "261028_2"], 0, ["Gangneung, Korea", "kr"]],
-  ["26.09.29", "MoU with Bucheon City for Korea's first AI agent-based CCTV system to find missing persons", "", ["260929_0", "260929_1"], 0, ["Bucheon City Hall, Bucheon", "kr"], "", [["cudo", "kisa", "kaist"], "with Bucheon City, Bucheon Urban Corporation and Bucheon police stations (9 organizations)"]],
+  ["26.09.29", "MoU with Bucheon City for Korea's first AI agent-based CCTV system", "", ["260929_0", "260929_1"], 0, ["Bucheon City Hall, Bucheon", "kr"], "", [["cudo", "kisa", "kaist"], "with Bucheon City, Bucheon Urban Corporation and Bucheon police stations (9 organizations)"]],
   ["26.09.18", "AI Signal Processing Conference 2026 (대한전자공학회)", "", ["260918_0", "260918_1"], 0, ["Korea University, Seoul", "kr"]],
   ["26.09.04", "Membership Day", "", ["260904_0", "260904_1"]],
   ["26.08.03", "KCCV 2026 (한국컴퓨터비전학회)", "", ["260803_2", "260803_0", "260803_1"], 0, ["BEXCO, Busan", "kr"]],

@@ -46,7 +46,7 @@ window.LAB_PROF = {
     ["Introduction to Artificial Intelligence: From Basics to Research Topics", "Cheongju University", "Dec. 17, 2025"],
     ["Toward Robust and Structured Representation Learning for Real-world Vision Tasks", "International E-Forum on Artificial Intelligence and Robotics, Nankai University", "Nov. 25, 2025"],
     ["Representation Learning for Cross-modal Retrieval", "Seminar on AI Convergence, Inha University", "Nov. 18, 2025"],
-    ["Representation Learning for Cross-modal Retrieval", "KCVS 2025 Research Forum", "Sep. 06, 2025"],
+    ["Representation Learning for Cross-modal Retrieval", "KCVS 2025 Research Forum", "Sep. 26, 2025"],
     ["GOAL⚽: Global-local Object Alignment Learning", "Korean Conference on Computer Vision (KCCV) 2025", "Aug. 05, 2025"],
     ["Intelligent CCTV: Envisioning the Future with AI", "Chung-Ang University × Zhejiang University of Media and Communications Joint Education Program", "Jul. 14, 2025"],
     ["Person Re-Identification Past, Present, and Future", "Young Researcher Session, Image Processing and Image Understanding (IPIU) 2025", "Feb. 07, 2025"],

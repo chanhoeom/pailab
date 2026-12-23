@@ -1006,3 +1006,8 @@ a.coc:hover{border-color:var(--blue);transform:translateY(-1px)}
 .grp.tt .ttd{margin:-4px 0 16px;color:var(--muted);font-size:14.5px}
 .projs.tts{grid-template-columns:repeat(3,1fr)}
 @media (max-width:900px){.projs.tts{grid-template-columns:1fr}}
+.eh .loc{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted,#667085);margin:-2px 0 6px}
+.eh .loc .flag{width:18px;height:13.5px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08);flex:none}
+.eh .enote{display:block;font-size:13px;margin-top:4px}.eh .enote a{color:var(--blue)}
+.chg{color:#d00!important}
+.eh .loc.chg2{color:#d00}

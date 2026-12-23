@@ -130,6 +130,7 @@ window.LAB = {
     ["r", "US 11,321,556 B2", "US · May 2022", "Person re-identification"],
     ["r", "KR 10-2262832", "KR · Jun 2021", "Monocular depth estimation"],
     ["r", "KR 10-2225022", "KR · Mar 2021", "Person re-identification"],
+    ["a", "KR 10-2026-0256403", "KR · 2026", "Object re-identification training"],
     ["a", "US 19/839,412", "US · Oct 2026", "Video anomaly detection"],
     ["a", "KR 10-2026-0092626", "KR · 2026", "Audio-visual retrieval dataset"],
     ["a", "KR 10-2026-0083330", "KR · 2026", "Text-image object search"],

@@ -158,5 +158,5 @@ window.LAB = {
   pastProjects: ["AI physical security monitoring (KISA)", "Multi-camera Re-ID (Oneness Korea)", "AI disaster response (AIICA)", "HPC support (NIPA)", "Person Re-ID (NAVER)", "SW Star Lab", "Robot Re-ID (Hyundai Motor)", "FlexNet (NRF)", "Missing-person search in CCTV", "AR/VR smart car"],
 
   gallery: [["assets/img/membership.jpg", "Lab night"], ["assets/img/mou.jpg", "MoU with CUDO & Bucheon"], ["assets/img/iccv_poster.jpg", "ICCV 2025 Highlight"],
-    ["assets/img/cudo_exchange.jpg", "Tech exchange with CUDO"], ["assets/img/cudo_demo.jpg", "CUVIA demo with CUDO"], ["assets/vid/drone_poster.jpg", "<span class='chg'>Our lab's first drone 🚁</span>"]]
+    ["assets/img/cudo_exchange.jpg", "Tech exchange with CUDO"], ["assets/img/cudo_demo.jpg", "CUVIA demo with CUDO"], ["assets/vid/drone_poster.jpg", "Our lab's first drone 🚁"]]
 };

@@ -154,6 +154,7 @@ footer h4{color:#fff;font-size:14px;margin-bottom:12px}
 footer a:hover{color:#fff}
 footer p,footer li{font-size:14px;list-style:none;line-height:1.9}
 footer .brand{color:#fff}
+footer .fko{grid-column:1/-1}footer .fko p{line-height:1.8;max-width:880px;font-family:"Noto Sans KR",Inter,sans-serif}
 footer .copy{grid-column:1/-1;border-top:1px solid #22355a;padding-top:20px;font-size:12.5px;color:#8797b3}
 
 /* page hero (sub pages) */

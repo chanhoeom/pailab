@@ -167,6 +167,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-yt]"
       <div><a class="brand" href="#home">${LOGO}<span>PAI Lab<small style="color:#8797b3">PERCEPTUAL AI LAB</small></span></a>
       <p style="margin-top:14px;max-width:340px">${W.LAB_HOME.motto}</p></div>
       <div><h4>Contact</h4><p>Prof. Chanho Eom<br>cheom@cau.ac.kr · ${PROF.tel}<br>${PROF.office}</p></div>
+      <div class="fko"><h4>연구실 소개</h4><p>${W.LAB_HOME.intro_ko}</p></div>
       <div class="copy">© 2026 Perceptual AI Lab, Chung-Ang University</div></div></footer>`;
   }
   const head = (eb, h, p, more) => `<div class="head rv"><div><span class="eyebrow">${eb}</span>${h ? `<h2 style="margin-top:12px">${h}</h2>` : ""}</div>${more ? `<a class="more" href="#${more[0]}">${more[1]}</a>` : p ? `<p>${p}</p>` : ""}</div>`;
@@ -511,7 +512,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-yt]"
     if (k === "faculty") k = "professor";
     if (!V[k]) k = "home";
     document.getElementById("app").innerHTML = nav(k) + `<main>${V[k]()}</main>` + foot();
-    document.title = k === "home" ? "Perceptual AI Lab @CAU" : `${k[0].toUpperCase() + k.slice(1)} · Perceptual AI Lab @CAU`;
+    document.title = k === "home" ? "엄찬호 교수 연구실 | 중앙대 인공지능·컴퓨터비전 Perceptual AI Lab" : `${k[0].toUpperCase() + k.slice(1)} · Perceptual AI Lab @CAU (엄찬호 교수 연구실)`;
     window.scrollTo(0, 0);
     countUp(document); $$(".sa").forEach(runSearch);
     $(".burger").onclick = () => $(".links").classList.toggle("open");

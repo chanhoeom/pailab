@@ -1,5 +1,6 @@
 /* Home intro, news (full archive), students, gallery, join — all kept from the previous homepage. */
 window.LAB_HOME = {
+  intro_ko: "중앙대학교 첨단영상대학원 엄찬호 교수 연구실(Perceptual AI Lab)입니다. 인공지능과 컴퓨터비전을 연구합니다. CCTV 영상 분석(인물 재식별·신원 인식, 이상 상황 탐지), 텍스트로 찾는 영상 검색, 여러 카메라를 보는 영상 에이전트, 언어 명령으로 비행하는 드론과 로봇 비전까지 다룹니다. 부천시·쿠도커뮤니케이션과 CCTV AI 기술을 현장 실증하고 있고, 인물 재식별 모델을 Boston Dynamics Spot 로봇에 탑재한 공동 연구도 했습니다.",
   motto: "Through the lens of computer vision and the ingenuity of artificial intelligence, we strive to aid humanity and enhance our lives.",
   welcome: "Welcome! Our team explores ways to enable machines to imitate the capabilities of the human visual system, allowing them to perceive the world in a human manner. We are actively involved in advancing state-of-the-art AI technologies, encompassing intelligent surveillance systems, content generation systems, autonomous driving, and more.",
   open: "We are always waiting for self-motivated and enthusiastic researchers to join our team."

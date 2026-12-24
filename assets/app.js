@@ -514,7 +514,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-yt]"
     if (!V[k]) k = "home";
     document.getElementById("app").innerHTML = nav(k) + `<main>${V[k]()}</main>` + foot();
     { const box = document.getElementById("mvmap");
-      if (box) { if (W._mvNode) box.replaceWith(W._mvNode); else { const s = document.createElement("script"); s.id = "mapmyvisitors"; s.src = "//mapmyvisitors.com/map.js?d=7fKeBkb4kssR_vpo2zBKxxW7h8ML1xa-YltMn3MAS1U&cl=ffffff&w=a"; box.appendChild(s); W._mvNode = box; } } }
+      if (box) { if (W._mvNode) box.replaceWith(W._mvNode); else { const s = document.createElement("script"); s.id = "mapmyvisitors"; s.src = "//mapmyvisitors.com/map.js?cl=ffffff&w=a&t=n&d=7fKeBkb4kssR_vpo2zBKxxW7h8ML1xa-YltMn3MAS1U"; box.appendChild(s); W._mvNode = box; } } }
     document.title = k === "home" ? "엄찬호 교수 연구실 | 중앙대 인공지능·컴퓨터비전 Perceptual AI Lab" : `${k[0].toUpperCase() + k.slice(1)} · Perceptual AI Lab @CAU (엄찬호 교수 연구실)`;
     window.scrollTo(0, 0);
     countUp(document); $$(".sa").forEach(runSearch);

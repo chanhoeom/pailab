@@ -1,6 +1,6 @@
 /* Home intro, news (full archive), students, gallery, join — all kept from the previous homepage. */
 window.LAB_HOME = {
-  motto: "Through the lens of computer and the ingenuity of artificial intelligence, we strive to aid humanity and enhance our lives.",
+  motto: "Through the lens of computer vision and the ingenuity of artificial intelligence, we strive to aid humanity and enhance our lives.",
   welcome: "Welcome! Our team explores ways to enable machines to imitate the capabilities of the human visual system, allowing them to perceive the world in a human manner. We are actively involved in advancing state-of-the-art AI technologies, encompassing intelligent surveillance systems, content generation systems, autonomous driving, and more.",
   open: "We are always waiting for self-motivated and enthusiastic researchers to join our team."
 };
@@ -29,37 +29,37 @@ window.LAB_NEWS = [
   ["26.01.08", "🔥", "Our lab has a paper in ICASSP 2026."],
   ["26.01.07", "🔥", "Our lab has a paper accepted to Neurocomputing."],
   ["25.12.23", "🔥", "A paper about 'Human Keypoint Localization for Emotion Recognition' has been accepted to Pattern Recognition (SCI Top 10%, Impact Factor = 7.6)."],
-  ["25.12.17", "🔥", "A paper about 'Video Demoiré' has been accepted to NeuroComputing (SCI Top 20%, Impact Factor = 6.5)."],
-  ["25.12.17", "👨🏻‍🏫", "Prof. Eom was invited to give a talk titled “Introduction to Artificial Intelligence : From Basics to Research Topics” at Cheongju University."],
-  ["25.11.25", "👨🏻‍🏫", "Prof. Eom was invited to give a talk titled “Toward Robust and Structured Representation Learning for Real-world Vision Tasks” at Nankai University International E-Forum on Artificial Intelligence and Robotics."],
+  ["25.12.17", "🔥", "A paper about 'Video Demoiré' has been accepted to Neurocomputing (SCI Top 20%, Impact Factor = 6.5)."],
+  ["25.12.17", "👨🏻‍🏫", "Prof. Eom was invited to give a talk titled “Introduction to Artificial Intelligence: From Basics to Research Topics” at Cheongju University."],
+  ["25.11.25", "👨🏻‍🏫", "Prof. Eom was invited to give a talk titled “Toward Robust and Structured Representation Learning for Real-world Vision Tasks” at the Nankai University International E-Forum on Artificial Intelligence and Robotics."],
   ["25.11.18", "👨🏻‍🏫", "Prof. Eom was invited to give a talk titled “Representation Learning for Cross-modal Retrieval” at the Seminar on AI Convergence at Inha University."],
   ["25.09.26", "👨🏻‍🏫", "Prof. Eom was invited to give a talk titled “Representation Learning for Cross-modal Retrieval” at the KCVS 2025 Research Forum at Seoul National University (SNU)."],
   ["25.09.01", "🐥", "Two M.S. students (Yejong Joo and Hyungyu Choi) have joined our lab. Welcome!"],
-  ["25.08.05", "🎤", 'Prof. Eom has been invited to give an Oral Presentation on “GOAL⚽: Global-local Object Alignment Learning” at KCCV 2025. This presentation was also featured in a <a href="https://digitalchosun.dizzo.com/site/data/html_dir/2025/08/05/2025080580094.html">📰Chosun Digital article</a>.'],
+  ["25.08.05", "🎤", 'Prof. Eom has been invited to give an oral presentation on “GOAL⚽: Global-local Object Alignment Learning” at KCCV 2025. This presentation was also featured in a <a href="https://digitalchosun.dizzo.com/site/data/html_dir/2025/08/05/2025080580094.html">📰Chosun Digital article</a>.'],
   ["25.07.22", "🏆", "Prof. Eom was recognized as an Excellent Instructor for the 2025-1 semester based on course evaluations for the 'Python and Artificial Intelligence' lecture."],
   ["25.07.14", "🏆", "Our paper on Person Search has been selected as a Highlight presentation at ICCV 2025. Big congratulations to Giyeol Kim and Sooyoung Yang on this great achievement! 🎉"],
   ["25.07.14", "👨🏻‍🏫", "Prof. Eom was invited to give a talk titled “Intelligent CCTV: Envisioning the Future with AI” at the Chung-Ang University × Zhejiang University of Media and Communications Joint Education Program."],
   ["25.06.30", "💰", "Our lab has been selected as a participating research institute for a government-funded R&D project. (Title: Enhancing Vision Performance and Lightweighting of Multimodal AI for Spatial Service Providers)"],
   ["25.06.26", "🔥", "One paper has been accepted to ICCV 2025. Congrats to all the authors :) (CV Top-tier Conference, h5-index = 291)"],
-  ["25.05.25", "🔥", "A paper about 'Domain Generalizable Person Re-identification' has been accepted to NeuroComputing (SCI Top 20%, Impact Factor = 6.5)."],
+  ["25.05.25", "🔥", "A paper about 'Domain Generalizable Person Re-identification' has been accepted to Neurocomputing (SCI Top 20%, Impact Factor = 6.5)."],
   ["25.03.04", "🐥", "Sukhun Ko, Weeyoung Kwon and Gyuwon Han joined our lab! Welcome."],
   ["25.02.27", "🔥", "Two papers have been accepted to CVPR 2025. Congrats to all the authors :) (CV Top-tier Conference, h5-index = 440)"],
   ["25.02.13", "🏆", "Prof. Eom was recognized as an Excellent Instructor for the 2024-2 semester based on course evaluations for the 'Artificial Intelligence' lecture."],
-  ["25.02.07", "👨🏻‍🏫", "Prof. Eom gave a presentation during the Young Researcher session on Image Processing and Image Understanding (IPIU) 2025."],
-  ["24.11.28", "👨🏻‍🏫", "Prof. Eom gave a presentation on 'Toward Robust Person Re-Identification Advances in Representation Learning' during a seminar lecture at Yonsei University."],
-  ["24.10.18", "👨🏻‍🏫", "Prof. Eom gave a presentation during the Young Researcher session on IEIE Conference on AI Signal Processing."],
+  ["25.02.07", "👨🏻‍🏫", "Prof. Eom gave a presentation at the Young Researcher Session of Image Processing and Image Understanding (IPIU) 2025."],
+  ["24.11.28", "👨🏻‍🏫", "Prof. Eom gave a presentation on 'Toward Robust Person Re-Identification: Advances in Representation Learning' during a seminar lecture at Yonsei University."],
+  ["24.10.18", "👨🏻‍🏫", "Prof. Eom gave a presentation at the Young Researcher Session of the IEIE Conference on AI Signal Processing."],
   ["24.09.30", "👨🏻‍🏫", "Prof. Eom gave a presentation on 'Robust Person Re-Identification and Its Applications in TV Broadcasting' at LG Electronics."],
   ["24.09.04", "🔥", "A paper about 'Attribute-based Person Re-identification' has been accepted to Expert Systems with Applications (ESWA) (SCI Top 7%, Impact Factor = 7.5)."],
   ["24.09.02", "🐥", "Juhyun Park joined our lab. Welcome!"],
-  ["24.08.26", "👨🏻‍🏫", "Prof. Eom gave a presentation on 'Person Re-identification' at KAIST Computer Vision LAB."],
-  ["24.08.06", "👨🏻‍🏫", "Prof. Eom gave a presentation on 'Representation Learning for Robust Person Re-identification' at SKTelecom's Computer Vision R&D."],
-  ["24.06.25", "👨🏻‍🏫", "Prof. Eom gave a presentation during the Young Researcher session at the Korean Institute of Broadcast and Media."],
+  ["24.08.26", "👨🏻‍🏫", "Prof. Eom gave a presentation on 'Person Re-identification' at KAIST Computer Vision Lab."],
+  ["24.08.06", "👨🏻‍🏫", "Prof. Eom gave a presentation on 'Representation Learning for Robust Person Re-identification' at SK Telecom Computer Vision R&D."],
+  ["24.06.25", "👨🏻‍🏫", "Prof. Eom gave a presentation at the Young Researcher Session of the Korean Institute of Broadcast and Media Engineers."],
   ["24.04.25", "💰", "Our lab has been awarded a grant under the NRF Young Researcher Program (우수신진연구). (Title: Research on person search models applicable to general domains, search conditions, and scenarios)"],
-  ["24.03.04", "🐥", "Dahyeon Gye, Giyeol Kim, Changhyun Roh, Jeahun Sung and Hyunseo Lee joined our lab! Welcome."],
+  ["24.03.04", "🐥", "Dahyeon Kye, Giyeol Kim, Changhyun Roh, Jeahun Sung and Hyeonseo Lee joined our lab! Welcome."],
   ["23.11.20", "👨🏻‍🏫", "Prof. Eom gave a presentation on 'Vision-Based AI Technology for Active Robots' at the Chung-Ang University Medical Convergence Research Symposium."],
   ["23.10.25", "👨🏻‍🏫", "Prof. Eom gave a presentation on 'Development Status and Industrial Applications of AI-Based Computer Vision Tech' at Hyundai Motor's E-Forest Tech Day."],
   ["23.09.21", "👨🏻‍🏫", "Prof. Eom gave a presentation in the \"Special Topics in Software Technology\" course at Gachon University."],
-  ["23.09.01", "🎉", "Perceptual AI LAB is newly opened."]
+  ["23.09.01", "🎉", "Perceptual AI Lab was founded."]
 ];
 
 /* [name, photo, role, interests[], email-id, homepage] */
@@ -92,8 +92,8 @@ window.LAB_PEOPLE = [
     ["Sangmin Kim", "28-1-Sangmin-Kim", "Expected to begin an M.S. degree program in Mar. 2028", []] ] }
 ];
 window.LAB_ALUMNI = [
-  ["Giyeol Kim", "Master degree (2024.03~2026.02)", "Ph.D. Student, GSAIM, Chung-Ang University"],
-  ["Hyeonseo Lee", "Master degree (2024.03~2026.02)", "Ph.D. Student, GSAIM, Chung-Ang University"]
+  ["Giyeol Kim", "M.S. (Mar. 2024 – Feb. 2026)", "Ph.D. Student, GSAIM, Chung-Ang University"],
+  ["Hyeonseo Lee", "M.S. (Mar. 2024 – Feb. 2026)", "Ph.D. Student, GSAIM, Chung-Ang University"]
 ];
 window.LAB_COLLAB = [
   ["Bumsub Ham", "https://scholar.google.co.kr/citations?hl=ko&user=agL5G5wAAAAJ&view_op=list_works", "Associate Professor @Yonsei University"],
@@ -160,9 +160,9 @@ window.LAB_GALLERY = [
 window.LAB_JOIN = {
   video: "assets/vid/intro.mp4", poster: "assets/img/recruit_poster.jpg",
   contact: ["Curriculum Vitae (CV)", "Transcript", "Reasons for Joining Our Team"],
-  note: "We recommend applying for our team at least 3~6 months in advance.",
-  interview: "The selected candidates will have about one week to study the provided papers or materials, and present their understanding during the interview.",
-  qual: ["Self-motivation", "Persistence and Diligence", "Collaborative Attitude", "Mathematic Knowledge", "Programming Skill", "Logical Reasoning"]
+  note: "We recommend applying at least 3–6 months in advance.",
+  interview: "Selected candidates will have about one week to study the provided papers or materials, and present their understanding during the interview.",
+  qual: ["Self-motivation", "Persistence and Diligence", "Collaborative Attitude", "Mathematical Knowledge", "Programming Skill", "Logical Reasoning"]
 };
 
 /* gallery photo aspect ratios (w/h), used for justified rows */

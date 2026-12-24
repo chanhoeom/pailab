@@ -1,13 +1,13 @@
 /* Faculty page (everything from the previous homepage, kept in full). */
 window.LAB_PROF = {
   name: "Chanho Eom", ko: "엄찬호", role: "Assistant Professor", img: "assets/people/eom.jpg?v=2",
-  dept: "Graduate School of Advanced Imaging Science, Multimedia & Films (GSAIM)", univ: "Chung-Ang University",
-  email: "cheom@cau.ac.kr", tel: "+82-2-820-5307", office: "Rm 313, 305 Building, Chung-Ang University, Seoul, Korea",
+  dept: "Graduate School of Advanced Imaging Science, Multimedia & Film (GSAIM)", univ: "Chung-Ang University",
+  email: "cheom@cau.ac.kr", tel: "+82-2-820-5307", office: "Room 313, Building 305, Chung-Ang University, Seoul, Korea",
   links: [["Google Scholar", "https://scholar.google.com/citations?user=3feNfdUAAAAJ&hl=ko"], ["LinkedIn", "https://www.linkedin.com/in/chanho-eom-519019189/"]],
   bio: [
-    'I am currently an Assistant Professor at the <a href="https://gsaim.cau.ac.kr/">Graduate School of Advanced Imaging Science, Multimedia & Film (GSAIM)</a>, <a href="https://neweng.cau.ac.kr/index.do">Chung-Ang University</a>, where I have been leading the Perceptual Artificial Intelligence Lab (Perceptual AI Lab). I also serve as an Independent Director at <a href="http://www.sensorway.co.kr/kor/">Sensorway</a>, a company specializing in perimeter security and surveillance systems.',
-    'I received joint M.S. and Ph.D. degree at the School of Electrical and Electronic Engineering, <a href="https://ee.yonsei.ac.kr/ee_en/index.do">Yonsei University</a>, under the supervision of <a href="https://cvlab.yonsei.ac.kr/">Prof. Bumsub Ham</a>. I worked as a Research Engineer at <a href="https://www.sait.samsung.co.kr/">Samsung Advanced Institute of Technology (SAIT)</a>, where I contributed to the Autonomous Machine Perception (AMP) project, working under the guidance of <a href="https://scholar.google.co.kr/citations?user=JNgRAf8AAAAJ&hl=en">Dr. ByungIn Yoo</a>.',
-    'My research interests include computer vision and machine/deep learning, particularly person re-identification, image/video retrieval, domain adaptation, and autonomous driving, but not limited to.'
+    'I am currently an Assistant Professor at the <a href="https://gsaim.cau.ac.kr/">Graduate School of Advanced Imaging Science, Multimedia & Film (GSAIM)</a>, <a href="https://neweng.cau.ac.kr/index.do">Chung-Ang University</a>, where I have been leading the Perceptual Artificial Intelligence Lab (Perceptual AI Lab). I also serve as an Independent Director at <a href="http://www.sensorway.co.kr/kor/">SensorWay</a>, a company specializing in perimeter security and surveillance systems.',
+    'I received my M.S. and Ph.D. degrees (integrated program) from the School of Electrical and Electronic Engineering, <a href="https://ee.yonsei.ac.kr/ee_en/index.do">Yonsei University</a>, under the supervision of <a href="https://cvlab.yonsei.ac.kr/">Prof. Bumsub Ham</a>. I worked as a Research Engineer at <a href="https://www.sait.samsung.co.kr/">Samsung Advanced Institute of Technology (SAIT)</a>, where I contributed to the Autonomous Machine Perception (AMP) project, working under the guidance of <a href="https://scholar.google.co.kr/citations?user=JNgRAf8AAAAJ&hl=en">Dr. ByungIn Yoo</a>.',
+    'My research interests include computer vision and machine/deep learning, including but not limited to person re-identification, image/video retrieval, domain adaptation, and autonomous driving.'
   ],
   experience: [
     { org: "Chung-Ang University", url: "https://www.cau.ac.kr/", role: "Graduate School of Advanced Imaging Science, Multimedia and Film, Assistant Professor", when: "Sep. 2023 ~ Present", logo: "cau" },
@@ -22,13 +22,13 @@ window.LAB_PROF = {
   ],
   activities: [
     ["Associate Editor", ["IEIE Transactions on Smart Processing & Computing (SCOPUS)"]],
-    ["Journal Reviewer", ["IEEE Trans. on Pattern Analysis and Machine Intelligence (TPAMI)", "IEEE Trans. on Image Processing (TIP)", "IEEE Trans. on Circuits and Systems for Video Technology (TCSVT)", "IEEE Trans. on Neural Networks and Learning Systems (TNNLS)", "IEEE Trans. on Intelligent Transportation Systems (TITS)", "IEEE Trans. on Multimedia (TMM)", "International Journal of Computer Vision (IJCV)", "NeuroComputing"]],
-    ["Conference Reviewer", ["Advances in Neural Information Processing System (NeurIPS)", "IEEE Conference on Computer Vision and Pattern Recognition (CVPR)", "IEEE International Conference on Computer Vision (ICCV)", "European Conference on Computer Vision (ECCV)", "AAAI Conference on Artificial Intelligence (AAAI)"]],
+    ["Journal Reviewer", ["IEEE Trans. on Pattern Analysis and Machine Intelligence (TPAMI)", "IEEE Trans. on Image Processing (TIP)", "IEEE Trans. on Circuits and Systems for Video Technology (TCSVT)", "IEEE Trans. on Neural Networks and Learning Systems (TNNLS)", "IEEE Trans. on Intelligent Transportation Systems (TITS)", "IEEE Trans. on Multimedia (TMM)", "International Journal of Computer Vision (IJCV)", "Neurocomputing"]],
+    ["Conference Reviewer", ["Advances in Neural Information Processing Systems (NeurIPS)", "IEEE Conference on Computer Vision and Pattern Recognition (CVPR)", "IEEE International Conference on Computer Vision (ICCV)", "European Conference on Computer Vision (ECCV)", "AAAI Conference on Artificial Intelligence (AAAI)"]],
     ["Organizing Committee", [
       "International Technical Conference on Circuits/Systems, Computers, and Communications (ITC-CSCC) 2027, Technical Program Committee Member",
       "IEIE Conference on Artificial Intelligence and Signal Processing (대한전자공학회 인공지능신호처리 학술대회) 2026, Organizing Committee Member",
       "IEIE Summer Annual Conference (대한전자공학회 하계종합학술대회) 2026, Organizing Committee Member",
-      "International Conference On Consumer Electronics (ICCE) Asia 2026, Organizing Committee Member",
+      "International Conference on Consumer Electronics (ICCE) Asia 2026, Organizing Committee Member",
       "Korean Conference on Computer Vision (KCCV) 2026, Organizing Committee Member",
       "IEIE Video Understanding & Processing Joint Winter School (대한전자공학회 영상이해/영상처리 연구회 합동 겨울학교) 2026, Organizing Committee Member",
       "International Conference on Electronics, Information, and Communication (ICEIC) 2026, Technical Program Committee Member",
@@ -50,21 +50,21 @@ window.LAB_PROF = {
     ["GOAL⚽: Global-local Object Alignment Learning", "Korean Conference on Computer Vision (KCCV) 2025", "Aug. 05, 2025"],
     ["Intelligent CCTV: Envisioning the Future with AI", "Chung-Ang University × Zhejiang University of Media and Communications Joint Education Program", "Jul. 14, 2025"],
     ["Person Re-Identification Past, Present, and Future", "Young Researcher Session, Image Processing and Image Understanding (IPIU) 2025", "Feb. 07, 2025"],
-    ["Toward Robust Person Re-Identification Advances in Representation Learning", "Yonsei University", "Nov. 28, 2024"],
+    ["Toward Robust Person Re-Identification: Advances in Representation Learning", "Yonsei University", "Nov. 28, 2024"],
     ["Representation Learning for Robust Person Re-identification", "Young Researcher Session, IEIE Conference on AI Signal Processing", "Oct. 18, 2024"],
     ["Robust Person Re-Identification and Its Applications in TV Broadcasting", "LG Electronics", "Sep. 30, 2024"],
     ["Trends in Person Re-identification Research and Future Suggestions", "Computer Vision Lab., Korea Advanced Institute of Science and Technology (KAIST)", "Aug. 26, 2024"],
-    ["Representation Learning for Robust Person Re-identification", "SKTelecom Computer Vision R&D", "Aug. 06, 2024"],
+    ["Representation Learning for Robust Person Re-identification", "SK Telecom Computer Vision R&D", "Aug. 06, 2024"],
     ["Representation Learning for Robust Person Re-identification", "Young Researcher Session, Korean Inst. of Broadcast and Media Engineers", "Jun. 25, 2024"],
     ["Development of Vision-Based AI Technology for Active Robots", "Medical Convergence Research Symposium, Chung-Ang University", "Nov. 20, 2023"],
-    ["Development Status and Industrial Applications of AI-Based Computer Vision Tech.", "E-Forest Tech Day, Hyundai Motors", "Oct. 25, 2023"],
+    ["Development Status and Industrial Applications of AI-Based Computer Vision Tech.", "E-Forest Tech Day, Hyundai Motor", "Oct. 25, 2023"],
     ["Special Topics in Software Technology", "Gachon University", "Sep. 21, 2023"],
     ["Applications of AI Technology in Communication Research", "SICX LAB, Korea Advanced Institute of Science and Technology (KAIST)", "Aug. 11, 2023"],
     ["IS-GAN: Learning Disentangled Representation for Robust Person Re-identification", 'AI Tech Talk, NAVER CLOVA (<a href="https://www.youtube.com/watch?v=_bQvGy80MS0">video</a>)', "Jan. 08, 2020"]
   ],
   awards: [
     ["Excellence Paper Award", "Workshop on Signal Processing, the Institute of Electronics and Information Engineers (IEIE)", "Oct. 2021"],
-    ["Travel Award", "Advanced Neural Information Processing System (NeurIPS)", "Dec. 2019"],
+    ["Travel Award", "Advances in Neural Information Processing Systems (NeurIPS)", "Dec. 2019"],
     ["Best Paper Award", "Workshop on Frontiers of Electrical Engineering (FREE), Yonsei University", "Oct. 2019"]
   ],
   honors: [

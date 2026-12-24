@@ -52,7 +52,7 @@ window.LAB = {
 
   prof: {
     name: "Chanho Eom", ko: "엄찬호", role: "Assistant Professor", img: "assets/people/eom.jpg?v=2",
-    info: ["Graduate School of Advanced Imaging Science, Multimedia & Film (GSAIM)", "Chung-Ang University · Rm 313, Bldg 305", "cheom@cau.ac.kr · +82-2-820-5307"],
+    info: ["Graduate School of Advanced Imaging Science, Multimedia & Film (GSAIM)", "Chung-Ang University · Room 313, Building 305", "cheom@cau.ac.kr · +82-2-820-5307"],
     edu: ["Ph.D. EEE, Yonsei University (2017–2023)", "B.S. EEE, Yonsei University (2012–2017)"],
     exp: ["Assistant Professor, CAU (2023–)", "Independent Director, SensorWay (2024–)", "Technical Advisor, CUDO Communication (2026–)", "Technical Advisor, Peach AI (2025–2026)", "Research Engineer, Samsung SAIT (2023)"],
     awards: ["IEIE Excellence Paper Award (2021)", "NeurIPS Travel Award (2019)", "FREE Best Paper Award (2019)", "Associate Editor, IEIE Trans. SPC", "Reviewer: TPAMI, TIP, CVPR, NeurIPS, ..."]
@@ -96,7 +96,7 @@ window.LAB = {
     { id: "J006", y: 2026, t: "j", ti: "AceVFI: A Comprehensive Survey of Advances in Video Frame Interpolation", au: "Dahyeon Kye, Changhyun Roh, Sukhun Ko, Chanho Eom, and Jihyong Oh", v: "IEEE TCSVT", vf: "IEEE Trans. Circuits and Systems for Video Technology, vol. 36, Mar. 2026 · IF 11.1", img: "2026-TCSVT-AceVFI" },
     { id: "J005", y: 2026, t: "j", ti: "MoCHA-former: Moiré-Conditioned Hybrid Adaptive Transformer for Video Demoiréing", au: "Jeahun Seong, Changhyun Roh, Chanho Eom, and Jihyong Oh", v: "Neurocomputing", vf: "Neurocomputing, vol. 669, Mar. 2026" },
     { id: "C011", y: 2025, t: "c", ti: "DiffPS: Leveraging Prior Knowledge of Diffusion Model for Person Search", au: "Giyeol Kim*, Sooyoung Yang*, Jihyong Oh, Myungjoo Kang, and Chanho Eom", v: "ICCV 2025", vf: "IEEE/CVF ICCV, Oct. 2025", img: "2025-ICCV-DiffPS", aw: "Highlight · Top 2.35%", hi: 1 },
-    { id: "J004", y: 2025, t: "j", ti: "Domain Generalization for Person Re-identification: A Survey Towards Domain-Agnostic Person Matching", au: "Hyunseo Lee, Juhyun Park, Jihyong Oh, and Chanho Eom", v: "Neurocomputing", vf: "Neurocomputing, vol. 649, Oct. 2025", img: "2025-NeuroCom-DGReID" },
+    { id: "J004", y: 2025, t: "j", ti: "Domain Generalization for Person Re-identification: A Survey Towards Domain-Agnostic Person Matching", au: "Hyeonseo Lee, Juhyun Park, Jihyong Oh, and Chanho Eom", v: "Neurocomputing", vf: "Neurocomputing, vol. 649, Oct. 2025", img: "2025-NeuroCom-DGReID" },
     { id: "C007", y: 2025, t: "c", ti: "GOAL: Global-local Object Alignment Learning", au: "Hyungyu Choi*, Young Kyun Jang*, and Chanho Eom", v: "CVPR 2025", vf: "IEEE/CVF CVPR, Jun. 2025", img: "2025-CVPR-GOAL", co: "Google DeepMind", hi: 1 },
     { id: "C006", y: 2025, t: "c", ti: "Subnet-Aware Dynamic Supernet Training for Neural Architecture Search", au: "Jeimin Jeon, Youngmin Oh, Junghyup Lee, Donghyeon Baek, Dohyung Kim, Chanho Eom, and Bumsub Ham", v: "CVPR 2025", vf: "IEEE/CVF CVPR, Jun. 2025", img: "2025-CVPR-NAS" },
     { id: "J003", y: 2025, t: "j", ti: "Cerberus: Attribute-based Person Re-identification Using Semantic IDs", au: "Chanho Eom, Geon Lee, Kyunghwan Cho, Hyeonseok Jung, Moonsub Jin, and Bumsub Ham", v: "ESWA", vf: "Expert Systems with Applications, vol. 259, Jan. 2025 · IF 7.5", img: "2024-ESWA-Cerberus", co: "Hyundai Motor" },

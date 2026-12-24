@@ -167,6 +167,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-yt]"
       <div><a class="brand" href="#home">${LOGO}<span>PAI Lab<small style="color:#8797b3">PERCEPTUAL AI LAB</small></span></a>
       <p style="margin-top:14px;max-width:340px">${W.LAB_HOME.motto}</p></div>
       <div><h4>Contact</h4><p>Prof. Chanho Eom<br>cheom@cau.ac.kr · ${PROF.tel}<br>${PROF.office}</p></div>
+      <div class="fvis"><h4>Visitors</h4><div id="mvmap"></div></div>
       <div class="fko"><h4>연구실 소개</h4><p>${W.LAB_HOME.intro_ko}</p></div>
       <div class="copy">© 2026 Perceptual AI Lab, Chung-Ang University</div></div></footer>`;
   }
@@ -512,6 +513,8 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-yt]"
     if (k === "faculty") k = "professor";
     if (!V[k]) k = "home";
     document.getElementById("app").innerHTML = nav(k) + `<main>${V[k]()}</main>` + foot();
+    { const box = document.getElementById("mvmap");
+      if (box) { if (W._mvNode) box.replaceWith(W._mvNode); else { const s = document.createElement("script"); s.id = "mapmyvisitors"; s.src = "//mapmyvisitors.com/map.js?d=7fKeBkb4kssR_vpo2zBKxxW7h8ML1xa-YltMn3MAS1U&cl=ffffff&w=a"; box.appendChild(s); W._mvNode = box; } } }
     document.title = k === "home" ? "엄찬호 교수 연구실 | 중앙대 인공지능·컴퓨터비전 Perceptual AI Lab" : `${k[0].toUpperCase() + k.slice(1)} · Perceptual AI Lab @CAU (엄찬호 교수 연구실)`;
     window.scrollTo(0, 0);
     countUp(document); $$(".sa").forEach(runSearch);

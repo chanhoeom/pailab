@@ -90,6 +90,8 @@ window.LAB_PEOPLE = [
     ["Sooyeon Kim", "27-1-Sooyeon-Kim", "Expected to begin an M.S. degree program in Mar. 2027", []],
     ["Myeonghoon Jin", "27-1-Myeonghoon-Jin", "Expected to begin an M.S. degree program in Mar. 2027", []],
     ["Moonseung Choi", "27-1-Moonseung-Choi", "Expected to begin an M.S. degree program in Mar. 2027", []],
+    ["Yujin Jeong", "27-1-Yujin-Jeong", "Expected to begin an M.S. degree program in Mar. 2027", []],
+    ["Eunseong Cho", "27-2-Eunseong-Cho", "Expected to begin an M.S. degree program in Sep. 2027", []],
     ["Sangmin Kim", "28-1-Sangmin-Kim", "Expected to begin an M.S. degree program in Mar. 2028", []] ] }
 ];
 window.LAB_ALUMNI = [

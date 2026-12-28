@@ -22,8 +22,8 @@ window.LAB_PROF = {
   ],
   activities: [
     ["Associate Editor", ["IEIE Transactions on Smart Processing & Computing (SCOPUS)"]],
-    ["Journal Reviewer", ["IEEE Trans. on Pattern Analysis and Machine Intelligence (TPAMI)", "IEEE Trans. on Image Processing (TIP)", "IEEE Trans. on Circuits and Systems for Video Technology (TCSVT)", "IEEE Trans. on Neural Networks and Learning Systems (TNNLS)", "IEEE Trans. on Intelligent Transportation Systems (TITS)", "IEEE Trans. on Multimedia (TMM)", "International Journal of Computer Vision (IJCV)", "Neurocomputing"]],
-    ["Conference Reviewer", ["Advances in Neural Information Processing Systems (NeurIPS)", "IEEE Conference on Computer Vision and Pattern Recognition (CVPR)", "IEEE International Conference on Computer Vision (ICCV)", "European Conference on Computer Vision (ECCV)", "AAAI Conference on Artificial Intelligence (AAAI)"]],
+    ["Journal Reviewer", ["IEEE Trans. on Pattern Analysis and Machine Intelligence (TPAMI)", "IEEE Trans. on Image Processing (TIP)", "IEEE Trans. on Circuits and Systems for Video Technology (TCSVT)", "IEEE Trans. on Neural Networks and Learning Systems (TNNLS)", "IEEE Trans. on Intelligent Transportation Systems (TITS)", "IEEE Trans. on Multimedia (TMM)", "International Journal of Computer Vision (IJCV)", "Pattern Recognition", "Expert Systems with Applications (ESWA)", "Neurocomputing"]],
+    ["Conference Reviewer", ["Advances in Neural Information Processing Systems (NeurIPS)", "International Conference on Machine Learning (ICML)", "IEEE Conference on Computer Vision and Pattern Recognition (CVPR)", "IEEE International Conference on Computer Vision (ICCV)", "European Conference on Computer Vision (ECCV)", "AAAI Conference on Artificial Intelligence (AAAI)", "IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)"]],
     ["Organizing Committee", [
       "International Technical Conference on Circuits/Systems, Computers, and Communications (ITC-CSCC) 2027, Technical Program Committee Member",
       "IEIE Conference on Artificial Intelligence and Signal Processing (대한전자공학회 인공지능신호처리 학술대회) 2026, Organizing Committee Member",

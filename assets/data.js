@@ -4,7 +4,7 @@ window.LAB = {
 
   stats: [
     { n: "20", l: "Publications", s: "Top-tier venues since 2019" },
-    { n: "7", l: "Registered patents", s: "KR · US · EP" },
+    { n: "8", l: "Registered patents", s: "KR · US · EP" },
     { n: "11", l: "Ongoing projects", s: "Government & industry" },
     { n: "3", l: "Tech transfers", s: "Deployed with Bucheon City" }
   ],
@@ -31,7 +31,7 @@ window.LAB = {
       img: "assets/gal/251019_4.jpg", pills: [["", "ICCV 2025"], ["ok", "Highlight ✓"]] }
   ],
 
-  selected: ["C020", "C019", "C011", "C007", "J009", "C013"],
+  selected: ["C020", "C019", "C009", "C005", "J009", "C013"],
 
   news: [
     ["26.12.02", "<b>AAAI 2027</b> paper accepted (CORE-VAD)"],
@@ -95,10 +95,10 @@ window.LAB = {
     { id: "J007", y: 2026, t: "j", ti: "Modality-Specific Expert Guiding for Visible-Infrared Person Re-Identification", au: "Xinyu Guo, Xiaobin Liu, Zishao Qiao, Nan Hu, Jianing Li, Chanho Eom, and Jing Yuan", v: "JVCI", vf: "J. Visual Communication and Image Representation, vol. 117, Apr. 2026" },
     { id: "J006", y: 2026, t: "j", ti: "AceVFI: A Comprehensive Survey of Advances in Video Frame Interpolation", au: "Dahyeon Kye, Changhyun Roh, Sukhun Ko, Chanho Eom, and Jihyong Oh", v: "IEEE TCSVT", vf: "IEEE Trans. Circuits and Systems for Video Technology, vol. 36, Mar. 2026 · IF 11.1", img: "2026-TCSVT-AceVFI" },
     { id: "J005", y: 2026, t: "j", ti: "MoCHA-former: Moiré-Conditioned Hybrid Adaptive Transformer for Video Demoiréing", au: "Jeahun Seong, Changhyun Roh, Chanho Eom, and Jihyong Oh", v: "Neurocomputing", vf: "Neurocomputing, vol. 669, Mar. 2026" },
-    { id: "C011", y: 2025, t: "c", ti: "DiffPS: Leveraging Prior Knowledge of Diffusion Model for Person Search", au: "Giyeol Kim*, Sooyoung Yang*, Jihyong Oh, Myungjoo Kang, and Chanho Eom", v: "ICCV 2025", vf: "IEEE/CVF ICCV, Oct. 2025", img: "2025-ICCV-DiffPS", aw: "Highlight · Top 2.35%", hi: 1 },
+    { id: "C009", y: 2025, t: "c", ti: "DiffPS: Leveraging Prior Knowledge of Diffusion Model for Person Search", au: "Giyeol Kim*, Sooyoung Yang*, Jihyong Oh, Myungjoo Kang, and Chanho Eom", v: "ICCV 2025", vf: "IEEE/CVF ICCV, Oct. 2025", img: "2025-ICCV-DiffPS", aw: "Highlight · Top 2.35%", hi: 1 },
     { id: "J004", y: 2025, t: "j", ti: "Domain Generalization for Person Re-identification: A Survey Towards Domain-Agnostic Person Matching", au: "Hyeonseo Lee, Juhyun Park, Jihyong Oh, and Chanho Eom", v: "Neurocomputing", vf: "Neurocomputing, vol. 649, Oct. 2025", img: "2025-NeuroCom-DGReID" },
-    { id: "C007", y: 2025, t: "c", ti: "GOAL: Global-local Object Alignment Learning", au: "Hyungyu Choi*, Young Kyun Jang*, and Chanho Eom", v: "CVPR 2025", vf: "IEEE/CVF CVPR, Jun. 2025", img: "2025-CVPR-GOAL", co: "Google DeepMind", hi: 1 },
-    { id: "C006", y: 2025, t: "c", ti: "Subnet-Aware Dynamic Supernet Training for Neural Architecture Search", au: "Jeimin Jeon, Youngmin Oh, Junghyup Lee, Donghyeon Baek, Dohyung Kim, Chanho Eom, and Bumsub Ham", v: "CVPR 2025", vf: "IEEE/CVF CVPR, Jun. 2025", img: "2025-CVPR-NAS" },
+    { id: "C005", y: 2025, t: "c", ti: "GOAL: Global-local Object Alignment Learning", au: "Hyungyu Choi*, Young Kyun Jang*, and Chanho Eom", v: "CVPR 2025", vf: "IEEE/CVF CVPR, Jun. 2025", img: "2025-CVPR-GOAL", co: "Google DeepMind", hi: 1 },
+    { id: "C004", y: 2025, t: "c", ti: "Subnet-Aware Dynamic Supernet Training for Neural Architecture Search", au: "Jeimin Jeon, Youngmin Oh, Junghyup Lee, Donghyeon Baek, Dohyung Kim, Chanho Eom, and Bumsub Ham", v: "CVPR 2025", vf: "IEEE/CVF CVPR, Jun. 2025", img: "2025-CVPR-NAS" },
     { id: "J003", y: 2025, t: "j", ti: "Cerberus: Attribute-based Person Re-identification Using Semantic IDs", au: "Chanho Eom, Geon Lee, Kyunghwan Cho, Hyeonseok Jung, Moonsub Jin, and Bumsub Ham", v: "ESWA", vf: "Expert Systems with Applications, vol. 259, Jan. 2025 · IF 7.5", img: "2024-ESWA-Cerberus", co: "Hyundai Motor" },
     { id: "J002", y: 2022, t: "j", ti: "Disentangled Representations for Short-Term and Long-Term Person Re-Identification", au: "Chanho Eom, Wonkyung Lee, Geon Lee, and Bumsub Ham", v: "IEEE TPAMI", vf: "IEEE Trans. Pattern Analysis and Machine Intelligence, vol. 44, Dec. 2022 · IF 24.3", img: "2022-TPAMI-ISGAN", hi: 1 },
     { id: "C003", y: 2022, t: "c", ti: "Bi-directional Contrastive Learning for Domain Adaptive Semantic Segmentation", au: "Geon Lee, Chanho Eom, Wonkyung Lee, Hyekang Park, and Bumsub Ham", v: "ECCV 2022", vf: "European Conference on Computer Vision, Oct. 2022", img: "2022-ECCV-UDASS" },
@@ -124,9 +124,10 @@ window.LAB = {
   /* s: r=registered a=applied */
   patents: [
     ["r", "US 12,755,514 B2", "US · Oct 2026", "Object re-identification"],
+    ["r", "KR 10-3004594", "KR · Aug 2026", "Domain adaptive segmentation"],
     ["r", "EP 4 553 784 B1", "EP · Jul 2026", "3D object perception"],
     ["r", "US 12,561,969 B2", "US · Feb 2026", "Object re-identification"],
-    ["r", "KR 10-2678912", "KR · Jun 2023", "Video person re-identification"],
+    ["r", "KR 10-2678912", "KR · Jun 2024", "Video person re-identification"],
     ["r", "US 11,321,556 B2", "US · May 2022", "Person re-identification"],
     ["r", "KR 10-2262832", "KR · Jun 2021", "Monocular depth estimation"],
     ["r", "KR 10-2225022", "KR · Mar 2021", "Person re-identification"],

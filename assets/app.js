@@ -274,7 +274,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-yt]"
   </div></section>
 
   <section class="sec soft" id="joinsec" style="padding:56px 0 40px"><div class="wrap tj">
-    <div class="nfc tjt">${head("Team", "Meet the team", "", ["people", "Everyone"])}<img class="rv tph" src="assets/img/team_all.jpg" alt="PAI Lab team"></div>
+    <div class="nfc tjt">${head("Team", "Meet the team", "", ["people", "Everyone"])}<img class="rv tph" src="assets/img/team_2612.jpg" alt="PAI Lab team"></div>
     <div class="tjj"><span class="eyebrow">Join us</span><h2 style="margin:12px 0 22px">Your seat is open.</h2>${seats()}</div>
   </div></section>`;
 

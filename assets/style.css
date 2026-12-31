@@ -915,7 +915,7 @@ a.coc:hover{border-color:var(--blue);transform:translateY(-1px)}
 .lab3 .l1,.lab3 .l4{animation:lsLeg .5s ease-in-out infinite}.lab3 .l2,.lab3 .l3{animation:lsLeg .5s ease-in-out infinite reverse}
 @keyframes lsTrot{50%{transform:translateY(-2px)}}
 @keyframes lsLeg{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-14deg)}}
-/* CLOi shuttle + blink */
+/* Pai shuttle + blink */
 .lab3 .ls-cloiw{animation:lsShuttle 12s ease-in-out infinite}
 @keyframes lsShuttle{0%,15%,100%{transform:translateX(0)}45%,65%{transform:translateX(-56px)}}
 .lab3 .ls-eyes{transform-box:fill-box;transform-origin:center;animation:lsBlink 4s infinite}

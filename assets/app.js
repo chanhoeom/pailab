@@ -1,4 +1,4 @@
-/* ===== lab scene v2: drawn lab with students, Spot, CLOi and a drone (pure SVG + CSS) ===== */
+/* ===== lab scene v2: drawn lab with students, Spot, Pai and a drone (pure SVG + CSS) ===== */
 window.labScene = function (list) {
   const SH = [["#3b6fe0", "#2a55b8"], ["#14a3c4", "#0e7f99"], ["#5b5bd6", "#4141ad"], ["#e0703b", "#b9552a"], ["#2f9e6e", "#217a54"], ["#d64f7a", "#ab3a5f"], ["#7c8aa3", "#5b6b85"], ["#c99a2e", "#9e7720"], ["#4c8ef0", "#336fc4"], ["#8a5cd6", "#6a43ab"], ["#e05b5b", "#b54141"]];
   let uid = 0;
@@ -24,7 +24,11 @@ window.labScene = function (list) {
       <rect x="-16" y="-76" width="32" height="44" rx="12" fill="${c}"/>${POSE[pose](s, opt)}<g class="ls-head">${head(p, 21)}${p[6] === "lead" ? `<g transform="translate(0 -127)"><rect x="-30" y="-8.5" width="60" height="14" rx="7" fill="#fff" stroke="#bcd0f2" stroke-width="1.2"/><text x="0" y="2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1f5fd6" font-family="Inter,sans-serif" letter-spacing=".2">Lab Manager</text></g>` : ""}</g></g>`;
   };
   const R = ["point", "sit", "raise", "write", "chin", "mug", "type", "type", "pilot", "type", "type"];
-  const pp = list.slice(0, 11), g = (k, x, y, sc, o) => pp[k] ? person(pp[k], k, x, y, R[k], sc, o) : "";
+  const pp = list.slice(0, 11);
+  /* seat swap in the drawing only (Members order stays as is) */
+  const s1 = pp.findIndex(p => p[0] === "Taerim Kim"), s2 = pp.findIndex(p => p[0] === "Seunghun You");
+  if (s1 >= 0 && s2 >= 0) [pp[s1], pp[s2]] = [pp[s2], pp[s1]];
+  const g = (k, x, y, sc, o) => pp[k] ? person(pp[k], k, x, y, R[k], sc, o) : "";
   const laptop = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-24 0L-19 -19H19L24 0Z" fill="#cfd8e6"/><rect x="-19" y="-19" width="38" height="19" rx="2" fill="#2b3a55"/><circle cx="0" cy="-10" r="4" fill="#6a9bff" class="ls-glow"/></g>`;
   const desk = (x, y, w) => `<g transform="translate(${x} ${y})"><path d="M0 0H${w}L${w - 16} 14H16Z" fill="#c8a477"/><rect x="0" y="-7" width="${w}" height="9" rx="3" fill="#dcb98a"/><rect x="22" y="14" width="7" height="40" fill="#a9855a"/><rect x="${w - 29}" y="14" width="7" height="40" fill="#a9855a"/></g>`;
   const chair = (x, y) => `<g transform="translate(${x} ${y})"><rect x="-19" y="-56" width="38" height="32" rx="8" fill="#8fa3c4"/><rect x="-21" y="-26" width="42" height="9" rx="4" fill="#7189b0"/><path d="M0 -17V0M-13 2H13" stroke="#5b6b85" stroke-width="4" stroke-linecap="round"/></g>`;
@@ -37,11 +41,11 @@ window.labScene = function (list) {
     <rect x="-40" y="-44" width="80" height="18" rx="7" fill="#f2c200"/><rect x="-14" y="-48" width="28" height="7" rx="3" fill="#1d2433"/>
     <path d="M40 -42h12l4 6h-16z" fill="#1d2433"/><circle cx="50" cy="-37" r="2.2" fill="#5fe0f5" class="ls-glow"/>
     <text x="-6" y="-31" font-size="7" font-weight="800" fill="#1d2433">BD</text></g></g>`;
-  /* LG CLOi (white service robot with screen face) */
-  const cloi = `<g class="ls-t ls-cloiw" data-nm="CLOi 🤖"><g class="ls-cloi">
+  /* Pai (white service robot with screen face) */
+  const cloi = `<g class="ls-t ls-cloiw" data-nm="Pai 🤖"><g class="ls-cloi">
     <rect x="-24" y="-12" width="48" height="12" rx="6" fill="#c9d1dd"/><circle cx="-14" cy="0" r="4" fill="#5b6b85"/><circle cx="14" cy="0" r="4" fill="#5b6b85"/>
     <g class="ls-carm"><path d="M-17 -50Q-29 -46 -28 -32" stroke="#9fadc2" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M-17 -50Q-29 -46 -28 -32" stroke="#f3f5f9" stroke-width="6" stroke-linecap="round" fill="none"/></g><g class="ls-carm r"><path d="M17 -50Q29 -46 28 -32" stroke="#9fadc2" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M17 -50Q29 -46 28 -32" stroke="#f3f5f9" stroke-width="6" stroke-linecap="round" fill="none"/></g>
-    <path d="M-22 -12C-24 -38 -20 -58 0 -62C20 -58 24 -38 22 -12Z" fill="#f3f5f9" stroke="#9fadc2" stroke-width="2"/><path d="M-13 -18C-15 -36 -11 -50 0 -52C11 -50 15 -36 13 -18Z" fill="#e3e8f0"/><rect x="-7" y="-40" width="14" height="9" rx="2" fill="#a50034"/><rect x="-6" y="-71" width="12" height="11" rx="3" fill="#dfe5ee" stroke="#9fadc2" stroke-width="1.5"/>
+    <path d="M-22 -12C-24 -38 -20 -58 0 -62C20 -58 24 -38 22 -12Z" fill="#f3f5f9" stroke="#9fadc2" stroke-width="2"/><path d="M-13 -18C-15 -36 -11 -50 0 -52C11 -50 15 -36 13 -18Z" fill="#e3e8f0"/><rect x="-7" y="-40" width="14" height="9" rx="2" fill="#1f5fd6"/><rect x="-6" y="-71" width="12" height="11" rx="3" fill="#dfe5ee" stroke="#9fadc2" stroke-width="1.5"/>
     <circle cx="0" cy="-88" r="20" fill="#f3f5f9" stroke="#9fadc2" stroke-width="2"/><ellipse cx="0" cy="-87" rx="15" ry="12" fill="#1d2433"/>
     <g class="ls-eyes"><ellipse cx="-6" cy="-88" rx="2.6" ry="4" fill="#7fe7ff"/><ellipse cx="6" cy="-88" rx="2.6" ry="4" fill="#7fe7ff"/></g>
     <path d="M-4 -81q4 3 8 0" stroke="#7fe7ff" stroke-width="1.6" fill="none" stroke-linecap="round"/></g></g>`;
@@ -49,7 +53,7 @@ window.labScene = function (list) {
   const drone = `<g class="ls-t ls-dronew" data-nm="Buzzy 🐝"><g class="ls-drone"><g transform="scale(.85)">
     <rect x="-22" y="-5" width="44" height="11" rx="5" fill="#24324a"/><circle cx="0" cy="3" r="4.5" fill="#5fe0f5" class="ls-glow"/>
     ${[-30, 30].map(dx => `<path d="M${dx * .6} 0H${dx}" stroke="#24324a" stroke-width="4"/><path d="M${dx} 0V-6" stroke="#24324a" stroke-width="3"/><ellipse class="ls-prop" cx="${dx}" cy="-8" rx="15" ry="2.6" fill="#7c8aa3"/>`).join("")}</g></g></g>`;
-  return `<div class="lab3"><div class="lsin"><svg viewBox="0 0 1180 350" role="img" aria-label="PAI Lab members, Spot, CLOi and a drone at work">
+  return `<div class="lab3"><div class="lsin"><svg viewBox="0 0 1180 350" role="img" aria-label="PAI Lab members, Spot, Pai the robot and a drone at work">
   <defs><linearGradient id="lsSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd0ff"/><stop offset="1" stop-color="#dff0ff"/></linearGradient></defs>
   <rect width="1180" height="190" fill="var(--ls-wall1)"/><rect y="176" width="1180" height="14" fill="var(--ls-base)"/>
   <path d="M0 190H1180V350H0Z" fill="var(--ls-floor)"/>

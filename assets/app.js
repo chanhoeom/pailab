@@ -462,6 +462,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-yt]"
   const AR = k => (W.GAL_AR || {})[k] || 1.333;
   /* justified rows: fill each row until its aspect sum reaches T, so photos keep their own shape with no gaps */
   function jrows(ks, T = 5) {
+    if (Array.isArray(T)) { let i = 0; return T.map(n => ks.slice(i, i += n)); } /* explicit photos per row, e.g. [2, 3] */
     const R = []; let r = [], s = 0;
     ks.forEach(k => { r.push(k); s += AR(k); if (s >= T) { R.push(r); r = []; s = 0; } });
     if (r.length) { if (R.length && s < T / 2) R[R.length - 1].push(...r); else R.push(r); }

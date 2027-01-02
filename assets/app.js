@@ -172,7 +172,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-yt]"
       <p style="margin-top:14px;max-width:340px">${W.LAB_HOME.motto}</p></div>
       <div><h4>Contact</h4><p>Prof. Chanho Eom<br>cheom@cau.ac.kr · ${PROF.tel}<br>${PROF.office}</p></div>
       <div class="fvis"><h4>Visitors</h4><div id="mvmap"></div></div>
-      <div class="fko"><h4>연구실 소개</h4><p>${W.LAB_HOME.intro_ko}</p></div>
+      <div class="fko"><h4>연구실 소개</h4><p>${W.LAB_HOME.intro_ko} <a href="ko/" style="color:#fff;font-weight:600;white-space:nowrap">한국어 소개 →</a></p></div>
       <div class="copy">© 2026 Perceptual AI Lab, Chung-Ang University</div></div></footer>`;
   }
   const head = (eb, h, p, more) => `<div class="head rv"><div><span class="eyebrow">${eb}</span>${h ? `<h2 style="margin-top:12px">${h}</h2>` : ""}</div>${more ? `<a class="more" href="#${more[0]}">${more[1]}</a>` : p ? `<p>${p}</p>` : ""}</div>`;

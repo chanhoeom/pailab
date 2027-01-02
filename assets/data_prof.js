@@ -71,12 +71,15 @@ window.LAB_PROF = {
     ["Highlight Paper (top 2.35%)", "IEEE/CVF International Conference on Computer Vision (ICCV) 2025 · DiffPS", "Oct. 2025"]
   ],
   media: [
+    ["첨단영상대학원, NeurIPS 2026 논문 5편 채택 쾌거… 세계적 수준의 AI 연구 경쟁력 입증", [["중앙대학교 CAU News", "https://news.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=10&SITE_NO=5&BOARD_SEQ=1&BBS_SEQ=9825", "Nov. 03, 2026"]]],
+    ["첨단영상대학원 엄찬호 교수 연구팀, 부천시와 AI Agent 기반 실종자 탐색 업무협약", [["중앙대학교 CAU News", "https://news.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=10&SITE_NO=5&BOARD_SEQ=1&BBS_SEQ=9794", "Oct. 20, 2026"]]],
     ["첨단영상대학원, ICASSP 2026 논문 5편 발표… 음성·오디오·지속학습 AI 연구 성과", [["중앙대학교 CAU News", "https://news.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=10&SITE_NO=5&BOARD_SEQ=1&BBS_SEQ=9521", "May. 22, 2026"]]],
     ["중앙대 연구비 수주 늘어", [["중대신문", "https://news.cauon.net/news/articleView.html?idxno=42976", "Mar. 09, 2026"]]],
     ["첨단영상대학원, CVPR 2026 논문 6편 발표… 실감형 3D·영상 AI·신뢰가능 AI 전방위 성과", [["중앙대학교 CAU News", "https://news.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=10&SITE_NO=5&BOARD_SEQ=1&BBS_SEQ=9377", "Mar. 05, 2026"]]],
     ["피치에이아이, 김승룡·엄찬호 교수 자문 영입…엣지 AI 기술 고도화", [["머니투데이", "https://www.mt.co.kr/industry/2025/11/20/2025111915200885125", "Nov. 20, 2025"], ["디지털투데이", "https://www.digitaltoday.co.kr/news/articleView.html?idxno=606201", "Nov. 19, 2025"], ["와우테일", "https://wowtale.net/2025/11/19/250655/", "Nov. 19, 2025"]]],
     ["AI가 ‘눈’이 되는 시대…멀티모달 기술로 CCTV가 수사 파트너 된다", [["이데일리", "http://www.edaily.co.kr/News/Read?newsId=01702326642338168&mediaCodeNo=257", "Oct. 30, 2025"], ["NATE 뉴스", "https://news.nate.com/view/20251030n02148", "Oct. 30, 2025"]]],
     ["[KCCV 2025] 엄찬호 중앙대 교수 “세밀한 이미지 검색·생성, 멀티모달 AI 가능성 확장”", [["디지틀조선일보", "https://digitalchosun.dizzo.com/site/data/html_dir/2025/08/05/2025080580094.html", "Aug. 05, 2025"], ["THE AI", "https://www.newstheai.com/news/articleView.html?idxno=8572", "Aug. 05, 2025"]]],
+    ["첨단영상대학원, 콘텐츠와 AI의 융합 연구 ICCV`25 여덟 편 발표 쾌거", [["중앙대학교 CAU News", "https://news.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=10&SITE_NO=5&BOARD_SEQ=1&BBS_SEQ=8873", "Aug. 01, 2025"]]],
     ["첨단기술 선도하는 첨단영상대학원", [["중대신문", "https://news.cauon.net/news/articleView.html?idxno=41690", "Mar. 17, 2025"]]],
     ["첨단영상대학원, CVPR 2025에서 6편의 논문 발표 예정", [["중앙대학교 CAU News", "https://news.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=10&SITE_NO=5&BOARD_SEQ=1&BBS_SEQ=8584", "Mar. 07, 2025"]]]
   ]

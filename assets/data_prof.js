@@ -72,7 +72,7 @@ window.LAB_PROF = {
   ],
   media: [
     ["첨단영상대학원, NeurIPS 2026 논문 5편 채택 쾌거… 세계적 수준의 AI 연구 경쟁력 입증", [["중앙대학교 CAU News", "https://news.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=10&SITE_NO=5&BOARD_SEQ=1&BBS_SEQ=9825", "Nov. 03, 2026"]]],
-    ["첨단영상대학원 엄찬호 교수 연구팀, 부천시와 AI Agent 기반 실종자 탐색 업무협약", [["중앙대학교 CAU News", "https://news.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=10&SITE_NO=5&BOARD_SEQ=1&BBS_SEQ=9794", "Oct. 20, 2026"]]],
+    ["첨단영상대학원 엄찬호 교수 연구팀, 부천시와 AI Agent 기반 실종자 탐색 업무협약", [["중앙대학교 CAU News", "https://news.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=10&SITE_NO=5&BOARD_SEQ=1&BBS_SEQ=9794", "Oct. 20, 2026"], ["머니투데이", "https://www.mt.co.kr/industry/2026/09/29/2026092915340699561", "Sep. 29, 2026"], ["브릿지경제", "https://www.viva100.com/article/20260929501202", "Sep. 29, 2026"], ["보안뉴스", "https://www.boannews.com/news/articleView.html?idxno=146090", "Sep. 29, 2026"], ["데일리시큐", "https://www.dailysecu.com/news/articleView.html?idxno=208637", "Sep. 29, 2026"]]],
     ["첨단영상대학원, ICASSP 2026 논문 5편 발표… 음성·오디오·지속학습 AI 연구 성과", [["중앙대학교 CAU News", "https://news.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=10&SITE_NO=5&BOARD_SEQ=1&BBS_SEQ=9521", "May. 22, 2026"]]],
     ["중앙대 연구비 수주 늘어", [["중대신문", "https://news.cauon.net/news/articleView.html?idxno=42976", "Mar. 09, 2026"]]],
     ["첨단영상대학원, CVPR 2026 논문 6편 발표… 실감형 3D·영상 AI·신뢰가능 AI 전방위 성과", [["중앙대학교 CAU News", "https://news.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=10&SITE_NO=5&BOARD_SEQ=1&BBS_SEQ=9377", "Mar. 05, 2026"]]],
